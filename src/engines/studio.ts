@@ -11,7 +11,10 @@ import {
   PerspectiveCamera,
   PMREMGenerator,
   RenderPipeline,
+  type Ray,
+  Raycaster,
   Scene,
+  Vector2,
   Vector3,
   type WebGPURenderer,
 } from 'three/webgpu';
@@ -31,6 +34,8 @@ export interface Model {
   /** Whether the camera goes round by itself until it is touched. */
   turns?: boolean;
   advance(seconds: number): boolean;
+  /** A click, as a ray into the scene. */
+  tap?(ray: Ray): void;
 }
 
 /** A dark room with soft boxes of light: warm from the side, cool from above and behind. */
@@ -85,6 +90,20 @@ export async function studio(host: HTMLElement, model: Model): Promise<Easel> {
     easel.wake();
   });
   made.domElement.addEventListener('wheel', () => easel.wake(), { passive: true });
+
+  let pressed = [0, 0];
+  made.domElement.addEventListener('pointerdown', (e) => {
+    pressed = [e.clientX, e.clientY];
+  });
+  made.domElement.addEventListener('click', (e) => {
+    // A drag ends in a click too.
+    if (Math.hypot(e.clientX - pressed[0], e.clientY - pressed[1]) > 5) return;
+    const { left, top, width, height } = made.domElement.getBoundingClientRect();
+    const at = [((e.clientX - left) / width) * 2 - 1, 1 - ((e.clientY - top) / height) * 2];
+    const caster = new Raycaster();
+    caster.setFromCamera(new Vector2(...at), camera);
+    model.tap?.(caster.ray);
+  });
 
   const seen = pass(scene, camera, { samples: 4, type: HalfFloatType });
   const light = seen.getTextureNode();

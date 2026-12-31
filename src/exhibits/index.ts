@@ -84,6 +84,12 @@ export const EXHIBITS: Exhibit[] = [
     View: lazy(() => import('./insulator/Insulator')),
   },
   {
+    id: 'hyperbolic',
+    title: 'Hyperbolic matter',
+    hall: 'Matter',
+    View: lazy(() => import('./hyperbolic/Hyperbolic')),
+  },
+  {
     id: 'quintic',
     title: 'A slice of a Calabi–Yau space',
     hall: 'Strings and amplitudes',
