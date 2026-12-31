@@ -1,4 +1,4 @@
-import { difference, expect, picture, setting, still, test } from './page';
+import { difference, expect, picture, setting, test } from './page';
 
 test('the sparks fly on, and the ball can be turned', async ({ page }) => {
   await page.goto('/#/mirror?runs=off&time=0.5');
@@ -11,8 +11,8 @@ test('the sparks fly on, and the ball can be turned', async ({ page }) => {
   await page.mouse.down();
   await page.mouse.move(560, 240, { steps: 5 });
   await page.mouse.up();
-  await still(page);
-  expect(await difference(page, late, await picture(page))).toBeGreaterThan(0.1);
+  // Just after the drag the old picture may still be there.
+  await expect.poll(async () => difference(page, late, await picture(page))).toBeGreaterThan(0.1);
   await page.getByRole('checkbox', { name: 'Let time run' }).check();
   await expect
     .poll(async () => Number(await page.getByRole('slider', { name: 'Time' }).inputValue()))
