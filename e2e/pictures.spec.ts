@@ -7,6 +7,8 @@ const PICTURES: Record<string, string> = {
   flow: 'flow?runs=off&time=0.76',
   'flow-ricci': 'flow?runs=off&time=0.5&law=ricci&balls=3',
   quintic: 'quintic?runs=off',
+  quasicircle: 'quasicircle?runs=off&bend=0.5',
+  gasket: 'quasicircle?runs=off&bend=1&sheet=off',
   stirring: 'stirring?runs=off&time=5',
   'stirring-pair': 'stirring?runs=off&time=8&way=pair',
   cosmos: 'cosmos?runs=off&cut=1',
