@@ -12,7 +12,12 @@ export interface Exhibit {
   id: string;
   title: string;
   /** What it is about, in the menu. */
-  hall: 'The shape of space' | 'Surfaces' | 'Knots and four dimensions' | 'Spacetimes';
+  hall:
+    | 'The shape of space'
+    | 'Surfaces'
+    | 'Knots and four dimensions'
+    | 'Spacetimes'
+    | 'Strings and amplitudes';
   View: LazyExoticComponent<ComponentType<ExhibitProps>>;
 }
 
@@ -64,5 +69,11 @@ export const EXHIBITS: Exhibit[] = [
     title: 'The mirror at infinity',
     hall: 'Spacetimes',
     View: lazy(() => import('./mirror/Mirror')),
+  },
+  {
+    id: 'quintic',
+    title: 'A slice of a Calabi–Yau space',
+    hall: 'Strings and amplitudes',
+    View: lazy(() => import('./quintic/Quintic')),
   },
 ];

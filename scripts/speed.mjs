@@ -18,6 +18,7 @@ const ALL = [
   'horizon?runs=off&time=2',
   'mirror?runs=on',
   'flow?runs=on&balls=4',
+  'quintic?runs=on&degree=9',
   'eversion?runs=on',
   'hopf?runs=on',
   'hopf?runs=on&knot=2-3&family=sphere',

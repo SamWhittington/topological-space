@@ -6,6 +6,7 @@ const PICTURES: Record<string, string> = {
   'mirror-far': 'mirror?runs=off&time=2.6&off=1.2&honeycomb=off',
   flow: 'flow?runs=off&time=0.76',
   'flow-ricci': 'flow?runs=off&time=0.5&law=ricci&balls=3',
+  quintic: 'quintic?runs=off',
   eversion: 'eversion?runs=off&time=-0.25',
   'eversion-boy': 'eversion?runs=off&time=0.1&symmetry=3&ribbons=on',
   'eversion-cut': 'eversion?runs=off&time=0&cut=0.45',
