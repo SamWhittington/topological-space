@@ -36,6 +36,12 @@ export const EXHIBITS: Exhibit[] = [
     View: lazy(() => import('./curve/Curve')),
   },
   {
+    id: 'flow',
+    title: 'Geometry that flows',
+    hall: 'The shape of space',
+    View: lazy(() => import('./flow/Flow')),
+  },
+  {
     id: 'eversion',
     title: 'A sphere turned inside out',
     hall: 'Surfaces',

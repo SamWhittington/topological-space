@@ -25,9 +25,10 @@ import {
   vec3,
   vec4,
 } from 'three/tsl';
+import { glow, photograph } from '../../engines/heat';
 import type { Float, Vec3 } from '../../engines/nodes';
 import { view } from '../../engines/view';
-import { glow, home, photograph, randoms, spiral, stars } from './galaxy';
+import { home, randoms, spiral, stars } from './galaxy';
 import { BIRTH, SIZE } from './model';
 
 const VIOLET = vec3(0.5, 0.08, 1);

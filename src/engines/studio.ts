@@ -55,8 +55,7 @@ function room(made: WebGPURenderer) {
   box(0xc8d8ff, 5, [7, 1, -4], [0.2, 7, 2]);
   box(0xffffff, 6, [1, 3, 9], [3, 1.4, 0.2]);
   box(0x6040ff, 0.9, [0, -7, 0], [6, 0.2, 6]);
-  const texture = new PMREMGenerator(made).fromScene(scene, 0.03).texture;
-  return texture;
+  return new PMREMGenerator(made).fromScene(scene, 0.02, 0.1, 100, { size: 512 }).texture;
 }
 
 export async function studio(host: HTMLElement, model: Model): Promise<Easel> {
