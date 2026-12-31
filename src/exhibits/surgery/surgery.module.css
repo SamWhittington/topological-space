@@ -1,0 +1,35 @@
+.text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.plane {
+  fill: rgb(90 162 255 / 9%);
+}
+
+.broken {
+  fill: var(--bg);
+  stroke: var(--line-strong);
+  stroke-width: 0.05;
+}
+
+.whole {
+  fill: #ffb469;
+}
+
+.exception {
+  fill: var(--faint);
+}
+
+.line {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+.line button:disabled {
+  visibility: hidden;
+}
