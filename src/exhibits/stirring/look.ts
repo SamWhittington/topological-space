@@ -6,7 +6,6 @@
 import {
   clamp,
   cos,
-  cross,
   dFdx,
   dFdy,
   dot,
@@ -14,7 +13,6 @@ import {
   float,
   Fn,
   If,
-  instanceIndex,
   int,
   length,
   Loop,
@@ -28,22 +26,19 @@ import {
   sqrt,
   transformNormalToView,
   uniform,
-  varying,
   vec2,
   vec3,
 } from 'three/tsl';
 import {
   CircleGeometry,
-  InstancedMesh,
   Mesh,
   MeshPhysicalNodeMaterial,
   type Node,
   Scene,
   TorusGeometry,
-  Vector4,
 } from 'three/webgpu';
-import { grid } from '../../engines/arcs';
-import { type Float, type Int, type Vec3, vectors } from '../../engines/nodes';
+import type { Float, Int, Vec3 } from '../../engines/nodes';
+import { threads } from '../../engines/threads';
 import { APART, INNER, OUTER, ROD, rods, type Way } from './model';
 
 type Vec2 = Node<'vec2'>;
@@ -154,51 +149,35 @@ export function look() {
   const wall = new Mesh(new TorusGeometry(1.02, 0.03, 24, 200).rotateX(Math.PI / 2), brass);
   scene.add(wall);
 
-  /** The middle lines of the three rods. */
-  const store = Array.from({ length: 3 * STEPS }, () => new Vector4());
-  const point = vectors(store);
   const metal = new MeshPhysicalNodeMaterial({ metalness: 1, roughness: 0.2 });
-  {
-    const s = (positionGeometry.x as unknown as Float).mul(STEPS - 1).add(0.5);
-    const turn = positionGeometry.y as unknown as Float;
-
-    const at = (by: number) =>
-      point(
-        int(instanceIndex)
-          .mul(STEPS)
-          .add(int(clamp(s.add(by), 0, STEPS - 1))) as unknown as Int,
-      ).xyz;
-    const along = normalize(at(1).sub(at(-1)));
-    const side = normalize(cross(along, vec3(0, 0, 1))).toVar();
-    const out = side
-      .mul(cos(turn))
-      .add(cross(along, side).mul(sin(turn)))
-      .toVar();
+  const thick = (s: Float) => {
     // Rounded at the upper end.
-    const end = (positionGeometry.x as unknown as Float).sub(0.965).div(0.035).clamp(0, 1);
-    metal.positionNode = at(0).add(out.mul(sqrt(end.mul(end).oneMinus()).mul(ROD)));
-    metal.normalNode = normalize(varying(transformNormalToView(out)));
-    const which = varying(float(instanceIndex)) as unknown as Float;
-    const tint = (i: number, colour: [number, number, number]) =>
-      vec3(...colour).mul(which.sub(i).abs().lessThan(0.5).select(1, 0));
-    metal.colorNode = tint(0, [0.95, 0.62, 0.24])
-      .add(tint(1, [0.92, 0.9, 0.88]))
-      .add(tint(2, [0.88, 0.4, 0.26]));
-    const three = new InstancedMesh(grid(STEPS - 1, 24), metal, 3);
-    three.frustumCulled = false;
-    scene.add(three);
-  }
+    const end = s.sub(0.965).div(0.035).clamp(0, 1);
+    return sqrt(end.mul(end).oneMinus()).mul(ROD);
+  };
+  const three = threads(3, STEPS, thick, metal, 24);
+  const tint = (i: number, colour: [number, number, number]) =>
+    vec3(...colour).mul(three.which.sub(i).abs().lessThan(0.5).select(1, 0));
+  metal.colorNode = tint(0, [0.95, 0.62, 0.24])
+    .add(tint(1, [0.92, 0.9, 0.88]))
+    .add(tint(2, [0.88, 0.4, 0.26]));
+  scene.add(three.mesh);
   scene.scale.setScalar(RADIUS);
 
   function set(way: Way, time: number) {
     halves.value = time;
     braid.value = way === 'braid' ? 1 : 0;
-    for (let i = 0; i < STEPS; i++) {
+    const paths = Array.from({ length: STEPS }, (_, i) => {
       const height = ((i / (STEPS - 1)) * 1.02 - 0.02) * SHOWN * CLIMB;
-      rods(way, Math.max(0, time - Math.max(0, height) / CLIMB)).forEach(([x, y], j) =>
-        store[j * STEPS + i].set(x, height, -y, 0),
+      return rods(way, Math.max(0, time - Math.max(0, height) / CLIMB)).map(
+        ([x, y]) => [x, height, -y] as const,
       );
-    }
+    });
+    for (let j = 0; j < 3; j++)
+      three.set(
+        j,
+        paths.map((at) => at[j]),
+      );
   }
   return { scene, set };
 }

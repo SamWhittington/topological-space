@@ -11,12 +11,12 @@ exact wherever a picture can be.
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | The shape of space        | A closed universe · The Dehn surgery dial · The sphere-filling curve · A map of geometries · Geometry that flows · A circle bent to the edge |
 | Surfaces                  | A sphere turned inside out · Minimal surfaces · Hearing a surface                                                                            |
-| Knots and four dimensions | Hopf fibres and hopfions · Stirring with three rods                                                                                          |
-| Spacetimes                | The cosmic horizon · The mirror at infinity                                                                                                  |
+| Knots and four dimensions | Hopf fibres and hopfions · The exotic 4-sphere · Stirring with three rods                                                                    |
+| Spacetimes                | The cosmic horizon · The mirror at infinity · A black hole made by gluing · Entanglement as area                                             |
 | Matter                    | Topological matter · Hyperbolic matter                                                                                                       |
 | Strings and amplitudes    | A slice of a Calabi–Yau space · Polytopes of the cosmos                                                                                      |
 
-Seven more are to come. [PLAN.md](PLAN.md) has them, and the research behind them all.
+Four more are to come. [PLAN.md](PLAN.md) has them, and the research behind them all.
 
 ## How it is made
 

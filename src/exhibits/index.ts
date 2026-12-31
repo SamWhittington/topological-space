@@ -72,6 +72,12 @@ export const EXHIBITS: Exhibit[] = [
     View: lazy(() => import('./hopf/Hopf')),
   },
   {
+    id: 'exotic',
+    title: 'The exotic 4-sphere',
+    hall: 'Knots and four dimensions',
+    View: lazy(() => import('./exotic/Exotic')),
+  },
+  {
     id: 'stirring',
     title: 'Stirring with three rods',
     hall: 'Knots and four dimensions',
