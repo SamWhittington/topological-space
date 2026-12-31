@@ -258,6 +258,14 @@ that any of them takes, so loops over candidates beat branches. On a sphere the 
 at a quarter of the way round: only the independent ray-marcher noticed. All nine spaces hold 60 frames a
 second at full resolution on the M4 Pro.
 
+**Learned from the next sixteen.** Published numbers find what looking cannot: the areas of their cells
+showed that two of Schwarz's surfaces had been swapped, and the known tones of Bolza's surface judge the
+drum. A claim is measured before it is written: stirring the same way each time stretches _more_ than the
+braid does, and drawing a surface out does not send its lowest tone to zero as far as we can see. A referee
+found twenty faults in the texts of eight exhibits after all tests had passed. Six of the eight geometries
+lie in one family with closed formulas, so exhibit 2 became a map of them; Sol, and the torus bundle for a
+matrix that you type, are still to do. So is the conifold half of exhibit 23.
+
 ## 9. Risks
 
 | Risk                                                                                 | Answer                                                                                                                    |
