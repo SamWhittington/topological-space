@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@latest/schema.json",
+  "entry": ["src/main.tsx", "scripts/*.mjs"],
+  "project": ["src/**", "tests/**", "e2e/**", "scripts/**"],
+  "ignoreExportsUsedInFile": true
+}
