@@ -1,0 +1,10 @@
+.sphere {
+  justify-self: center;
+  width: 150px;
+}
+
+.sphere > circle:first-child {
+  fill: rgb(90 162 255 / 8%);
+  stroke: var(--line-strong);
+  stroke-width: 0.015;
+}

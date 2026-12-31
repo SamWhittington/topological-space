@@ -4,6 +4,9 @@ import { expect, picture, test } from './page';
 const PICTURES: Record<string, string> = {
   mirror: 'mirror?runs=off&time=0.95',
   'mirror-far': 'mirror?runs=off&time=2.6&off=1.2&honeycomb=off',
+  hopf: 'hopf?runs=off',
+  'hopf-trefoils': 'hopf?runs=off&knot=2-3&family=spiral&turn=0.4',
+  hopfion: 'hopf?runs=off&magnet=on',
 };
 
 for (const [name, address] of Object.entries(PICTURES))

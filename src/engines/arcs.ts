@@ -27,7 +27,7 @@ import type { Curvature } from '../maths/geometry';
 import type { Float, Vec3, Vec4 } from './nodes';
 
 /** A grid of points (s, turn) with s from 0 to 1 along the tube, and turn from 0 to 2 pi round it. */
-function grid(steps: number, sides: number): BufferGeometry {
+export function grid(steps: number, sides: number): BufferGeometry {
   const [points, index]: number[][] = [[], []];
   for (let i = 0; i <= steps; i++)
     for (let j = 0; j <= sides; j++) {

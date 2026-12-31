@@ -17,6 +17,8 @@ const ALL = [
   'horizon?runs=off',
   'horizon?runs=off&time=2',
   'mirror?runs=on',
+  'hopf?runs=on',
+  'hopf?runs=on&knot=2-3&family=sphere',
 ];
 /** All pages, or those that begin with a word given: npm run speed surgery */
 const pages = ALL.filter((name) => name.startsWith(process.argv[2] ?? ''));
