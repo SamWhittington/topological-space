@@ -4,7 +4,7 @@ import styles from './shell.module.css';
 export interface Claim {
   text: string;
   /** How sure it is; `checked` is for what our own tests compute. */
-  status: 'theorem' | 'checked' | 'observation';
+  status: 'theorem' | 'checked' | 'observation' | 'conjecture';
   /** Where it is proved or reported. */
   source?: { cite: string; url: string };
   /** The title of the test that computes it. */

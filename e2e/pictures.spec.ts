@@ -1,0 +1,16 @@
+/** What the exhibits look like: one picture each, the same for every browser. */
+import { expect, picture, test } from './page';
+
+const PICTURES: Record<string, string> = {
+  mirror: 'mirror?runs=off&time=0.95',
+  'mirror-far': 'mirror?runs=off&time=2.6&off=1.2&honeycomb=off',
+};
+
+for (const [name, address] of Object.entries(PICTURES))
+  test(`${name} looks as it did`, async ({ page }) => {
+    await page.goto(`/#/${address}`);
+    expect(await picture(page)).toMatchSnapshot(`${name}.png`, {
+      threshold: 0.2,
+      maxDiffPixelRatio: 0.03,
+    });
+  });

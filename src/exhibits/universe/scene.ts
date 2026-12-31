@@ -1,6 +1,6 @@
 /** The exhibit without its panel: a universe, your craft in it, and the picture on a canvas. */
 import { toMatrix } from '../../engines/nodes';
-import { Stage } from '../../engines/stage';
+import { stage } from '../../engines/stage';
 import { invert, type Mat, multiply, rotation, translation, unit } from '../../maths/geometry';
 import { images, place } from '../../maths/pose';
 import { cell, type SpaceId } from '../../maths/spaces';
@@ -41,7 +41,7 @@ export async function enter(
     from ?? entrance(id),
     (pose) => settle(here, sizes, pose),
     !from && !calm,
-    () => stage.wake(),
+    () => easel.wake(),
   );
   let opened = from || calm ? 1 : 0;
   const see = () => {
@@ -59,7 +59,7 @@ export async function enter(
   };
   see();
   show();
-  const stage = await Stage.create(host, {
+  const easel = await stage(host, {
     colour,
     uniforms,
     advance(seconds) {
@@ -73,17 +73,17 @@ export async function enter(
     },
   });
   const deaf = flight.listen(host);
-  stage.wake();
+  easel.wake();
   return {
     set(next: View) {
       view = next;
       opened = 1;
       see();
-      stage.wake();
+      easel.wake();
     },
     dispose() {
       deaf();
-      stage.dispose();
+      easel.dispose();
     },
   };
 }

@@ -1,0 +1,114 @@
+/** Things in space, seen from outside: a camera that goes round them, soft light, and a glow on what is bright. */
+import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { pass, vec3 } from 'three/tsl';
+import {
+  BoxGeometry,
+  Color,
+  HalfFloatType,
+  Mesh,
+  MeshBasicMaterial,
+  PerspectiveCamera,
+  PMREMGenerator,
+  RenderPipeline,
+  Scene,
+  Vector3,
+  type WebGPURenderer,
+} from 'three/webgpu';
+import { develop, Easel, renderer } from './easel';
+
+export interface Model {
+  scene: Scene;
+  /** Where the camera stands at first, and what it looks at. */
+  from: [number, number, number];
+  at?: [number, number, number];
+  /** Degrees, upwards. */
+  field?: number;
+  /** How near and how far the camera may go. */
+  reach?: [number, number];
+  /** How much what is brighter than white glows. */
+  glow?: number;
+  /** Whether the camera goes round by itself until it is touched. */
+  turns?: boolean;
+  advance(seconds: number): boolean;
+}
+
+/** A dark room with soft boxes of light: warm from the side, cool from above and behind. */
+function room(made: WebGPURenderer) {
+  const scene = new Scene();
+  const box = (
+    colour: number,
+    power: number,
+    at: [number, number, number],
+    size: [number, number, number],
+  ) => {
+    const panel = new Mesh(
+      new BoxGeometry(...size),
+      new MeshBasicMaterial({ color: new Color(colour).multiplyScalar(power) }),
+    );
+    panel.position.set(...at);
+    scene.add(panel);
+  };
+  scene.background = new Color(0.012, 0.015, 0.03);
+  box(0xffd2a0, 9, [-7, 2, 3], [0.2, 6, 5]);
+  box(0xa8ccff, 7, [2, 8, -1], [7, 0.2, 4]);
+  box(0xc8d8ff, 5, [7, 1, -4], [0.2, 7, 2]);
+  box(0xffffff, 6, [1, 3, 9], [3, 1.4, 0.2]);
+  box(0x6040ff, 2.5, [0, -7, 0], [6, 0.2, 6]);
+  const texture = new PMREMGenerator(made).fromScene(scene, 0.03).texture;
+  return texture;
+}
+
+export async function studio(host: HTMLElement, model: Model): Promise<Easel> {
+  const made = await renderer();
+  const {
+    scene,
+    from,
+    at = [0, 0, 0],
+    field = 36,
+    reach = [1.2, 12],
+    glow = 0.35,
+    turns = false,
+  } = model;
+  scene.environment = room(made);
+  const camera = new PerspectiveCamera(field, 1, 0.01, 100);
+  camera.position.set(...from);
+
+  const controls = new OrbitControls(camera, made.domElement);
+  controls.target = new Vector3(...at);
+  controls.enableDamping = true;
+  controls.enablePan = false;
+  controls.autoRotate = turns && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  controls.autoRotateSpeed = 0.9;
+  [controls.minDistance, controls.maxDistance] = reach;
+  controls.addEventListener('start', () => {
+    controls.autoRotate = false;
+    easel.wake();
+  });
+  made.domElement.addEventListener('wheel', () => easel.wake(), { passive: true });
+
+  const seen = pass(scene, camera, { samples: 4, type: HalfFloatType });
+  const light = seen.getTextureNode();
+  const pipeline = new RenderPipeline(made);
+  pipeline.outputColorTransform = false;
+  pipeline.outputNode = develop(vec3(light.rgb.add(bloom(light, glow, 0.6, 1).rgb)));
+
+  const easel = new Easel(host, made, {
+    samples: 1,
+    advance(seconds) {
+      const moved = controls.update(seconds || 1 / 60);
+      return model.advance(seconds) || moved || controls.autoRotate;
+    },
+    paint(width, height, _, scale) {
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      seen.setResolutionScale(scale);
+      pipeline.render();
+    },
+    dispose() {
+      controls.dispose();
+      pipeline.dispose();
+    },
+  });
+  return easel;
+}

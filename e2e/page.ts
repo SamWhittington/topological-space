@@ -18,7 +18,7 @@ export { expect };
 
 /** Notices that a browser falls back to WebGL 2 or that we closed a canvas, and what some say of their own speed. */
 const HARMLESS =
-  /WebGPU is (not available|disabled)|No available adapters|powerPreference|without vertex attrib 0|context was lost|due to ReadPixels/;
+  /WebGPU is (not available|disabled)|No available adapters|powerPreference|without vertex attrib 0|context was lost|lazy initialization|After reporting 32|due to ReadPixels/;
 
 export const still = (page: Page) => expect(page.locator('canvas[data-still]')).toBeVisible();
 

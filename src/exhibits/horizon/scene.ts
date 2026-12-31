@@ -1,6 +1,6 @@
 /** A universe that empties while you watch. */
 import { toMatrix } from '../../engines/nodes';
-import { Stage } from '../../engines/stage';
+import { stage } from '../../engines/stage';
 import { multiply, rotation } from '../../maths/geometry';
 import type { Scene } from '../../shell/Canvas';
 import { Flight } from '../../shell/flight';
@@ -36,7 +36,7 @@ export async function enter(
     ENTRANCE,
     (pose) => pose,
     false,
-    () => stage.wake(),
+    () => easel.wake(),
   );
   const show = () => {
     uniforms.eye.value.copy(toMatrix(flight.pose));
@@ -45,7 +45,7 @@ export async function enter(
     marks.value = view.marks ? 1 : 0;
   };
   show();
-  const stage = await Stage.create(host, {
+  const easel = await stage(host, {
     colour,
     uniforms,
     advance(seconds) {
@@ -64,17 +64,17 @@ export async function enter(
     },
   });
   const deaf = flight.listen(host);
-  stage.wake();
+  easel.wake();
   return {
     set(next) {
       // While time runs the page only repeats what it was told.
       if (!next.runs || !view.runs) time = next.time;
       view = next;
-      stage.wake();
+      easel.wake();
     },
     dispose() {
       deaf();
-      stage.dispose();
+      easel.dispose();
     },
   };
 }

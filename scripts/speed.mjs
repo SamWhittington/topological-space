@@ -16,6 +16,7 @@ const ALL = [
   'curve',
   'horizon?runs=off',
   'horizon?runs=off&time=2',
+  'mirror?runs=on',
 ];
 /** All pages, or those that begin with a word given: npm run speed surgery */
 const pages = ALL.filter((name) => name.startsWith(process.argv[2] ?? ''));
@@ -43,7 +44,7 @@ await page.addInitScript(() => {
 for (const name of pages) {
   await page.goto('about:blank');
   await page.goto(`${url}#/${name}`);
-  await page.locator('canvas[data-still]').waitFor({ timeout: 8000 });
+  await page.locator('canvas').waitFor({ timeout: 8000 });
   await page.getByRole('application').focus();
   await page.keyboard.down('ArrowLeft');
   await page.waitForTimeout(3600);

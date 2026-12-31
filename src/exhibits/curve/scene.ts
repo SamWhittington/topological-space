@@ -1,6 +1,6 @@
 /** Inside the figure-eight knot, looking out as far as the dial says. */
 import { toMatrix } from '../../engines/nodes';
-import { Stage } from '../../engines/stage';
+import { stage } from '../../engines/stage';
 import { type Mat, multiply, rotation, translation, unit } from '../../maths/geometry';
 import { COMPLETE, surgery } from '../../maths/knot';
 import { carryBack, climb, type Station } from '../../maths/station';
@@ -35,7 +35,7 @@ export async function enter(
     );
     return station.pose;
   };
-  const flight = new Flight(-1, 0.35, ENTRANCE.pose, put, !calm, () => stage.wake());
+  const flight = new Flight(-1, 0.35, ENTRANCE.pose, put, !calm, () => easel.wake());
   const show = () => {
     uniforms.eye.value.copy(toMatrix(flight.pose));
     start.value = station.room;
@@ -43,7 +43,7 @@ export async function enter(
     sight.value = view.sight * opened;
   };
   show();
-  const stage = await Stage.create(host, {
+  const easel = await stage(host, {
     colour,
     uniforms,
     // The folds are finer than pixels: only many samples show their mean.
@@ -57,17 +57,17 @@ export async function enter(
     },
   });
   const deaf = flight.listen(host);
-  stage.wake();
+  easel.wake();
   return {
     set(next) {
       view = next;
       opened = 1;
       show();
-      stage.wake();
+      easel.wake();
     },
     dispose() {
       deaf();
-      stage.dispose();
+      easel.dispose();
     },
   };
 }

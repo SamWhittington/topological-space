@@ -41,4 +41,10 @@ export const EXHIBITS: Exhibit[] = [
     hall: 'Spacetimes',
     View: lazy(() => import('./horizon/Horizon')),
   },
+  {
+    id: 'mirror',
+    title: 'The mirror at infinity',
+    hall: 'Spacetimes',
+    View: lazy(() => import('./mirror/Mirror')),
+  },
 ];

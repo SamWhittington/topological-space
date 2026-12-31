@@ -1,6 +1,6 @@
 /** Inside the figure-eight knot, while a slope is chosen: the space changes round you. */
 import { toMatrix } from '../../engines/nodes';
-import { Stage } from '../../engines/stage';
+import { stage } from '../../engines/stage';
 import { type Mat, multiply, rotation, translation, unit } from '../../maths/geometry';
 import type { Scene } from '../../shell/Canvas';
 import { Flight } from '../../shell/flight';
@@ -34,7 +34,7 @@ export async function enter(
     station = settle(filled, { room: station.room, pose }, CRAFT);
     return station.pose;
   };
-  const flight = new Flight(-1, 0.35, ENTRANCE.pose, put, !calm, () => stage.wake());
+  const flight = new Flight(-1, 0.35, ENTRANCE.pose, put, !calm, () => easel.wake());
   const show = () => {
     set(filled);
     uniforms.eye.value.copy(toMatrix(flight.pose));
@@ -48,7 +48,7 @@ export async function enter(
   };
   show();
   changed(filled);
-  const stage = await Stage.create(host, {
+  const easel = await stage(host, {
     colour,
     uniforms,
     advance(seconds) {
@@ -68,15 +68,15 @@ export async function enter(
     },
   });
   const deaf = flight.listen(host);
-  stage.wake();
+  easel.wake();
   return {
     set(next) {
       view = next;
-      stage.wake();
+      easel.wake();
     },
     dispose() {
       deaf();
-      stage.dispose();
+      easel.dispose();
     },
   };
 }

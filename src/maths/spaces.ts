@@ -18,7 +18,7 @@ const GOLDEN = (1 + Math.sqrt(5)) / 2;
 /** One of each pair of opposite faces of the cube, the octahedron and the dodecahedron. */
 const CUBE = [X, Y, Z];
 const OCTAHEDRON = [1, -1].flatMap((s) => [1, -1].map((t) => unit(0, [1, s, t, 0])));
-const DODECAHEDRON = [1, -1].flatMap((s) =>
+export const DODECAHEDRON = [1, -1].flatMap((s) =>
   [[0, s, GOLDEN, 0] as const, [s, GOLDEN, 0, 0] as const, [GOLDEN, 0, s, 0] as const].map((v) =>
     unit(0, v),
   ),
