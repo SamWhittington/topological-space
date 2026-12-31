@@ -35,8 +35,9 @@ test('opens by itself, and moves on to another space', async ({ page }) => {
   await page.goto('/');
   const first = await picture(page);
   await expect(page.getByRole('heading', { name: 'A closed universe' })).toBeVisible();
-  await page.getByText('Weeks manifold').click();
-  await expect.poll(() => setting(page, 'space')).toBe('weeks');
+  await expect(page.getByRole('radio', { name: 'Weeks manifold' })).toBeChecked();
+  await page.getByText('Seifert–Weber space').click();
+  await expect.poll(() => setting(page, 'space')).toBe('seifert');
   expect(await difference(page, first, await picture(page))).toBeGreaterThan(0.2);
 });
 
@@ -111,7 +112,7 @@ test('a new address is followed at once', async ({ page }) => {
 
 test('nonsense in an address does no harm', async ({ page }) => {
   await open(page, 'space=nowhere&sight=-4&at=1,2,x&walls=perhaps');
-  await expect(page.getByRole('radio', { name: 'Seifert–Weber space' })).toBeChecked();
+  await expect(page.getByRole('radio', { name: 'Weeks manifold' })).toBeChecked();
 });
 
 test('the keyboard alone is enough', async ({ page, browserName }) => {

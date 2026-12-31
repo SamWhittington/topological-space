@@ -17,7 +17,7 @@ const KINDS = [
   ['Spherical', 1],
 ] as const;
 
-const FIRST: SpaceId = 'seifert';
+const FIRST: SpaceId = 'weeks';
 /** The address is written this long (ms) after the last change: browsers refuse a flood. */
 const PAUSE = 400;
 
