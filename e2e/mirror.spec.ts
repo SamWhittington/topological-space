@@ -9,6 +9,9 @@ test('the sparks fly on, and the ball can be turned', async ({ page }) => {
   expect(await difference(page, early, late)).toBeGreaterThan(0.05);
   await page.mouse.move(420, 200);
   await page.mouse.down();
+  await page.mouse.move(425, 200);
+  // Held still for so long that the picture comes to rest.
+  await page.waitForTimeout(600);
   await page.mouse.move(560, 240, { steps: 5 });
   await page.mouse.up();
   // Just after the drag the old picture may still be there.

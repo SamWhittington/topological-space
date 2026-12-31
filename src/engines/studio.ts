@@ -87,8 +87,9 @@ export async function studio(host: HTMLElement, model: Model): Promise<Easel> {
   [controls.minDistance, controls.maxDistance] = reach;
   controls.addEventListener('start', () => {
     controls.autoRotate = false;
-    easel.wake();
   });
+  // Also when a drag goes on after a pause in which the picture has come to rest.
+  controls.addEventListener('change', () => easel.wake());
   made.domElement.addEventListener('wheel', () => easel.wake(), { passive: true });
 
   let pressed = [0, 0];
