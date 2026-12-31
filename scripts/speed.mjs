@@ -14,6 +14,8 @@ const ALL = [
   'surgery',
   'surgery?p=5&q=1',
   'curve',
+  'horizon?runs=off',
+  'horizon?runs=off&time=2',
 ];
 /** All pages, or those that begin with a word given: npm run speed surgery */
 const pages = ALL.filter((name) => name.startsWith(process.argv[2] ?? ''));

@@ -12,7 +12,7 @@ export interface Exhibit {
   id: string;
   title: string;
   /** What it is about, in the menu. */
-  hall: 'The shape of space';
+  hall: 'The shape of space' | 'Spacetimes';
   View: LazyExoticComponent<ComponentType<ExhibitProps>>;
 }
 
@@ -34,5 +34,11 @@ export const EXHIBITS: Exhibit[] = [
     title: 'The sphere-filling curve',
     hall: 'The shape of space',
     View: lazy(() => import('./curve/Curve')),
+  },
+  {
+    id: 'horizon',
+    title: 'The cosmic horizon',
+    hall: 'Spacetimes',
+    View: lazy(() => import('./horizon/Horizon')),
   },
 ];
