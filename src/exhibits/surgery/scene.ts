@@ -5,7 +5,8 @@ import { type Mat, multiply, rotation, translation, unit } from '../../maths/geo
 import type { Scene } from '../../shell/Canvas';
 import { Flight } from '../../shell/flight';
 import { look } from './look';
-import { fill, type Filled, settle, type Slope, type Station } from './model';
+import { type Station } from '../../maths/station';
+import { fill, type Filled, settle, type Slope } from './model';
 
 const CRAFT = 0.03;
 /** Shares of the way to a new slope that are left fade at this rate, per second. */

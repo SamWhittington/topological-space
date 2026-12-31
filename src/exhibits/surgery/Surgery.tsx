@@ -43,7 +43,7 @@ export default function Surgery(props: ExhibitProps) {
         enter={(host, start) => enter(host, start, (filled) => setVolume(filled.volume))}
       />
       <Panel claims={CLAIMS}>
-        <p className={styles.text}>
+        <p>
           The glowing tubes are all one: a neighbourhood of the core of the surgery. Without a
           filling it is the knot itself, infinitely far away.
         </p>

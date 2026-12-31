@@ -13,7 +13,7 @@ import {
   times,
   ZERO,
 } from './complex';
-import { add, apply, dot, form, type Mat, scale, transpose, unit, type Vec } from './geometry';
+import { add, apply, form, type Mat, scale, unit, type Vec } from './geometry';
 import type { Surgery } from './knot';
 
 /** SnapPy's m004: face i of either tetrahedron meets the other so that corner j goes to GLUE[i][j]. */
@@ -211,5 +211,3 @@ function spread([a, b, c, d]: Moebius): number {
   const trace: Complex = plus(a, d);
   return Math.hypot(...plus(over(times(trace, trace), det), [4, 0], -1));
 }
-void dot;
-void transpose;

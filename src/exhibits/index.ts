@@ -29,4 +29,10 @@ export const EXHIBITS: Exhibit[] = [
     hall: 'The shape of space',
     View: lazy(() => import('./surgery/Surgery')),
   },
+  {
+    id: 'curve',
+    title: 'The sphere-filling curve',
+    hall: 'The shape of space',
+    View: lazy(() => import('./curve/Curve')),
+  },
 ];

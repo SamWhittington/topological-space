@@ -1,5 +1,5 @@
 /** What the exhibit says. The numbers in these texts are computed. */
-import { SPACES, type SpaceId } from '../../maths/spaces';
+import type { SpaceId } from '../../maths/spaces';
 import type { Claim } from '../../shell/Claims';
 
 const SPHERE = 2 * Math.PI ** 2;
@@ -181,8 +181,3 @@ export const CURVATURE: Record<-1 | 0 | 1, Claim[]> = {
     },
   ],
 };
-
-export const ALL_CLAIMS: Claim[] = [
-  ...SPACES.flatMap((id) => ABOUT[id].claims),
-  ...Object.values(CURVATURE).flat(),
-];

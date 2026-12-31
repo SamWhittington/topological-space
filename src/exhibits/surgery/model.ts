@@ -1,7 +1,8 @@
 /** The plane of surgery slopes, and what stands in the space that a slope makes. */
-import { dot, form, type Mat, multiply, straighten, type Vec } from '../../maths/geometry';
+import { dot, form, type Vec } from '../../maths/geometry';
 import { COMPLETE, type Surgery, surgery, volume } from '../../maths/knot';
-import { beamAt, clear, type Obstacle, place } from '../../maths/pose';
+import { beamAt, clear, type Obstacle } from '../../maths/pose';
+import { carryBack, type Station } from '../../maths/station';
 import { SIDES, type Tetrahedron, tetrahedra } from '../../maths/tetrahedra';
 
 export const BEAM = 0.022;
@@ -35,20 +36,9 @@ function tube({ u, v }: Surgery): number {
   return Math.asinh((2 * AREA) / Math.abs(u[0] * v[1] - u[1] * v[0])) / 2;
 }
 
-/** A place in the two tetrahedra: in which, and where in it. */
-export interface Station {
-  room: number;
-  pose: Mat;
-}
-
 /** Back in the right tetrahedron, and clear of the tubes and the beams. */
-export function settle({ both, radius }: Filled, { room, pose }: Station, size: number): Station {
-  for (let left = 0; left < 200; left++) {
-    const out = both[room].planes.findIndex((plane) => dot(plane, place(pose)) > 1e-12);
-    if (out < 0) break;
-    pose = straighten(-1, multiply(both[room].glue[out], pose));
-    room = 1 - room;
-  }
+export function settle({ both, radius }: Filled, station: Station, size: number): Station {
+  const { room, pose } = carryBack(both, station);
   const { planes, tubes } = both[room];
   const cores = tubes.map(({ ends: [a, b] }) => (p: Vec): Obstacle => {
     const [x, y] = [dot(a, p), dot(b, p)];

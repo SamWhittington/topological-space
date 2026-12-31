@@ -59,9 +59,9 @@ export interface Meeting {
 
 export interface March {
   room: Room;
-  /** Sines of the radii; without a lamp it is dark at the origin. */
+  /** Sines of the radii of the lamp and the beams, where there are any. */
   lamp?: number;
-  beam: number;
+  beam?: number;
   from: Vec4;
   towards: Vec4;
   /** The angle that a pixel subtends. */
@@ -112,7 +112,7 @@ export function march(m: March): void {
   // Sine and cosine of the distance: a pencil of light spreads as the sine.
   const S = float(0).toVar();
   const C = float(1).toVar();
-  const { line, search } = beamsOf(room, m.beam, p, d);
+  const beams = m.beam ? beamsOf(room, m.beam, p, d) : undefined;
   const width = (T: Float) =>
     abs(S.add(C.mul(T)))
       .mul(shrink(k, T))
@@ -158,16 +158,18 @@ export function march(m: March): void {
       });
     }
 
-    const { first, beam } = search(heights, from, T, end, widest);
-    If(first.lessThan(T), () => {
-      const { square, e, f, a, u, b, v } = line(beam);
-      round(square, m.beam, () => {
-        const [x, y] = [a.add(u.mul(T)).toVar(), b.add(v.mul(T)).toVar()];
-        kind.assign(BEAM);
-        normal.assign(e.mul(x.sub(y.mul(beam.z))).add(f.mul(y.sub(x.mul(beam.z)))));
-        walls.assign(beam.xy);
+    if (beams && m.beam) {
+      const { first, beam } = beams.search(heights, from, T, end, widest);
+      If(first.lessThan(T), () => {
+        const { square, e, f, a, u, b, v } = beams.line(beam);
+        round(square, m.beam!, () => {
+          const [x, y] = [a.add(u.mul(T)).toVar(), b.add(v.mul(T)).toVar()];
+          kind.assign(BEAM);
+          normal.assign(e.mul(x.sub(y.mul(beam.z))).add(f.mul(y.sub(x.mul(beam.z)))));
+          walls.assign(beam.xy);
+        });
       });
-    });
+    }
     m.pillars?.(p, d, (square, finer, covector) => {
       round(
         square,

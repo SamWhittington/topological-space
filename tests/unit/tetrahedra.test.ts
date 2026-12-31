@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { apply, dot, form, multiply, type Mat, type Vec, IDENTITY } from '../../src/maths/geometry';
 import { COMPLETE, surgery } from '../../src/maths/knot';
+import { climb } from '../../src/maths/station';
 import { GLUE, SIDES, tetrahedra } from '../../src/maths/tetrahedra';
 
 const close = (a: Mat, b: Mat, digits: number) =>
@@ -90,5 +91,39 @@ describe.each([
         }),
       ),
     );
+  });
+});
+
+/** The walls that one passes on the way round an edge: tetrahedron and face. */
+function round(a: number, b: number): [number, number][] {
+  const path: [number, number][] = [];
+  let [t, face, other] = [0, a, b];
+  do {
+    path.push([t, face]);
+    [t, face, other] = [1 - t, GLUE[face][other], GLUE[face][face]];
+  } while (!(t === 0 && face === a && other === b));
+  return path;
+}
+const PAIRS = SIDES.flatMap((a) => SIDES.filter((b) => b > a).map((b): [number, number] => [a, b]));
+
+describe('the floors of the figure-eight knot', () => {
+  it('climbs nothing in all on the way round an edge', () => {
+    for (const [a, b] of PAIRS)
+      expect(round(a, b).reduce((sum, [t, face]) => sum + climb(t, face), 0)).toBe(0);
+    // And back through the same wall is as far down.
+    for (const t of [0, 1])
+      for (const i of SIDES) expect(climb(t, i) + climb(1 - t, GLUE[i][i])).toBe(0);
+    // The conditions on four numbers, one for each pair of faces, leave two free: this one, and the
+    // difference of the two tetrahedra, which only says where each counts from.
+    const rows = PAIRS.map(([a, b]) => {
+      const row = [0, 0, 0, 0];
+      for (const [t, face] of round(a, b))
+        row[t ? GLUE.findIndex((g, i) => g[i] === face) : face] += t ? -1 : 1;
+      return row;
+    });
+    const [first, second] = [rows[0], rows.find((row) => row.some((x, i) => x && !rows[0][i]))!];
+    expect(first).toEqual([1, 0, -1, 0]);
+    expect(second.map(Math.abs)).toEqual([0, 1, 0, 1]);
+    for (const row of rows) expect([row[0] + row[2], row[1] + row[3]]).toEqual([0, 0]);
   });
 });

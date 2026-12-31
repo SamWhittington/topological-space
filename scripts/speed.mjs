@@ -9,7 +9,12 @@ import { preview } from 'vite';
 const SPACES = 'torus quarter wendt quaternion octahedral poincare seifert weeks meyerhoff'.split(
   ' ',
 );
-const ALL = [...SPACES.map((space) => `universe?space=${space}`), 'surgery', 'surgery?p=5&q=1'];
+const ALL = [
+  ...SPACES.map((space) => `universe?space=${space}`),
+  'surgery',
+  'surgery?p=5&q=1',
+  'curve',
+];
 /** All pages, or those that begin with a word given: npm run speed surgery */
 const pages = ALL.filter((name) => name.startsWith(process.argv[2] ?? ''));
 const server = await preview({ preview: { port: 0 } });

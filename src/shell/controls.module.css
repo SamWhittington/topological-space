@@ -196,3 +196,8 @@
   background: var(--raised);
   cursor: pointer;
 }
+
+.panel > p {
+  margin: 0;
+  color: var(--muted);
+}

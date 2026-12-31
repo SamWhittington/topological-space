@@ -26,6 +26,8 @@ export interface Picture {
     jitter: { value: Vector2 };
     weight: { value: number };
   };
+  /** How many samples a pixel gets at rest, where 32 are not enough. */
+  samples?: number;
   /** Moves the picture on by some seconds; false once it is at rest. */
   advance(seconds: number): boolean;
 }
@@ -126,7 +128,7 @@ export class Stage {
     this.draw(moving ? this.scale : 1);
     this.time();
     // Where a sample takes long, by software, one has to do.
-    const refines = this.samples < SAMPLES && elapsed < 300;
+    const refines = this.samples < (this.picture.samples ?? SAMPLES) && elapsed < 300;
     this.request = moving || refines ? requestAnimationFrame(this.frame) : 0;
     if (this.request) return;
     this.last = 0;
