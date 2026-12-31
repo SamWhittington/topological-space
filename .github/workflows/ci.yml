@@ -62,7 +62,7 @@ jobs:
 
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: [check, browsers]
+    needs: check
     runs-on: ubuntu-latest
     permissions:
       pages: write
