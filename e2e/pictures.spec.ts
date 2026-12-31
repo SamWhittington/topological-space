@@ -7,6 +7,8 @@ const PICTURES: Record<string, string> = {
   flow: 'flow?runs=off&time=0.76',
   'flow-ricci': 'flow?runs=off&time=0.5&law=ricci&balls=3',
   quintic: 'quintic?runs=off',
+  entanglement: 'entanglement?runs=off&distance=0.8',
+  'entanglement-apart': 'entanglement?runs=off&distance=0.95',
   drum: 'drum?runs=off',
   'drum-star': 'drum?runs=off&surface=star&tone=9',
   nil: 'geometries',
