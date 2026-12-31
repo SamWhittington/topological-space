@@ -7,6 +7,8 @@ const PICTURES: Record<string, string> = {
   flow: 'flow?runs=off&time=0.76',
   'flow-ricci': 'flow?runs=off&time=0.5&law=ricci&balls=3',
   quintic: 'quintic?runs=off',
+  moves: 'moves?runs=off&time=0',
+  'moves-last': 'moves?runs=off&time=4.2',
   corrugated: 'corrugated?runs=off&steps=3',
   'corrugated-one': 'corrugated?runs=off&steps=1',
   'exotic-piece': 'exotic?runs=off&part=piece',

@@ -19,6 +19,7 @@ const ALL = [
   'mirror?runs=on',
   'flow?runs=on&balls=4',
   'quintic?runs=on&degree=9',
+  'moves?runs=on',
   'corrugated?runs=on&steps=3',
   'exotic?runs=on',
   'exotic?runs=on&part=piece',

@@ -61,6 +61,8 @@ export function threads(
     mesh,
     set,
     s: varying(s) as unknown as Float,
+    /** The angle round the tube, against a direction that is carried along. */
+    turn: varying(turn) as unknown as Float,
     /** The number of the tube. */
     which: varying(float(instanceIndex)) as unknown as Float,
   };
