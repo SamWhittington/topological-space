@@ -1,0 +1,23 @@
+.left {
+  fill: rgb(120 60 200 / 0.22);
+}
+.right {
+  fill: rgb(230 140 50 / 0.2);
+}
+.line {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 0.012;
+}
+.round {
+  fill: none;
+  stroke: #ffc46b;
+  stroke-width: 0.012;
+  stroke-dasharray: 0.001 0.035;
+  stroke-linecap: round;
+}
+.left ~ text {
+  fill: var(--muted);
+  font-size: 0.085px;
+  text-anchor: middle;
+}
