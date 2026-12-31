@@ -2,7 +2,7 @@ import type { Claim } from '../../shell/Claims';
 
 export const CLAIMS: Claim[] = [
   {
-    text: 'A sphere can be turned inside out without a tear or a crease, if it may pass through itself. Smale proved it in the 1950s, long before anyone had seen how.',
+    text: 'A sphere can be turned inside out without a tear or a crease, if it may pass through itself. Smale proved it in the 1950s, some years before anyone could show how.',
     status: 'theorem',
     source: {
       cite: 'Smale, A classification of immersions of the two-sphere',
@@ -10,7 +10,7 @@ export const CLAIMS: Claim[] = [
     },
   },
   {
-    text: 'What you see is exact: one formula gives every point at every moment. Nowhere on the way is the surface creased.',
+    text: 'What you see is exact: explicit formulas give every point at every moment. Nowhere on the way is the surface creased.',
     status: 'checked',
     source: {
       cite: 'Bednorz and Bednorz, Analytic sphere eversion using ruled surfaces',
@@ -19,7 +19,7 @@ export const CLAIMS: Claim[] = [
     test: 'is never creased or torn on the way',
   },
   {
-    text: 'Halfway neither side is the outer one: a quarter turn brings gold to where blue was.',
+    text: 'With twofold symmetry neither side is the outer one halfway: a quarter turn brings gold to where blue was.',
     status: 'checked',
     test: 'has no side that is the outer one: a quarter turn swaps the two',
   },

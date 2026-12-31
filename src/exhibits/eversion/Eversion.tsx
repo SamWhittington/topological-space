@@ -9,7 +9,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { time: calm ? -0.25 : -1, runs: !calm, symmetry: '2', cut: 0, ribbons: false };
 
 const WAYS = [
-  ['2', 'Twofold: with the fewest events'],
+  ['2', 'Twofold: the simplest known'],
   ['3', 'Threefold: through Boy’s surface'],
 ] as const;
 

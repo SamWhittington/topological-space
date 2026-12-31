@@ -21,10 +21,10 @@ export default function Curve(props: ExhibitProps) {
       <Panel claims={CLAIMS}>
         <p>
           You are inside the space round the figure-eight knot. Its floors are surfaces, one above
-          the other. Gold: in that direction you would climb. Blue: you would descend.
+          the other. Gold: that way you come out above the one you set out from. Blue: below it.
         </p>
       </Panel>
-      <Dial note="Drag to look, scroll to fly. Draw the dial out slowly and watch one border fold itself over the whole sky.">
+      <Dial note="Drag to look, scroll to fly. Draw the dial out slowly and watch the border fold itself over the whole sky.">
         <Slider
           label="How far you look"
           min={0}

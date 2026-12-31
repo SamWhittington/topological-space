@@ -45,6 +45,12 @@ function step(z: Complex, w: Complex, p: number, q: number, turn: number): [Comp
   ];
 }
 
+/** The angles of the triangle 0, 1, z, which are those of the ideal tetrahedron of that shape. */
+function angles(z: Complex): number[] {
+  const [a, b] = [log(z)[1], log(over(ONE, less(z)))[1]];
+  return [a, b, Math.PI - a - b];
+}
+
 /** The unfilled complement is the limit of slopes far out; so far it differs by less than anyone sees. */
 export const COMPLETE = 1e4;
 
@@ -60,7 +66,7 @@ export function surgery(p: number, q: number): Surgery | null {
       [z, w] = next;
       if (moved < 1e-14) break;
     }
-    if (!(z[1] > 1e-3 && w[1] > 1e-3)) return null;
+    if (![z, w].every((shape) => angles(shape).every((a) => a > 1e-3))) return null;
   }
   return { z, w, ...holonomy(z, w) };
 }
@@ -81,12 +87,5 @@ function zeta(s: number): number {
   return total + 20 ** (1 - s) / (s - 1) + 20 ** -s / 2 + (s * 20 ** (-s - 1)) / 12;
 }
 
-/** The volume of the ideal tetrahedron of a shape: its angles are those of the triangle 0, 1, z. */
-function tetrahedron(z: Complex): number {
-  const angles = [log(z)[1], log(over(ONE, less(z)))[1]];
-  return [...angles, Math.PI - angles[0] - angles[1]].reduce(
-    (total, a) => total + lobachevsky(a),
-    0,
-  );
-}
-export const volume = ({ z, w }: Surgery) => tetrahedron(z) + tetrahedron(w);
+export const volume = ({ z, w }: Surgery) =>
+  [...angles(z), ...angles(w)].reduce((total, a) => total + lobachevsky(a), 0);

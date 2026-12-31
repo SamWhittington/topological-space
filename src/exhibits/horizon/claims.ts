@@ -2,7 +2,7 @@ import type { Claim } from '../../shell/Claims';
 
 export const CLAIMS: Claim[] = [
   {
-    text: 'This is de Sitter space: what Einstein’s equations give for a universe that has a cosmological constant and nothing else that counts. Its galaxies rest, and the space between them grows by the same share in every span of time.',
+    text: 'This is de Sitter space: what Einstein’s equations give for a universe with a positive cosmological constant and nothing else that counts. Its galaxies rest, and the space between them grows by the same share in every span of time.',
     status: 'theorem',
     source: {
       cite: 'Spradlin, Strominger and Volovich, Les Houches lectures on de Sitter space',
@@ -20,7 +20,7 @@ export const CLAIMS: Claim[] = [
     test: 'stretches light as the frequencies in five dimensions say',
   },
   {
-    text: 'In 1998 distant supernovae showed that our universe grows ever faster. If dark energy is a cosmological constant, this is our future. Whether it is constant is being tested now: surveys of galaxies have given hints that it weakens.',
+    text: 'In 1998 distant supernovae showed that our universe grows ever faster. If dark energy is a cosmological constant, this is our future. Whether it is constant is being tested now: a survey of galaxies, taken together with the cosmic microwave background and supernovae, hints that it weakens.',
     status: 'observation',
     source: {
       cite: 'DESI DR2 results II; the discovery is due to Riess et al. and Perlmutter et al.',

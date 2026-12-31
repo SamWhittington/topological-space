@@ -45,7 +45,7 @@ export default function Surgery(props: ExhibitProps) {
       <Panel claims={CLAIMS}>
         <p>
           The glowing tubes are all one: a neighbourhood of the core of the surgery. Without a
-          filling it is the knot itself, infinitely far away.
+          filling, the knot lies infinitely far down the tube.
         </p>
       </Panel>
       <Dial note="Drag the point to choose how the knot is filled. Dots are closed spaces; in the dark middle there is no hyperbolic one.">

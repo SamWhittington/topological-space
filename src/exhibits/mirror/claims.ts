@@ -2,7 +2,7 @@ import type { Claim } from '../../shell/Claims';
 
 export const CLAIMS: Claim[] = [
   {
-    text: 'This is anti-de Sitter space: what Einstein’s equations give where the cosmological constant is negative. At every moment space is hyperbolic. Its cells are all dodecahedra of one size with right angles, and its edge is infinitely far away.',
+    text: 'This is anti-de Sitter space: what Einstein’s equations give for empty space with a negative cosmological constant. At every moment space is hyperbolic. Its cells are all dodecahedra of one size with right angles, and its edge is infinitely far away.',
     status: 'checked',
     test: 'has edges that are all as long, and four right angles round each',
   },
@@ -12,12 +12,12 @@ export const CLAIMS: Claim[] = [
     test: 'lets light reach the edge in finite time',
   },
   {
-    text: 'Whatever is thrown from one point meets again at one point, however fast and in whatever direction it was thrown. Slow sparks turn back early and fast ones late, and all arrive together.',
+    text: 'Whatever is thrown from one point meets again at one point, however fast and in whatever direction it was thrown. Slow sparks turn back near and fast ones far out, and all arrive together.',
     status: 'checked',
     test: 'brings together again at one point, after the time π, whatever is thrown from one',
   },
   {
-    text: 'Gravity in here may be the same thing, in every detail, as a theory without gravity that lives on the edge alone. It is the best tested idea of how space could emerge from something else, and it is not proved.',
+    text: 'Gravity in here may be the same thing, in every detail, as a theory without gravity that lives on the edge alone. This has passed many checks by calculation and none by experiment, and it is not proved.',
     status: 'conjecture',
     source: {
       cite: 'Maldacena, The large N limit of superconformal field theories and supergravity',

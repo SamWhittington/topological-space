@@ -54,8 +54,8 @@ export default function Horizon(props: ExhibitProps) {
             <b>{time.toFixed(1)}</b> Hubble times
           </span>
           <span>
-            Of {count(visible(room))} galaxies in sight, {count(reachable(room))} can still be
-            reached
+            Light of {count(visible(room))} galaxies has reached you; {count(reachable(room))} can
+            still be reached
           </span>
         </Slider>
         <Check

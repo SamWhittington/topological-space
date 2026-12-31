@@ -2,7 +2,7 @@ import type { Claim } from '../../shell/Claims';
 
 export const CLAIMS: Claim[] = [
   {
-    text: 'Every closed 3-manifold in which each loop can be shrunk to a point is a 3-sphere. Perelman proved it, and with it Thurston’s picture of all 3-manifolds, by letting space flow like this and cutting it where it pinches.',
+    text: 'Every closed 3-manifold in which each loop can be shrunk to a point is a 3-sphere. Perelman proved it, and with it Thurston’s picture of all 3-manifolds, by letting space flow by its Ricci curvature, the second choice here, and cutting it where it pinches.',
     status: 'theorem',
     source: {
       cite: 'Perelman, Ricci flow with surgery on three-manifolds; the flow is Hamilton’s',
@@ -20,7 +20,7 @@ export const CLAIMS: Claim[] = [
     test: 'cuts a thin neck and lets a wide one be',
   },
   {
-    text: 'For nearly every surface that starts to flow by its mean curvature, all that ever happens is what you see here: necks that pinch and balls that vanish.',
+    text: 'For nearly every closed surface that does not cross itself, only two things go wrong as it flows by its mean curvature: necks pinch and balls vanish.',
     status: 'theorem',
     source: {
       cite: 'Bamler and Kleiner, On the multiplicity one conjecture, with Chodosh, Choi, Mantoulidis and Schulze',

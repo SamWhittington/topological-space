@@ -34,6 +34,33 @@ describe('the Hopf fibration', () => {
     expect(linking(curve(FIBRES[0], 3, 1), curve(FIBRES[2], 3, 1), 700)).toBeCloseTo(3, 1);
   });
 
+  it('keeps angles, and takes circles through its centre to straight lines', () => {
+    const h = 1e-5;
+    const [a, b] = [FIBRES[1], FIBRES[2]];
+    for (const t of [0.3, 1.7, 4]) {
+      // Two crossing ways on the sphere, and their images.
+      const at = onFibre(a, 1, 1, t);
+      const aim = [onFibre(a, 1, 1, t + h), onFibre(b, 1, 1, t)].map((to) => {
+        const way = to.map((x, i) => x - at[i]);
+        const size = Math.hypot(...way);
+        const near = at.map((x, i) => x + (h * way[i]) / size);
+        return near.map((x) => x / Math.hypot(...near));
+      });
+      const angle = (o: number[], [p, q]: number[][]) => {
+        const [u, v] = [p, q].map((x) => x.map((c, i) => c - o[i]));
+        const inner = u.reduce((sum, x, i) => sum + x * v[i], 0);
+        return inner / Math.hypot(...u) / Math.hypot(...v);
+      };
+      expect(angle(project(at), aim.map(project))).toBeCloseTo(angle(at, aim), 3);
+    }
+    // The circle through (0, 0, 0, 1) and (0.6, 0.8, 0, 0).
+    for (const t of [0.4, 1, 2.5, 4]) {
+      const [x, y, z] = project([0.6 * Math.cos(t), 0.8 * Math.cos(t), 0, Math.sin(t)]);
+      expect(x * 0.8 - y * 0.6).toBeCloseTo(0, 12);
+      expect(z).toBe(0);
+    }
+  });
+
   it('closes every fibre, and only at the end', () => {
     for (const [p, q] of [
       [1, 1],

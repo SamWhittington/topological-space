@@ -7,7 +7,7 @@ const COHOMOLOGY = {
 
 export const CLAIMS: Claim[] = [
   {
-    text: 'The space round the figure-eight knot is a stack of surfaces: a torus with one puncture, carried round a circle and glued to itself with a twist. The colour of a direction says how many floors you climb if you go that way.',
+    text: 'The space round the figure-eight knot is a stack of surfaces: a torus with one puncture, carried round a circle and glued to itself after a stretch one way and a squeeze the other. The colour of a direction says how many floors you climb if you go that way.',
     status: 'theorem',
     source: {
       cite: 'Jørgensen, Compact 3-manifolds of constant negative curvature fibering over the circle',
@@ -23,12 +23,12 @@ export const CLAIMS: Claim[] = [
     text: 'Unrolled, one such surface is a disc whose edge runs through every point of the sphere at infinity: a curve that fills the sphere.',
     status: 'theorem',
     source: {
-      cite: 'Cannon and Thurston, Group invariant Peano curves',
-      url: 'https://doi.org/10.2140/gt.2007.11.1315',
+      cite: 'Bowditch, The Cannon–Thurston map for punctured-surface groups; Cannon and Thurston, without punctures',
+      url: 'https://doi.org/10.1007/s00209-006-0012-4',
     },
   },
   {
-    text: 'Gold lies above the surface that you are on and blue below. The farther you look, the more finely the border between them folds, as the curve does.',
+    text: 'Gold lies above the surface you set out from, blue below. The farther you look, the more finely the border between them folds, as the curve does.',
     status: 'theorem',
     source: COHOMOLOGY,
   },

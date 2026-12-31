@@ -115,6 +115,41 @@ describe('Dehn surgery on the figure-eight knot', () => {
     }
     expect(last).toBeLessThan(2.0298832128193);
   });
+
+  it('loses less and less volume on a straight way out', () => {
+    for (const [x, y] of [
+      [1, 0.02],
+      [1, 0.3],
+      [0.5, 0.5],
+      [0, 1],
+      [-0.8, 0.31],
+    ]) {
+      let last = 0;
+      for (let r = 0.5; r < 40; r *= 1.12) {
+        const found = surgery(x * r, y * r);
+        // Once there is a space, there is one from there on.
+        expect(found !== null || last === 0).toBe(true);
+        if (!found) continue;
+        expect(volume(found)).toBeGreaterThan(last);
+        last = volume(found);
+      }
+      // Neumann and Zagier: far out, pi^2 over the squared length of the slope on a cusp of area one.
+      const far = surgery(x * 60, y * 60);
+      const loss = (Math.PI ** 2 * 2 * Math.sqrt(3)) / (3600 * (x * x + 12 * y * y));
+      expect((2.0298832128 - volume(far!)) / loss).toBeCloseTo(1, 1);
+    }
+  });
+
+  it('is the same for a slope and its mirror image, and never flat', () => {
+    for (let q = 0.05; q < 4.6; q += 0.3)
+      for (let p = 0.05; p < 9.5; p += 0.45) {
+        const [one, other] = [surgery(p, q), surgery(-p, q)];
+        expect(one === null, `${p}, ${q}`).toBe(other === null);
+        if (!one || !other) continue;
+        expect(volume(one)).toBeCloseTo(volume(other), 9);
+        expect(volume(one)).toBeGreaterThan(1e-3);
+      }
+  });
 });
 
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);

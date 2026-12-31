@@ -29,13 +29,16 @@ export const CLAIMS: Claim[] = [
     },
   },
   {
-    text: 'Filling always loses volume. The farther out the slope, the less it loses, and the space of the knot is the limit.',
+    text: 'Filling always loses volume. Go straight out from the middle and it loses less and less; the space of the knot is the limit.',
     status: 'theorem',
-    source: THURSTON,
-    test: 'only ever loses volume',
+    source: {
+      cite: 'Thurston, The geometry and topology of three-manifolds, theorem 6.5.6',
+      url: 'https://library.slmath.org/books/gt3m/PDF/6.pdf',
+    },
+    test: 'loses less and less volume on a straight way out',
   },
   {
-    text: 'Between the whole slopes the space is hyperbolic too, but round the core it does not close up smoothly.',
+    text: 'Between the dots, outside the dark middle, the space is hyperbolic too, but round the core it does not close up smoothly.',
     status: 'theorem',
     source: THURSTON,
   },
