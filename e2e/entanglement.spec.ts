@@ -7,7 +7,7 @@ test('the film snaps when the regions are drawn apart', async ({ page }) => {
     .locator('output')
     .filter({ hasText: /area|tube/ })
     .last();
-  const distance = page.getByRole('slider', { name: 'Distance between the regions' });
+  const distance = page.getByRole('slider', { name: 'Distance between the sheets' });
   for (const [value, one, other] of [
     ['0.6', 'Joined', 'saves an area of 3.9'],
     ['0.95', 'Apart', 'a tube would cost 0.5'],

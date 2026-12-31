@@ -2,7 +2,7 @@ import type { Claim } from '../../shell/Claims';
 
 export const CLAIMS: Claim[] = [
   {
-    text: 'Take anti-de Sitter space, which is curved alike everywhere, and glue parts of it together. The result can be a black hole. No mass is needed, and nowhere is the curvature any different.',
+    text: 'Take anti-de Sitter space, which is curved alike everywhere, and glue parts of it together. The result can be a black hole. No matter is needed, and nowhere is the curvature any different.',
     status: 'theorem',
     source: {
       cite: 'Åminneborg, Bengtsson, Holst and Peldán, Making anti-de Sitter black holes; the first, in three dimensions, is by Bañados, Teitelboim and Zanelli',
@@ -15,7 +15,7 @@ export const CLAIMS: Claim[] = [
     test: 'has a horizon of the area 4 pi, whatever its shape',
   },
   {
-    text: 'Outside, light goes just as in hyperbolic space, so what you see is exact. The horizon is infinitely high in this picture: light from there never comes.',
+    text: 'Outside, light takes the same paths as in hyperbolic space, so the shapes you see are exact; brightness is not. The horizon is infinitely high in this picture: light from there never comes.',
     status: 'checked',
     test: 'bends light outside exactly as hyperbolic space does',
   },

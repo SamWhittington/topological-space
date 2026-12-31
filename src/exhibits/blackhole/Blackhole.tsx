@@ -15,13 +15,13 @@ export default function Blackhole(props: ExhibitProps) {
     <>
       <Canvas
         view={{ height }}
-        label="Hovering over a black hole, inside a hall whose walls are glued. Arrow keys turn, W A S D move, Q and E roll."
+        label="Hovering outside a black hole, inside a hall whose walls are glued. Arrow keys turn, W A S D move, Q and E roll."
         enter={(host, view) => enter(host, view, (now) => set({ height: now }))}
       />
       <Panel claims={CLAIMS}>
         <p>
-          The black sky is the hole. Below, in blue, is the edge of space, a mirror. Every wall is a
-          door: you come in again on the other side.
+          The black sky is the hole. Below, in blue, is the edge of space, which we take to be a
+          mirror. Every wall is a door: you come in again on the other side.
         </p>
       </Panel>
       <Dial note="All frames burn alike. What you see of them is how much slower or faster time runs there than where you are.">

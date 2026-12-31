@@ -34,13 +34,14 @@ export default function Entanglement(props: ExhibitProps) {
           onChange={(next) => set({ along: next })}
         >
           <span>
-            One swells and the other shrinks, but all areas stay: it is a motion of the space.
+            One region swells and the other shrinks, but what the tube saves stays the same: it is a
+            motion of the space.
           </span>
         </Slider>
       </Panel>
-      <Dial note="The film that shines is the smaller one. The faint lines show the other, where there is one.">
+      <Dial note="The film that shines is the smaller one. The faint lines show its rival, where there is one. Areas are in units of the radius of curvature squared.">
         <Slider
-          label="Distance between the regions"
+          label="Distance between the sheets"
           min={NEAREST}
           max={FARTHEST}
           value={distance}
