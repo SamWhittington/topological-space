@@ -19,6 +19,7 @@ const ALL = [
   'mirror?runs=on',
   'flow?runs=on&balls=4',
   'quintic?runs=on&degree=9',
+  'insulator?runs=on',
   'minimal?family=schwarz&runs=on',
   'minimal?family=costa&runs=on',
   'eversion?runs=on',

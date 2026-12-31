@@ -7,6 +7,8 @@ const PICTURES: Record<string, string> = {
   flow: 'flow?runs=off&time=0.76',
   'flow-ricci': 'flow?runs=off&time=0.5&law=ricci&balls=3',
   quintic: 'quintic?runs=off',
+  insulator: 'insulator?runs=off',
+  'insulator-closed': 'insulator?runs=off&m=2&notch=off',
   minimal: 'minimal?runs=off&turn=0.9',
   'minimal-gyroid': 'minimal?runs=off&family=schwarz&turn=0.90730&soap=off',
   'minimal-costa': 'minimal?runs=off&family=costa',

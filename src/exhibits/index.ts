@@ -17,6 +17,7 @@ export interface Exhibit {
     | 'Surfaces'
     | 'Knots and four dimensions'
     | 'Spacetimes'
+    | 'Matter'
     | 'Strings and amplitudes';
   View: LazyExoticComponent<ComponentType<ExhibitProps>>;
 }
@@ -75,6 +76,12 @@ export const EXHIBITS: Exhibit[] = [
     title: 'Minimal surfaces',
     hall: 'Surfaces',
     View: lazy(() => import('./minimal/Minimal')),
+  },
+  {
+    id: 'insulator',
+    title: 'Topological matter',
+    hall: 'Matter',
+    View: lazy(() => import('./insulator/Insulator')),
   },
   {
     id: 'quintic',
