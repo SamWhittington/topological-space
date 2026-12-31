@@ -7,6 +7,8 @@ const PICTURES: Record<string, string> = {
   flow: 'flow?runs=off&time=0.76',
   'flow-ricci': 'flow?runs=off&time=0.5&law=ricci&balls=3',
   quintic: 'quintic?runs=off',
+  drum: 'drum?runs=off',
+  'drum-star': 'drum?runs=off&surface=star&tone=9',
   nil: 'geometries',
   sphere3: 'geometries?k=0.75&t=0.4330127',
   sl2: 'geometries?k=-0.9&t=0.5',
