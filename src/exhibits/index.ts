@@ -90,6 +90,12 @@ export const EXHIBITS: Exhibit[] = [
     View: lazy(() => import('./hyperbolic/Hyperbolic')),
   },
   {
+    id: 'cosmos',
+    title: 'Polytopes of the cosmos',
+    hall: 'Strings and amplitudes',
+    View: lazy(() => import('./cosmos/Cosmos')),
+  },
+  {
     id: 'quintic',
     title: 'A slice of a Calabi–Yau space',
     hall: 'Strings and amplitudes',

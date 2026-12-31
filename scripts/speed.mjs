@@ -19,6 +19,7 @@ const ALL = [
   'mirror?runs=on',
   'flow?runs=on&balls=4',
   'quintic?runs=on&degree=9',
+  'cosmos?runs=on',
   'hyperbolic?runs=on',
   'hyperbolic?runs=on&lattice=kagome&ring=on',
   'insulator?runs=on',

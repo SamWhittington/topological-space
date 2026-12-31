@@ -1,0 +1,20 @@
+.figure {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+
+  & svg {
+    flex: none;
+    width: 5.5rem;
+    fill: none;
+    stroke: var(--quiet, #8b95a7);
+    stroke-width: 0.03;
+  }
+
+  & polyline {
+    stroke: #ffb04a;
+    stroke-width: 0.06;
+    stroke-linecap: round;
+  }
+}
