@@ -20,29 +20,27 @@ import {
   vec2,
   vec4,
 } from 'three/tsl';
-import type { Cell } from '../maths/cell';
 import { cn, sn } from '../maths/geometry';
 import { beamsOf } from './beams';
+import type { Room } from './rooms';
+import { rounds } from './rounds';
 import {
   arc,
-  entry,
   type Float,
   form,
   fromOrigin,
   gradient,
   type Int,
-  matrices,
-  nearest,
   reaches,
   shrink,
   type Square,
-  toMatrix,
   type Vec4,
 } from './nodes';
 
 export const LAMP = 1;
 export const BEAM = 2;
 export const BODY = 3;
+export const PILLAR = 4;
 
 /** Where a ray meets something. */
 export interface Meeting {
@@ -60,9 +58,9 @@ export interface Meeting {
 }
 
 export interface March {
-  cell: Cell;
-  /** Sines of the radii. */
-  lamp: number;
+  room: Room;
+  /** Sines of the radii; without a lamp it is dark at the origin. */
+  lamp?: number;
   beam: number;
   from: Vec4;
   towards: Vec4;
@@ -73,6 +71,15 @@ export interface March {
   steps: number;
   /** Tests for further things: calls `found` with T and the covector of the surface. */
   bodies?(p: Vec4, d: Vec4, distance: Float, found: (T: Float, normal: Vec4) => void): void;
+  /**
+   * Tests for further round things: calls `found` with their square, by a measure in which their edge is at
+   * 1 and which is `finer` than length there, and with the covector of the surface at T.
+   */
+  pillars?(
+    p: Vec4,
+    d: Vec4,
+    found: (square: Square, finer: Float, normal: (T: Float) => Vec4) => void,
+  ): void;
   /** Every stretch of the ray, from p along d as far as T. */
   stretch?(p: Vec4, d: Vec4, T: Float, distance: Float): void;
   /** Every passage through a wall, before the ray is carried back. */
@@ -93,10 +100,10 @@ const LEAVE = 1e-4;
 const STRETCH = 1.1;
 
 export function march(m: March): void {
-  const { k, faces, circumradius } = m.cell;
-  const long = k !== 0 && 2 * circumradius > STRETCH;
+  const { room } = m;
+  const { k } = room;
+  const long = k !== 0 && room.width > STRETCH;
   const most = sn(k, STRETCH) / cn(k, STRETCH);
-  const glues = matrices(faces.map((f) => toMatrix(f.glue)));
 
   const p = vec4(m.from).toVar();
   const d = vec4(m.towards).toVar();
@@ -105,7 +112,7 @@ export function march(m: March): void {
   // Sine and cosine of the distance: a pencil of light spreads as the sine.
   const S = float(0).toVar();
   const C = float(1).toVar();
-  const { line, search } = beamsOf(m.cell, m.beam, p, d);
+  const { line, search } = beamsOf(room, m.beam, p, d);
   const width = (T: Float) =>
     abs(S.add(C.mul(T)))
       .mul(shrink(k, T))
@@ -115,10 +122,11 @@ export function march(m: March): void {
   Loop(m.steps, () => {
     const T = float(1e9).toVar();
     const out = int(0).toVar();
-    // Written out, with the planes as constants. A wall that the ray does not approach is met very far off.
-    const heights = faces.map(({ plane }, i) => {
-      const height = dot(vec4(...plane), p).toVar();
-      const speed = dot(vec4(...plane), d).toVar();
+    // Written out, for the walls may be constants. One that the ray does not approach is met very far off.
+    const heights = room.walls.map((wall, i) => {
+      const plane = wall();
+      const height = dot(plane, p).toVar();
+      const speed = dot(plane, d).toVar();
       const t = max(height.negate(), 1e-9).div(max(speed, 1e-20)).toVar();
       out.assign(select(t.lessThan(T), int(i), out));
       T.assign(min(T, t));
@@ -138,31 +146,17 @@ export function march(m: March): void {
     const normal = vec4(0, 0, 0, 0).toVar();
     const walls = vec2(float(out), float(out)).toVar();
 
-    /** The box of a pixel against a round thing whose edge is at `radius`. */
-    const round = (square: Square, radius: number, met: () => void) => {
-      const near = nearest(k, square);
-      const at = near.T.toVar();
-      const miss = sqrt(max(near.square, 0)).toVar();
-      const wide = width(at).toVar();
-      const [low, high] = [miss.sub(wide.mul(0.5)).toVar(), miss.add(wide.mul(0.5)).toVar()];
-      const full = high.lessThan(radius).toVar();
-      const share = select(full, 1, min(high, radius).sub(max(low, -radius)).div(wide)).toVar();
-      // A thing that covers only part of the pixel is met where the ray is nearest.
-      const hit = select(full, entry(k, square, float(radius ** 2)), at).toVar();
-      If(min(at, hit).greaterThan(from).and(hit.lessThan(T)).and(share.greaterThan(0.004)), () => {
-        T.assign(hit);
-        cover.assign(share);
-        met();
+    const round = rounds(k, { width, from, T, cover });
+    const { lamp } = m;
+    if (lamp) {
+      const bulb = fromOrigin(p, d);
+      If(reaches(k, bulb, widest.add(lamp)), () => {
+        round(bulb, lamp, () => {
+          kind.assign(LAMP);
+          normal.assign(vec4(p.xyz.add(d.xyz.mul(T)), 0));
+        });
       });
-    };
-
-    const bulb = fromOrigin(p, d);
-    If(reaches(k, bulb, widest.add(m.lamp)), () => {
-      round(bulb, m.lamp, () => {
-        kind.assign(LAMP);
-        normal.assign(vec4(p.xyz.add(d.xyz.mul(T)), 0));
-      });
-    });
+    }
 
     const { first, beam } = search(heights, from, T, end, widest);
     If(first.lessThan(T), () => {
@@ -173,6 +167,17 @@ export function march(m: March): void {
         normal.assign(e.mul(x.sub(y.mul(beam.z))).add(f.mul(y.sub(x.mul(beam.z)))));
         walls.assign(beam.xy);
       });
+    });
+    m.pillars?.(p, d, (square, finer, covector) => {
+      round(
+        square,
+        1,
+        () => {
+          kind.assign(PILLAR);
+          normal.assign(covector(T));
+        },
+        finer,
+      );
     });
     m.bodies?.(p, d, distance, (t, covector) => {
       If(t.greaterThan(from).and(t.lessThan(T)), () => {
@@ -199,9 +204,7 @@ export function march(m: March): void {
     If(long ? nothing.and(out.greaterThanEqual(0)) : nothing, () => {
       m.wall?.(out, { at: p, along: d, distance });
       from.assign(-LEAVE);
-      const glue = glues(out);
-      p.assign(glue.mul(p));
-      d.assign(glue.mul(d));
+      room.cross(out, p, d);
       if (k) {
         p.divAssign(sqrt(form(k, p, p).mul(k)));
         d.subAssign(p.mul(form(k, d, p).mul(k)));

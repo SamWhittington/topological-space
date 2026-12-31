@@ -1,15 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { fromNumbers, toNumbers } from '../../maths/pose';
 import { cell, type SpaceId, SPACES } from '../../maths/spaces';
-import { Claims } from '../../shell/Claims';
-import type { Settings } from '../../shell/address';
+import { Canvas } from '../../shell/Canvas';
+import { Check, Choice, Dial, Panel, Slider } from '../../shell/controls';
+import { useOptions } from '../../shell/options';
 import type { ExhibitProps } from '..';
 import { ABOUT, CURVATURE } from './claims';
 import { CellMap, type MapHandle } from './Map';
 import { lampsInSight, sizesOf } from './model';
-import type { View } from './scene';
-import { Canvas } from './Canvas';
-import styles from './universe.module.css';
+import { enter } from './scene';
 
 const KINDS = [
   ['Hyperbolic', -1],
@@ -17,117 +16,73 @@ const KINDS = [
   ['Spherical', 1],
 ] as const;
 
-const FIRST: SpaceId = 'weeks';
-/** The address is written this long (ms) after the last change: browsers refuse a flood. */
-const PAUSE = 400;
+/** A sight below 0 is the usual one of the space, and `at` is where you are, by six numbers. */
+const START = { space: 'weeks', sight: -1, walls: false, at: '' };
 
-/** What an address asks for, or what is there without one. */
-function parse(settings: Settings) {
-  const id = SPACES.find((s) => s === settings.space) ?? FIRST;
-  const sizes = sizesOf(cell(id));
-  const sight = Number(settings.sight);
-  const at = settings.at?.split(',').map(Number) ?? [];
-  const view: View = {
-    sight: sight > 0 ? Math.min(sight, sizes.far) : sizes.start,
-    walls: settings.walls === 'on',
-  };
-  return { id, view, at: at.length === 6 && at.every(Number.isFinite) ? at : null };
-}
-
-export default function Universe({ settings, onSettings }: ExhibitProps) {
-  const [start] = useState(() => parse(settings));
-  const [id, setId] = useState(start.id);
-  const [view, setView] = useState(start.view);
-  const [at, setAt] = useState(start.at);
+export default function Universe(props: ExhibitProps) {
+  const [options, set] = useOptions(START, props);
   const map = useRef<MapHandle>(null);
-
+  const id = SPACES.find((s) => s === options.space) ?? 'weeks';
   const { k, inradius } = cell(id);
   const { far, start: usual } = sizesOf(cell(id));
-  const about = ABOUT[id];
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      onSettings({
-        space: id,
-        ...(view.sight !== usual && { sight: view.sight.toFixed(2) }),
-        ...(view.walls && { walls: 'on' }),
-        ...(at && { at: at.map((x) => +x.toFixed(4)).join() }),
-      });
-    }, PAUSE);
-    return () => clearTimeout(timer);
-  });
-
-  const go = (next: SpaceId) => {
-    setAt(null);
-    setView({ ...view, sight: sizesOf(cell(next)).start });
-    setId(next);
-  };
-  const images = lampsInSight(k, about.volume, view.sight);
+  const sight = options.sight < 0 ? usual : Math.min(options.sight, far);
+  const { walls } = options;
+  const at = options.at.split(',').map(Number);
+  const from = at.length === 6 && at.every(Number.isFinite) ? fromNumbers(k, at) : null;
+  const images = lampsInSight(k, ABOUT[id].volume, sight);
 
   return (
     <>
       <Canvas
         key={id}
-        id={id}
-        from={at && fromNumbers(k, at)}
-        view={view}
-        onMove={(pose, still) => {
-          map.current?.show(pose);
-          if (still) setAt(toNumbers(k, pose));
-        }}
+        view={{ sight, walls }}
+        label={`Inside the ${ABOUT[id].name}. Arrow keys turn, W A S D move, Q and E roll.`}
+        enter={(host, start) =>
+          enter(host, id, from, start, (pose, still) => {
+            map.current?.show(pose);
+            if (still)
+              set({
+                at: toNumbers(k, pose)
+                  .map((x) => +x.toFixed(4))
+                  .join(),
+              });
+          })
+        }
       />
-      <section className={styles.panel} aria-label="Settings">
-        {KINDS.map(([kind, curvature]) => (
-          <fieldset key={kind} className={styles.spaces}>
-            <legend>{kind}</legend>
-            {SPACES.filter((s) => cell(s).k === curvature).map((s) => (
-              <label key={s}>
-                <input type="radio" name="space" checked={s === id} onChange={() => go(s)} />
-                <span>{ABOUT[s].name}</span>
-              </label>
-            ))}
-          </fieldset>
+      <Panel claims={[...ABOUT[id].claims, ...CURVATURE[k]]}>
+        {KINDS.map(([legend, curvature]) => (
+          <Choice<SpaceId>
+            key={legend}
+            name="space"
+            legend={legend}
+            options={SPACES.filter((s) => cell(s).k === curvature).map((s) => [s, ABOUT[s].name])}
+            value={id}
+            onChange={(space) => set({ space, sight: -1, at: '' })}
+          />
         ))}
         <CellMap id={id} ref={map} />
-        <label className={styles.check}>
-          <input
-            type="checkbox"
-            checked={view.walls}
-            onChange={(e) => setView({ ...view, walls: e.target.checked })}
-          />
+        <Check checked={walls} onChange={(shown) => set({ walls: shown })}>
           Show the walls. The two of a colour are one.
-        </label>
-        <details>
-          <summary>What is true here</summary>
-          <Claims claims={[...about.claims, ...CURVATURE[k]]} />
-        </details>
-      </section>
-      <div className={styles.dial}>
-        <label htmlFor="sight">How far you can see</label>
-        <input
-          id="sight"
-          type="range"
+        </Check>
+      </Panel>
+      <Dial note="Drag to look, scroll to fly. Every lamp is the same lamp, and every craft is yours. Light takes no time here.">
+        <Slider
+          label="How far you can see"
           min={0}
           max={far}
-          step={far / 400}
-          value={view.sight}
-          onChange={(e) => setView({ ...view, sight: Number(e.target.value) })}
-        />
-        <output htmlFor="sight">
+          value={sight}
+          onChange={(next) => set({ sight: next })}
+        >
           <span>
-            <b>{(k ? view.sight : view.sight / (2 * inradius)).toFixed(1)}</b>{' '}
+            <b>{(k ? sight : sight / (2 * inradius)).toFixed(1)}</b>{' '}
             {k ? 'radii of curvature' : 'widths of the cell'}
           </span>
           <span>
             On average {images < 10 ? images.toFixed(1) : Math.round(images).toLocaleString('en')}{' '}
             images of the lamp within this distance
           </span>
-        </output>
-        <p>
-          Drag to look, scroll to fly. Every lamp is the same lamp, and every craft is yours. Light
-          takes no time here.
-        </p>
-      </div>
+        </Slider>
+      </Dial>
     </>
   );
 }

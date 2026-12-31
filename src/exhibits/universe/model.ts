@@ -1,6 +1,7 @@
 /** The sizes of things in a universe, by the size of its cell. */
 import type { Cell } from '../../maths/cell';
-import { cn, type Curvature, sn } from '../../maths/geometry';
+import { asn, cn, type Curvature, type Mat, sn, type Vec } from '../../maths/geometry';
+import { beamAt, clear, wrap } from '../../maths/pose';
 
 /** So many crafts can reach into the cell at once: yours, and its images behind near walls. */
 export const MOST_CRAFTS = 8;
@@ -45,4 +46,18 @@ export function lampsInSight(k: Curvature, volume: number, distance: number): nu
     ? 2 * Math.PI * k * (distance - sn(k, distance) * cn(k, distance))
     : (4 / 3) * Math.PI * distance ** 3;
   return ball / volume;
+}
+
+/** Back in the cell, and with the craft clear of the lamp and the beams. */
+export function settle(cell: Cell, { craft, lamp, beam }: Sizes, pose: Mat): Mat {
+  const { k, faces, edges } = cell;
+  const bulb = ([x, y, z]: Vec) => ({
+    away: [x, y, z, 0] as const,
+    distance: asn(k, Math.hypot(x, y, z)),
+    least: lamp + craft,
+  });
+  const beams = edges.map(({ faces: [i, j], product }) =>
+    beamAt(k, faces[i].plane, faces[j].plane, product, beam + craft * 0.6),
+  );
+  return wrap(cell, clear(k, pose, [bulb, ...beams]));
 }

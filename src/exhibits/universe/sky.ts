@@ -1,23 +1,8 @@
 /** What you see from inside a closed universe: beams, a lamp in every cell, and yourself. */
-import {
-  exp,
-  float,
-  Fn,
-  If,
-  int,
-  max,
-  normalize,
-  pow,
-  screenCoordinate,
-  smoothstep,
-  sqrt,
-  uniform,
-  uniformArray,
-  vec3,
-  vec4,
-} from 'three/tsl';
-import { Matrix4, type Node, Vector2, Vector4 } from 'three/webgpu';
+import { exp, float, If, int, max, pow, smoothstep, sqrt, uniform, vec3 } from 'three/tsl';
+import { Matrix4, Vector4 } from 'three/webgpu';
 import { BEAM, BODY, LAMP, march, type Meeting } from '../../engines/cells';
+import { cellRoom } from '../../engines/rooms';
 import {
   arc,
   type Float,
@@ -25,12 +10,12 @@ import {
   fromOrigin,
   gathered,
   gradient,
-  type Int,
   matrices,
   type Vec3,
   type Vec4,
   vectors,
 } from '../../engines/nodes';
+import { view } from '../../engines/view';
 import { type Cell, pairs } from '../../maths/cell';
 import { apply, invert, ORIGIN, sn, type Vec } from '../../maths/geometry';
 import { crafts, paint } from './craft';
@@ -52,9 +37,9 @@ const hue = (turn: number): Vec => {
 export function sky(cell: Cell, sizes: Sizes) {
   const { k, faces, inradius } = cell;
   const palette = PALETTE[k];
+  const { uniforms: eye, picture } = view(0.7);
   const uniforms = {
-    /** The frame of the eye. */
-    eye: uniform(new Matrix4()),
+    ...eye,
     /** The crafts that reach into the cell: maps to their own frames, and their places. */
     crafts: Array.from({ length: MOST_CRAFTS }, () => new Matrix4()),
     places: Array.from({ length: MOST_CRAFTS }, () => new Vector4(...ORIGIN)),
@@ -63,15 +48,9 @@ export function sky(cell: Cell, sizes: Sizes) {
     sight: uniform(1),
     /** How clearly the glued walls show. */
     walls: uniform(0),
-    size: uniform(new Vector2(1, 1)),
-    /** Tangent of half the field of view, upwards. */
-    field: uniform(0.7),
-    jitter: uniform(new Vector2()),
-    weight: uniform(1),
   };
   const frames = matrices(uniforms.crafts);
-  const placed = uniformArray(uniforms.places, 'vec4');
-  const places = (i: Int) => vec4(placed.element(i) as unknown as Vec4);
+  const places = vectors(uniforms.places);
   const lamps = vectors([ORIGIN, ...faces.map((f) => apply(invert(k, f.glue), ORIGIN))]);
 
   const planes = vectors(faces.map((f) => f.plane));
@@ -99,19 +78,12 @@ export function sky(cell: Cell, sizes: Sizes) {
     return colour.mul(palette.lamp).mul(own.add(left).add(right).mul(sizes.power));
   };
 
-  const look = Fn(([pixel]: [Node<'vec2'>]) => {
-    const q = pixel.add(uniforms.jitter).div(uniforms.size).mul(2).sub(1);
-    const { eye, field, size } = uniforms;
-    const slope = vec3(q.x.mul(field).mul(size.x).div(size.y), q.y.mul(field).negate(), -1);
-    const sum = vec3(0, 0, 0).toVar();
-    const through = float(1).toVar();
+  const colour = picture(palette.deep, (sight, film) =>
     march({
-      cell,
+      ...sight,
+      room: cellRoom(cell),
       lamp: sn(k, sizes.lamp),
       beam: sn(k, sizes.beam),
-      from: eye.mul(vec4(0, 0, 0, 1)),
-      towards: eye.mul(vec4(normalize(slope), 0)),
-      pixel: field.mul(2).div(size.y),
       far: sizes.far,
       steps: sizes.steps,
       bodies(p, d, distance, found) {
@@ -124,9 +96,7 @@ export function sky(cell: Cell, sizes: Sizes) {
         // The glow of the lamp in the haze.
         const glow = gathered(fromOrigin(p, d), T);
         const middle = distance.add(arc(k, T).mul(0.5)).toVar();
-        sum.addAssign(
-          palette.lamp.mul(glow.mul(haze(middle)).mul(seen(middle)).mul(through).mul(sizes.glow)),
-        );
+        film.glow(palette.lamp.mul(glow.mul(haze(middle)).mul(seen(middle)).mul(sizes.glow)));
       },
       wall(face, { at, along, distance }) {
         // Panes of coloured glass, of which the two that are glued share a colour. Glass shows more
@@ -139,8 +109,7 @@ export function sky(cell: Cell, sizes: Sizes) {
           .mul(uniforms.walls)
           .toVar();
         const light = panes(face).xyz.mul(seen(distance)).mul(haze(distance));
-        sum.addAssign(light.mul(through).mul(cover));
-        through.mulAssign(cover.oneMinus());
+        film.cover(light, cover);
       },
       meet(meeting, stop) {
         const { kind, at, along, normal, distance, cover } = meeting;
@@ -158,16 +127,15 @@ export function sky(cell: Cell, sizes: Sizes) {
           light.assign(illuminate(meeting, skin, 3).add(skin.mul(0.12)));
         });
         const clear = haze(distance).toVar();
-        const colour = light.mul(seen(distance)).mul(clear).add(palette.deep.mul(clear.oneMinus()));
-        sum.addAssign(colour.mul(through).mul(cover));
-        through.mulAssign(cover.oneMinus());
-        If(through.lessThan(0.02), () => {
+        film.cover(
+          light.mul(seen(distance)).mul(clear).add(palette.deep.mul(clear.oneMinus())),
+          cover,
+        );
+        If(film.open.lessThan(0.02), () => {
           stop();
         });
       },
-    });
-    return vec4(sum.add(palette.deep.mul(through)), uniforms.weight);
-  }).setLayout({ name: 'look', type: 'vec4', inputs: [{ name: 'pixel', type: 'vec2' }] });
-
-  return { colour: look(screenCoordinate.xy), uniforms };
+    }),
+  );
+  return { colour, uniforms };
 }

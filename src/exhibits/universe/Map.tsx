@@ -3,7 +3,7 @@ import { type RefObject, useImperativeHandle, useRef } from 'react';
 import { apply, type Mat, multiply, rotation, translation, type Vec } from '../../maths/geometry';
 import { place } from '../../maths/pose';
 import { cell, type SpaceId } from '../../maths/spaces';
-import styles from './universe.module.css';
+import styles from './map.module.css';
 
 export interface MapHandle {
   show(pose: Mat): void;

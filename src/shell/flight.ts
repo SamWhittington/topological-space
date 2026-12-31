@@ -1,22 +1,13 @@
 /** How you move: every push is taken up smoothly, and glued walls let you through. */
-import type { Cell } from '../../maths/cell';
 import {
-  add,
-  asn,
-  cn,
-  dot,
-  form,
+  type Curvature,
   type Mat,
   multiply,
   rotation,
-  scale,
-  sn,
   straighten,
   translation,
   type Vec,
-} from '../../maths/geometry';
-import { place, wrap } from '../../maths/pose';
-import type { Sizes } from './model';
+} from '../maths/geometry';
 
 /** Turns about, then moves along, the axes of the craft: right, up, back. */
 type Push = [number, number, number, number, number, number];
@@ -37,40 +28,18 @@ const KEYS: Record<string, [axis: number, sign: number]> = {
 /** Shares of a push that are still to come fade at this rate, per second. */
 const EASE = 9;
 
-/** Pushed out of the lamp and the beams, so that the craft slides along them. */
-export function avoid({ k, faces, edges }: Cell, { craft, lamp, beam }: Sizes, pose: Mat): Mat {
-  const push = (away: Vec, distance: number, least: number) => {
-    const p = place(pose);
-    const tangent = add(away, p, -k * form(k, away, p));
-    const size = Math.sqrt(form(k, tangent, tangent));
-    if (distance >= least || size < 1e-9) return;
-    const way = least - distance;
-    const at = add(scale(p, cn(k, way)), tangent, sn(k, way) / size);
-    pose = straighten(k, pose.map((row, i) => [row[0], row[1], row[2], at[i]]) as unknown as Mat);
-  };
-  const [x, y, z] = place(pose);
-  push([x, y, z, 0], asn(k, Math.hypot(x, y, z)), lamp + craft);
-  for (const { faces: pair, product } of edges) {
-    const p = place(pose);
-    const [e, f] = pair.map((i) => faces[i].plane);
-    const [a, b] = [dot(e, p), dot(f, p)];
-    const square = (a * a + b * b - 2 * product * a * b) / (1 - product ** 2);
-    const covector = add(scale(e, a - product * b), f, b - product * a);
-    const away: Vec = [covector[0], covector[1], covector[2], k * covector[3]];
-    push(away, asn(k, Math.sqrt(Math.max(square, 0))), beam + craft * 0.6);
-  }
-  return pose;
-}
-
 export class Flight {
   private readonly left: Push = [0, 0, 0, 0, 0, 0];
   private readonly held = new Set<string>();
   private readonly fingers = new Map<number, { x: number; y: number }>();
 
   constructor(
-    private readonly cell: Cell,
-    private readonly sizes: Sizes,
+    private readonly k: Curvature,
+    /** The size of things here: speeds are in proportion to it. */
+    private readonly unit: number,
     public pose: Mat,
+    /** Where a step really ends: clear of what stands in the way, and back in the cell. */
+    private readonly settle: (pose: Mat) => Mat,
     /** Whether the craft flies by itself, until it is touched. */
     public drifts: boolean,
     private readonly touched: () => void,
@@ -107,14 +76,14 @@ export class Flight {
       const angle = (1.4 / host.clientHeight) * share;
       this.left[1] += dx * angle;
       this.left[0] += dy * angle;
-      this.left[5] -= (spread() - before) * 0.004 * this.cell.inradius;
+      this.left[5] -= (spread() - before) * 0.004 * this.unit;
       touch();
     });
     for (const type of ['pointerup', 'pointercancel'] as const)
       on(type, (e) => this.fingers.delete(e.pointerId));
     on('wheel', (e) => {
       e.preventDefault();
-      this.left[5] += Math.max(-60, Math.min(60, e.deltaY)) * 0.003 * this.cell.inradius;
+      this.left[5] += Math.max(-60, Math.min(60, e.deltaY)) * 0.003 * this.unit;
       touch();
     });
     on('keydown', (e) => {
@@ -130,8 +99,8 @@ export class Flight {
 
   /** Moves on by some seconds; false when there is nothing left to do. */
   advance(seconds: number): boolean {
-    const { cell, sizes, left } = this;
-    const step = cell.inradius * seconds;
+    const { k, unit, left } = this;
+    const step = unit * seconds;
     for (const key of this.held) {
       const [axis, sign] = KEYS[key];
       left[axis] += sign * (axis < 3 ? 0.9 * seconds : 0.7 * step);
@@ -157,9 +126,9 @@ export class Flight {
       );
     if (way) {
       const ahead: Vec = [now[3] / way, now[4] / way, now[5] / way, 0];
-      this.pose = avoid(cell, sizes, multiply(this.pose, translation(cell.k, ahead, way)));
+      this.pose = this.settle(multiply(this.pose, translation(k, ahead, way)));
     }
-    this.pose = straighten(cell.k, wrap(cell, this.pose));
+    this.pose = straighten(k, this.pose);
     return true;
   }
 }

@@ -46,7 +46,7 @@ test('the dial decides how far you see', async ({ page }) => {
   const far = await picture(page);
   const dial = page.getByRole('slider', { name: 'How far you can see' });
   await dial.fill('1.5');
-  await expect.poll(() => setting(page, 'sight')).toBe('1.50');
+  await expect.poll(async () => Number(await setting(page, 'sight'))).toBeCloseTo(1.5, 1);
   await expect(page.getByRole('status')).toContainText('1.5 radii of curvature');
   expect(await difference(page, far, await picture(page))).toBeGreaterThan(0.02);
   await dial.fill('0');

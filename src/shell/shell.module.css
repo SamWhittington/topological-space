@@ -67,3 +67,53 @@
 .claims a {
   color: inherit;
 }
+
+.more {
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.menu {
+  inset: 22px auto auto 22px;
+  max-height: calc(100% - 44px);
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel-solid);
+  color: var(--text);
+  pointer-events: auto;
+}
+
+.menu h2 {
+  margin: 0 0 6px;
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.menu section + section {
+  margin-top: 16px;
+}
+
+.menu a {
+  display: block;
+  padding: 5px 9px;
+  border-radius: 7px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.menu a:hover {
+  color: var(--text);
+}
+
+.menu a[aria-current] {
+  background: var(--accent-weak);
+  color: var(--text);
+}

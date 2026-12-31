@@ -2,11 +2,12 @@ import { float, vec4 } from 'three/tsl';
 import { describe, expect, it } from 'vitest';
 import { BEAM, LAMP, march } from '../../src/engines/cells';
 import { vectors } from '../../src/engines/nodes';
+import { cellRoom } from '../../src/engines/rooms';
 import { entrance } from '../../src/exhibits/universe/scene';
 import { sizesOf } from '../../src/exhibits/universe/model';
 import { apply, ORIGIN, sn } from '../../src/maths/geometry';
 import { cell, SPACES } from '../../src/maths/spaces';
-import { creep, directions } from '../reference';
+import { cellPlace, creep, directions } from '../reference';
 import { evaluate } from './evaluate';
 
 const RAYS = 512;
@@ -21,13 +22,14 @@ describe.each([
     const { lamp, beam, steps, start } = sizesOf(here);
     const pose = entrance(id);
     const from = apply(pose, ORIGIN);
+    const places = cellPlace(here, lamp, beam);
     const ways = directions(pose, RAYS);
     const far = Math.min(start, 9);
     const towards = vectors(ways);
     const results = await evaluate(RAYS, forceWebGL, (i) => {
       const seen = vec4(0, 0, 0, 0).toVar();
       march({
-        cell: here,
+        room: cellRoom(here),
         lamp: sn(k, lamp),
         beam: sn(k, beam),
         from: vec4(...from),
@@ -44,7 +46,7 @@ describe.each([
     });
     let compared = 0;
     results.forEach(([kind, distance], i) => {
-      const truth = creep(here, lamp, beam, from, ways[i], far);
+      const truth = creep(k, places, from, ways[i], far);
       // A ray that only just misses something may fall either way in 32 bits.
       const nothing = truth.kind === 'nothing';
       if (truth.graze < 2e-3 || (!nothing && truth.distance > far - 0.01)) return;

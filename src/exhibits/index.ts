@@ -11,9 +11,22 @@ export interface ExhibitProps {
 export interface Exhibit {
   id: string;
   title: string;
+  /** What it is about, in the menu. */
+  hall: 'The shape of space';
   View: LazyExoticComponent<ComponentType<ExhibitProps>>;
 }
 
 export const EXHIBITS: Exhibit[] = [
-  { id: 'universe', title: 'A closed universe', View: lazy(() => import('./universe/Universe')) },
+  {
+    id: 'universe',
+    title: 'A closed universe',
+    hall: 'The shape of space',
+    View: lazy(() => import('./universe/Universe')),
+  },
+  {
+    id: 'surgery',
+    title: 'The Dehn surgery dial',
+    hall: 'The shape of space',
+    View: lazy(() => import('./surgery/Surgery')),
+  },
 ];

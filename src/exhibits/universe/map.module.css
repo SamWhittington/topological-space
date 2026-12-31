@@ -1,0 +1,18 @@
+.map {
+  justify-self: center;
+  width: 150px;
+}
+
+.map line {
+  stroke: var(--text);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.map circle {
+  fill: #ffc98a;
+}
+
+.map path {
+  fill: var(--accent);
+}

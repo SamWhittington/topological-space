@@ -4,8 +4,9 @@ import { Stage } from '../../engines/stage';
 import { invert, type Mat, multiply, rotation, translation, unit } from '../../maths/geometry';
 import { images, place } from '../../maths/pose';
 import { cell, type SpaceId } from '../../maths/spaces';
-import { Flight } from './flight';
-import { MOST_CRAFTS, sizesOf } from './model';
+import type { Scene } from '../../shell/Canvas';
+import { Flight } from '../../shell/flight';
+import { MOST_CRAFTS, settle, sizesOf } from './model';
 import { sky } from './sky';
 
 export interface View {
@@ -29,18 +30,25 @@ export async function enter(
   from: Mat | null,
   view: View,
   moved: (pose: Mat, still: boolean) => void,
-) {
+): Promise<Scene<View>> {
   const here = cell(id);
   const sizes = sizesOf(here);
   const { colour, uniforms } = sky(here, sizes);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const flight = new Flight(here, sizes, from ?? entrance(id), !from && !calm, () => stage.wake());
+  const flight = new Flight(
+    here.k,
+    here.inradius,
+    from ?? entrance(id),
+    (pose) => settle(here, sizes, pose),
+    !from && !calm,
+    () => stage.wake(),
+  );
   let opened = from || calm ? 1 : 0;
   const see = () => {
     uniforms.sight.value = view.sight * opened ** 2;
     uniforms.walls.value = view.walls ? 1 : 0;
   };
-  const settle = () => {
+  const show = () => {
     uniforms.eye.value.copy(toMatrix(flight.pose));
     const crafts = images(here, sizes.craft, flight.pose, MOST_CRAFTS);
     crafts.forEach((pose, i) => {
@@ -50,7 +58,7 @@ export async function enter(
     uniforms.count.value = crafts.length;
   };
   see();
-  settle();
+  show();
   const stage = await Stage.create(host, {
     colour,
     uniforms,
@@ -59,7 +67,7 @@ export async function enter(
       const opening = opened < 1;
       opened = Math.min(1, opened + seconds / OPENING);
       if (opening) see();
-      settle();
+      show();
       moved(flight.pose, !flying && !opening);
       return flying || opening;
     },

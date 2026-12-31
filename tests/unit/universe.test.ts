@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ABOUT } from '../../src/exhibits/universe/claims';
-import { avoid, Flight } from '../../src/exhibits/universe/flight';
-import { lampsInSight, sizesOf } from '../../src/exhibits/universe/model';
+import { lampsInSight, settle, sizesOf } from '../../src/exhibits/universe/model';
 import { elements } from '../../src/maths/cell';
 import {
   add,
@@ -21,6 +20,7 @@ import {
 } from '../../src/maths/geometry';
 import { fromNumbers, images, place, toNumbers, wrap } from '../../src/maths/pose';
 import { cell, SPACES } from '../../src/maths/spaces';
+import { Flight } from '../../src/shell/flight';
 import { homology } from '../homology';
 
 /** Poses scattered over a universe, many of them far outside its cell. */
@@ -67,7 +67,7 @@ describe.each(SPACES)('in %s', (id) => {
   it('the craft is kept clear of the lamp and the beams, wherever it is put', () => {
     for (const pose of poses(id, 60)) {
       let at = wrap(here, pose);
-      for (let i = 0; i < 30; i++) at = wrap(here, avoid(here, sizes, at));
+      for (let i = 0; i < 30; i++) at = settle(here, sizes, at);
       expect(distance(k, place(at), ORIGIN)).toBeGreaterThan(sizes.lamp);
       for (const { faces: pair, product } of here.edges) {
         const [a, b] = pair.map((i) => dot(faces[i].plane, place(at)));
@@ -79,9 +79,10 @@ describe.each(SPACES)('in %s', (id) => {
 
   it('takes up a push in full, even if the first frame lasts no time', () => {
     const flight = new Flight(
-      here,
-      sizes,
+      k,
+      here.inradius,
       translation(k, [1, 0, 0, 0], 0.5 * here.inradius),
+      (pose) => settle(here, sizes, pose),
       false,
       () => {},
     );

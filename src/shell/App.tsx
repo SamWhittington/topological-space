@@ -1,6 +1,7 @@
 import { Component, type ReactNode, Suspense } from 'react';
 import { EXHIBITS } from '../exhibits';
 import { read, record, useHash, write } from './address';
+import { Menu } from './Menu';
 import styles from './shell.module.css';
 
 /** An exhibit that fails says so, and leaves the rest standing. */
@@ -32,6 +33,7 @@ export function App() {
       <header className={styles.header}>
         <p>Topological Space</p>
         <h1>{title}</h1>
+        <Menu open={id} />
       </header>
     </main>
   );

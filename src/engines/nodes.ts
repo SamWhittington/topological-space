@@ -11,10 +11,10 @@ export type Mat4 = Node<'mat4'>;
 
 export const toMatrix = (m: Mat) => new Matrix4().set(...m[0], ...m[1], ...m[2], ...m[3]);
 
-/** An array of the shader, by index. */
-export function vectors(list: Vec[]): (i: Int) => Vec4 {
+/** An array of the shader, by index. Vectors of three.js in it may be changed from frame to frame. */
+export function vectors(list: (Vec | Vector4)[]): (i: Int) => Vec4 {
   const array = uniformArray(
-    list.map((v) => new Vector4(...v)),
+    list.map((v) => (v instanceof Vector4 ? v : new Vector4(...v))),
     'vec4',
   );
   return (i) => vec4(array.element(i) as unknown as Vec4);
@@ -59,16 +59,19 @@ export const reaches = (k: Curvature, { a, b, d }: Square, s: Float) =>
 export function nearest(k: Curvature, { a, b, d }: Square): { T: Float; square: Float } {
   const slope = k ? d.sub(a.mul(k)) : d;
   const T = k
-    ? b.mul(-2).div(
-        slope.add(
-          sqrt(
-            slope
-              .mul(slope)
-              .add(b.mul(b).mul(4 * k))
-              .max(0),
+    ? b
+        .mul(-2)
+        .div(
+          slope.add(
+            sqrt(
+              slope
+                .mul(slope)
+                .add(b.mul(b).mul(4 * k))
+                .max(0),
+            ),
           ),
-        ),
-      )
+        )
+        .min(k < 0 ? 0.999999 : 1e9)
     : b.negate().div(slope);
   return { T, square: a.add(b.mul(T)) };
 }
@@ -96,7 +99,9 @@ export function approach(k: Curvature, { a, b, d }: Square, s: number, wide: Flo
 
 /** The integral of 1 / sine^2 of the distance along the ray, from p to T: it has one form in all three spaces. */
 export function gathered({ a, b, d }: Square, T: Float): Float {
-  const h = sqrt(max(a.mul(d).sub(b.mul(b)), 1e-7)).toVar();
+  // Straight at the middle of the square the root would be noise.
+  const whole = a.mul(d).toVar();
+  const h = sqrt(max(whole.sub(b.mul(b)), whole.mul(1e-5).add(1e-7))).toVar();
   return atan(h.mul(T), a.add(b.mul(T))).div(h);
 }
 

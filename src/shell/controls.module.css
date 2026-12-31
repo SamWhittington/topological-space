@@ -1,4 +1,4 @@
-.sky {
+.canvas {
   position: absolute;
   inset: 0;
   cursor: grab;
@@ -6,15 +6,15 @@
   outline-offset: -3px;
 }
 
-.sky:active {
+.canvas:active {
   cursor: grabbing;
 }
 
-.sky:focus:not(:focus-visible) {
+.canvas:focus:not(:focus-visible) {
   outline: none;
 }
 
-.sky canvas {
+.canvas canvas {
   display: block;
 }
 
@@ -38,7 +38,7 @@
   padding: 16px;
 }
 
-.spaces {
+.choice {
   display: grid;
   gap: 1px;
   margin: 0;
@@ -46,59 +46,40 @@
   border: 0;
 }
 
-.spaces legend {
+.choice legend {
   padding: 0 0 4px;
   color: var(--faint);
   font-size: 12px;
 }
 
-.spaces label {
+.choice label {
   position: relative;
   cursor: pointer;
 }
 
-.spaces input {
+.choice input {
   position: absolute;
   opacity: 0;
 }
 
-.spaces span {
+.choice span {
   display: block;
   padding: 5px 9px;
   border-radius: 7px;
   color: var(--muted);
 }
 
-.spaces label:hover span {
+.choice label:hover span {
   color: var(--text);
 }
 
-.spaces input:checked + span {
+.choice input:checked + span {
   background: var(--accent-weak);
   color: var(--text);
 }
 
-.spaces input:focus-visible + span {
+.choice input:focus-visible + span {
   outline: 2px solid var(--accent);
-}
-
-.map {
-  justify-self: center;
-  width: 150px;
-}
-
-.map line {
-  stroke: var(--text);
-  stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
-}
-
-.map circle {
-  fill: #ffc98a;
-}
-
-.map path {
-  fill: var(--accent);
 }
 
 .check {
@@ -124,12 +105,17 @@
   padding: 14px 18px;
 }
 
-.dial label {
+.slider label {
+  color: var(--muted);
+}
+
+.dial .slider label {
+  color: var(--text);
   font-size: 15px;
   font-weight: 560;
 }
 
-.dial input {
+.slider input {
   display: block;
   width: 100%;
   height: 26px;
@@ -137,7 +123,7 @@
   accent-color: var(--accent);
 }
 
-.dial output {
+.slider output {
   display: flex;
   flex-wrap: wrap;
   gap: 0 24px;
@@ -186,8 +172,27 @@
   .dial p {
     display: none;
   }
+}
 
-  .header {
-    padding: 18px;
-  }
+.pad {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  overflow: visible;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.point {
+  fill: var(--accent);
+  stroke: var(--text);
+  stroke-width: 0.06;
+}
+
+.button {
+  padding: 5px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--raised);
+  cursor: pointer;
 }

@@ -1,6 +1,6 @@
 /**
  * Frame times on this machine's graphics card, while the sky turns: npm run speed
- * Needs the built site (npm run build). Prints, for each space, the time between frames and that until the
+ * Needs the built site (npm run build). Prints, for each page, the time between frames and that until the
  * card has drawn one, in ms, and the share of the full resolution, along each side, that the picture is drawn at while it moves.
  */
 import { chromium } from '@playwright/test';
@@ -9,6 +9,9 @@ import { preview } from 'vite';
 const SPACES = 'torus quarter wendt quaternion octahedral poincare seifert weeks meyerhoff'.split(
   ' ',
 );
+const ALL = [...SPACES.map((space) => `universe?space=${space}`), 'surgery', 'surgery?p=5&q=1'];
+/** All pages, or those that begin with a word given: npm run speed surgery */
+const pages = ALL.filter((name) => name.startsWith(process.argv[2] ?? ''));
 const server = await preview({ preview: { port: 0 } });
 const [url] = server.resolvedUrls.local;
 const browser = await chromium.launch({
@@ -30,9 +33,9 @@ await page.addInitScript(() => {
     this.onSubmittedWorkDone().then(() => window.drawing.push(performance.now() - started));
   };
 });
-for (const space of SPACES) {
+for (const name of pages) {
   await page.goto('about:blank');
-  await page.goto(`${url}#/universe?space=${space}`);
+  await page.goto(`${url}#/${name}`);
   await page.locator('canvas[data-still]').waitFor({ timeout: 8000 });
   await page.getByRole('application').focus();
   await page.keyboard.down('ArrowLeft');
@@ -48,7 +51,7 @@ for (const space of SPACES) {
   const at = (times, share) =>
     times.sort((a, b) => a - b)[Math.floor(times.length * share)].toFixed(1);
   console.log(
-    `${space.padEnd(11)} frames ${at(gaps, 0.5)} (95%: ${at(gaps, 0.95)})  card ${at(drawing, 0.5)}  resolution ${scale}`,
+    `${name.padEnd(26)} frames ${at(gaps, 0.5)} (95%: ${at(gaps, 0.95)})  card ${at(drawing, 0.5)}  resolution ${scale}`,
   );
 }
 await browser.close();

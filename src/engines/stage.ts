@@ -58,6 +58,9 @@ export class Stage {
   private samples = 0;
   private scale = 0.6;
   private pressure = 0;
+  /** Pictures handed to the graphics card that it has not finished, and how long (ms) the last one took. */
+  private waiting = 0;
+  private cost = 0;
 
   static async create(host: HTMLElement, picture: Picture): Promise<Stage> {
     const renderer = new WebGPURenderer({ antialias: false });
@@ -108,14 +111,20 @@ export class Stage {
   }
 
   private frame = (now: number): void => {
+    // The browser offers frames whether or not the card keeps up; more pictures would only come later.
+    if (this.waiting > 1) {
+      this.request = requestAnimationFrame(this.frame);
+      return;
+    }
     const elapsed = this.last ? now - this.last : 0;
     this.last = now;
     const moving = this.picture.advance(Math.min(elapsed, 100) / 1000);
     if (moving) {
       this.samples = 0;
-      this.adapt(elapsed);
+      this.adapt(Math.max(elapsed, this.cost));
     }
     this.draw(moving ? this.scale : 1);
+    this.time();
     // Where a sample takes long, by software, one has to do.
     const refines = this.samples < SAMPLES && elapsed < 300;
     this.request = moving || refines ? requestAnimationFrame(this.frame) : 0;
@@ -123,6 +132,18 @@ export class Stage {
     this.last = 0;
     this.canvas.toggleAttribute('data-still', true);
   };
+
+  /** Takes the time until the card has drawn, where it can tell. */
+  private time(): void {
+    const { device } = this.renderer.backend as { device?: GPUDevice };
+    if (!device) return;
+    const started = performance.now();
+    this.waiting++;
+    void device.queue.onSubmittedWorkDone().then(() => {
+      this.waiting--;
+      this.cost = performance.now() - started;
+    });
+  }
 
   /** Late frames in a row lower the resolution, and a long run without any raises it. */
   private adapt(elapsed: number): void {
