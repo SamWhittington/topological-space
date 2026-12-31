@@ -1,0 +1,193 @@
+.sky {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+  outline-offset: -3px;
+}
+
+.sky:active {
+  cursor: grabbing;
+}
+
+.sky:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.sky canvas {
+  display: block;
+}
+
+.panel,
+.dial {
+  position: absolute;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+}
+
+.panel {
+  top: 22px;
+  right: 22px;
+  display: grid;
+  gap: 14px;
+  width: 268px;
+  max-height: calc(100% - 44px);
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.spaces {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.spaces legend {
+  padding: 0 0 4px;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.spaces label {
+  position: relative;
+  cursor: pointer;
+}
+
+.spaces input {
+  position: absolute;
+  opacity: 0;
+}
+
+.spaces span {
+  display: block;
+  padding: 5px 9px;
+  border-radius: 7px;
+  color: var(--muted);
+}
+
+.spaces label:hover span {
+  color: var(--text);
+}
+
+.spaces input:checked + span {
+  background: var(--accent-weak);
+  color: var(--text);
+}
+
+.spaces input:focus-visible + span {
+  outline: 2px solid var(--accent);
+}
+
+.map {
+  justify-self: center;
+  width: 150px;
+}
+
+.map line {
+  stroke: var(--text);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.map circle {
+  fill: #ffc98a;
+}
+
+.map path {
+  fill: var(--accent);
+}
+
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--muted);
+}
+
+.check input {
+  accent-color: var(--accent);
+}
+
+.panel summary {
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.dial {
+  bottom: 22px;
+  left: 22px;
+  width: min(560px, calc(100% - 330px));
+  padding: 14px 18px;
+}
+
+.dial label {
+  font-size: 15px;
+  font-weight: 560;
+}
+
+.dial input {
+  display: block;
+  width: 100%;
+  height: 26px;
+  margin: 4px 0;
+  accent-color: var(--accent);
+}
+
+.dial output {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.dial p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .panel {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    width: auto;
+    max-height: none;
+    overflow: auto hidden;
+    padding: 12px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .panel > * {
+    flex: none;
+  }
+
+  .panel details {
+    width: 260px;
+    max-height: 150px;
+    overflow-y: auto;
+  }
+
+  .dial {
+    right: 10px;
+    bottom: 206px;
+    left: 10px;
+    width: auto;
+    padding: 10px 14px;
+  }
+
+  .dial p {
+    display: none;
+  }
+
+  .header {
+    padding: 18px;
+  }
+}
