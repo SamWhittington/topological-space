@@ -21,6 +21,7 @@ import {
   vec4,
 } from 'three/tsl';
 import type { Cell } from '../maths/cell';
+import { cn, sn } from '../maths/geometry';
 import { beamsOf } from './beams';
 import {
   arc,
@@ -85,12 +86,16 @@ export interface March {
  * back as far, lest what it meets just there falls between the cells.
  */
 const LEAVE = 1e-4;
-/** On a sphere T has no end at a quarter of the way round, so longer stretches are divided at this T. */
-const STRETCH = 2;
+/**
+ * In a curved space longer stretches than this are divided. On a sphere T has no end at a quarter of the
+ * way round, and in hyperbolic space what is met far off comes from the difference of large numbers.
+ */
+const STRETCH = 1.1;
 
 export function march(m: March): void {
   const { k, faces, circumradius } = m.cell;
-  const long = k > 0 && 2 * circumradius > Math.atan(STRETCH);
+  const long = k !== 0 && 2 * circumradius > STRETCH;
+  const most = sn(k, STRETCH) / cn(k, STRETCH);
   const glues = matrices(faces.map((f) => toMatrix(f.glue)));
 
   const p = vec4(m.from).toVar();
@@ -120,8 +125,8 @@ export function march(m: March): void {
       return [height, speed];
     });
     if (long) {
-      out.assign(select(T.greaterThan(STRETCH), int(-1), out));
-      T.assign(min(T, STRETCH));
+      out.assign(select(T.greaterThan(most), int(-1), out));
+      T.assign(min(T, most));
     }
     const end = shrink(k, T).toVar();
     const widest = max(width(float(0)), width(T))

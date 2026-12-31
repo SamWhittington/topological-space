@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
-import { args } from './tests/chromium';
+import { args } from './tests/chromium.ts';
 
 export default defineConfig({
   base: './',

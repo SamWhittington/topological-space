@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
-import { args } from './tests/chromium';
+import { args } from './tests/chromium.ts';
 
 const PORT = Number(process.env.PORT ?? 4173);
 const CI = !!process.env.CI;

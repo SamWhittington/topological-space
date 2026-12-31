@@ -52,7 +52,7 @@ describe.each([
       const name =
         distance > far ? 'nothing' : ({ [LAMP]: 'lamp', [BEAM]: 'beam' }[kind] ?? 'nothing');
       expect([i, name]).toEqual([i, truth.kind]);
-      if (!nothing) expect(Math.abs(distance - truth.distance), `ray ${i}`).toBeLessThan(2e-3);
+      if (!nothing) expect(Math.abs(distance - truth.distance), `ray ${i}`).toBeLessThan(1e-3);
     });
     expect(compared).toBeGreaterThan(RAYS * 0.9);
   });
