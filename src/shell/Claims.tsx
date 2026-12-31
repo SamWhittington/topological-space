@@ -13,15 +13,17 @@ export interface Claim {
 
 export const Claims = ({ claims }: { claims: Claim[] }) => (
   <ul className={styles.claims}>
-    {claims.map(({ text, status, source }) => (
+    {claims.map(({ text, status, source, test }) => (
       <li key={text}>
         {text}{' '}
         <small>
           <i>{status}</i>
-          {source && (
+          {source ? (
             <a href={source.url} target="_blank" rel="noreferrer">
               {source.cite}
             </a>
+          ) : (
+            `by the test “${test}”`
           )}
         </small>
       </li>

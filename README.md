@@ -8,17 +8,17 @@ exact wherever a picture can be.
 ## What there is
 
 **A closed universe.** Fly through nine closed 3-manifolds: flat, spherical and hyperbolic. Space ends
-nowhere in them, yet each is finite, so light comes round and you see yourself from behind, again and
-again. One dial sets how far you can see. The walls show how the space is glued.
+nowhere in them, yet each is finite, so light comes round and you see yourself from outside, again
+and again. One dial sets how far you can see. The walls show how the space is glued.
 
 This is the first of 24 exhibits. [PLAN.md](PLAN.md) has the rest, and the research behind them.
 
 ## How it is made
 
 - **Exact light.** Rays are followed along geodesics by closed formulas, in one form for all three
-  curvatures, and carried back into the cell at every wall. So 32 bits are enough at any distance.
+  curvatures, and carried back into the cell at every wall. So 32 bits are enough as far as the dial goes.
 - **WebGPU, or WebGL 2 where there is none,** from the same shader source.
-- **Statements are data.** Each sentence of mathematics names the theorem, or the test, that it rests on.
+- **Statements are data.** Each claim in the panel rests on a source or a test, and names it.
 - **Checked from outside.** Cells against published volumes and homology groups, the shader against a
   ray-marcher that shares none of its formulas, pictures against one set for all browsers.
 

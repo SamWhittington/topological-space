@@ -22,13 +22,14 @@ export interface Sizes {
 
 export function sizesOf({ k, inradius }: Cell): Sizes {
   const beam = 0.045 * inradius;
-  // In hyperbolic space beams are soon thinner than a pixel; round a sphere light comes back.
-  const far = k > 0 ? 2 * Math.PI : k < 0 ? Math.asinh(1400 * beam) : 18 * inradius;
+  // In hyperbolic space beams are soon thinner than a pixel.
+  // Round a sphere every ray ends at π, on your own craft; a little more shows it in full light.
+  const far = k > 0 ? Math.PI + inradius / 4 : k < 0 ? Math.asinh(1400 * beam) : 18 * inradius;
   return {
     lamp: 0.07 * inradius,
     beam,
     craft: 0.16 * inradius,
-    haze: 2.6 / far,
+    haze: (k > 0 ? 1.3 : 2.6) / far,
     glow: 0.006 * inradius,
     power: 0.55 * inradius ** 2,
     // Round a sphere, what comes into sight at a distance of π is yourself: that is for the visitor to find.

@@ -19,7 +19,7 @@ const CONWAY = {
 };
 
 const quotient = (order: number): Claim => ({
-  text: `The 3-sphere divided by a group of ${order} rotations: light meets ${order} copies of each thing, and no more.`,
+  text: `The 3-sphere divided by a group of ${order} rotations of 4-space: light meets ${order} copies of each thing, and no more.`,
   status: 'checked',
   test: 'has the order that the text gives',
 });
@@ -43,7 +43,7 @@ export const ABOUT: Record<SpaceId, About> = {
     homology: { rank: 1, torsion: [2] },
     claims: [
       {
-        text: 'Like the 3-torus, but one pair of walls is glued after a quarter turn. In that direction each copy of you lies on its side.',
+        text: 'Like the 3-torus, but one pair of walls is glued after a quarter turn. In that direction each copy of you is turned a quarter further than the last.',
         status: 'checked',
         test: 'turns what passes the third pair of walls by a quarter',
       },
@@ -55,7 +55,7 @@ export const ABOUT: Record<SpaceId, About> = {
     homology: { rank: 0, torsion: [4, 4] },
     claims: [
       {
-        text: 'Every wall is glued by a half turn with a shift. It is the only closed flat 3-manifold that can be oriented and has a finite first homology group.',
+        text: 'Every wall is glued by a half turn with a shift. It is the only closed flat 3-manifold with a finite first homology group.',
         status: 'theorem',
         source: CONWAY,
       },
@@ -80,16 +80,16 @@ export const ABOUT: Record<SpaceId, About> = {
     claims: [
       quotient(120),
       {
-        text: 'Homology cannot tell it from the 3-sphere, yet it is not one. So Poincaré had to ask about loops.',
+        text: 'Homology cannot tell it from the 3-sphere. Only its loops do, so Poincaré had to ask about them.',
         status: 'checked',
         test: 'has the homology that the text gives',
       },
       {
-        text: 'In 2003 it was proposed as the shape of our universe. Later searches of the cosmic microwave background found no sign of a closed topology smaller than the visible universe.',
+        text: 'In 2003 it was proposed as the shape of our universe. Later searches of the cosmic microwave background found no sign of it, though other shapes remain possible.',
         status: 'observation',
         source: {
-          cite: 'Planck 2015 results XVIII; the proposal is Luminet et al., Nature 425, 593',
-          url: 'https://doi.org/10.1051/0004-6361/201525829',
+          cite: 'Planck 2013 results XXVI; the proposal is Luminet et al., Nature 425, 593',
+          url: 'https://arxiv.org/abs/1303.5086',
         },
       },
     ],
@@ -130,40 +130,59 @@ export const ABOUT: Record<SpaceId, About> = {
     homology: { rank: 0, torsion: [5] },
     claims: [
       {
-        text: 'Made by surgery of slope 5 on the figure-eight knot. Among closed hyperbolic 3-manifolds that can be oriented it is the second smallest known.',
+        text: 'Made by surgery of slope 5 on the figure-eight knot.',
         status: 'theorem',
         source: {
           cite: 'Meyerhoff, A lower bound for the volume of hyperbolic 3-manifolds',
           url: 'https://doi.org/10.4153/CJM-1987-053-6',
         },
       },
+      {
+        text: 'Among closed hyperbolic 3-manifolds that can be oriented it is the second smallest known.',
+        status: 'observation',
+        source: {
+          cite: 'Milley, Minimum-volume hyperbolic 3-manifolds',
+          url: 'https://arxiv.org/abs/0809.0346',
+        },
+      },
     ],
   },
 };
 
-/** How the number of lamps in the sky grows, for each curvature. */
-export const GROWTH: Record<-1 | 0 | 1, Claim> = {
-  '0': {
-    text: 'The number of lamps in sight grows as the cube of the distance.',
-    status: 'checked',
-    test: 'counts the lamps in sight, on average over all places',
-  },
-  '1': {
-    text: 'Light spreads only for a quarter of the way round, then closes in again. At a distance of π it meets in one point, and in these three spaces that point is you: behind everything else your own craft fills the sky.',
-    status: 'checked',
-    test: 'brings light back to where it began at a distance of π',
-  },
-  '-1': {
-    text: 'The number of lamps in sight grows exponentially with the distance: hyperbolic space has far more room. By Mostow’s theorem the topology alone fixes every length in it.',
-    status: 'theorem',
-    source: {
-      cite: 'Mostow, Quasi-conformal mappings in n-space',
-      url: 'https://doi.org/10.1007/BF02684590',
+/** What curvature does to the sky. */
+export const CURVATURE: Record<-1 | 0 | 1, Claim[]> = {
+  '0': [
+    {
+      text: 'The number of lamps within a distance grows as its cube.',
+      status: 'checked',
+      test: 'counts the lamps in sight, on average over all places',
     },
-  },
+  ],
+  '1': [
+    {
+      text: 'Light spreads only for a quarter of the way round, then closes in again. At a distance of π it meets in one point, and in these three spaces that point is you: behind everything else your own craft fills the sky.',
+      status: 'checked',
+      test: 'brings light back to where it began at a distance of π',
+    },
+  ],
+  '-1': [
+    {
+      text: 'The number of lamps within a distance grows exponentially: hyperbolic space has far more room.',
+      status: 'checked',
+      test: 'counts the lamps in sight, on average over all places',
+    },
+    {
+      text: 'The topology alone fixes every length in it, in radii of curvature.',
+      status: 'theorem',
+      source: {
+        cite: 'Mostow, Quasi-conformal mappings in n-space',
+        url: 'https://doi.org/10.1007/BF02684590',
+      },
+    },
+  ],
 };
 
 export const ALL_CLAIMS: Claim[] = [
   ...SPACES.flatMap((id) => ABOUT[id].claims),
-  ...Object.values(GROWTH),
+  ...Object.values(CURVATURE).flat(),
 ];

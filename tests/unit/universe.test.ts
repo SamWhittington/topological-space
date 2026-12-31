@@ -169,6 +169,11 @@ describe.each(['quaternion', 'octahedral', 'poincare'] as const)('the spherical 
     expect(ABOUT[id].claims[0].text).toContain(`${group.length} rotations`);
   });
 
+  it('never counts more images than there are', () => {
+    const { volume } = ABOUT[id];
+    expect(Math.round(lampsInSight(k, volume, sizesOf(cell(id)).far))).toBe(group.length);
+  });
+
   it('brings light back to where it began at a distance of π', () => {
     const opposite = group.find((g) => distance(k, apply(g, ORIGIN), ORIGIN) > 3.14)!;
     for (const pose of poses(id, 5))

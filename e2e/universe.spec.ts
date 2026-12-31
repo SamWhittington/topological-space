@@ -50,7 +50,7 @@ test('the dial decides how far you see', async ({ page }) => {
   await expect(page.getByRole('status')).toContainText('1.5 radii of curvature');
   expect(await difference(page, far, await picture(page))).toBeGreaterThan(0.02);
   await dial.fill('0');
-  await expect(page.getByRole('status')).toContainText('Less than one image');
+  await expect(page.getByRole('status')).toContainText('On average 0.0 images');
 });
 
 test('the walls can be shown', async ({ page }) => {

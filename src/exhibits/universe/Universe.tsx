@@ -4,7 +4,7 @@ import { cell, type SpaceId, SPACES } from '../../maths/spaces';
 import { Claims } from '../../shell/Claims';
 import type { Settings } from '../../shell/address';
 import type { ExhibitProps } from '..';
-import { ABOUT, GROWTH } from './claims';
+import { ABOUT, CURVATURE } from './claims';
 import { CellMap, type MapHandle } from './Map';
 import { lampsInSight, sizesOf } from './model';
 import type { View } from './scene';
@@ -99,7 +99,7 @@ export default function Universe({ settings, onSettings }: ExhibitProps) {
         </label>
         <details>
           <summary>What is true here</summary>
-          <Claims claims={[...about.claims, GROWTH[k]]} />
+          <Claims claims={[...about.claims, ...CURVATURE[k]]} />
         </details>
       </section>
       <div className={styles.dial}>
@@ -119,13 +119,14 @@ export default function Universe({ settings, onSettings }: ExhibitProps) {
             {k ? 'radii of curvature' : 'widths of the cell'}
           </span>
           <span>
-            {images < 1
-              ? 'Less than one image'
-              : `About ${Math.round(images).toLocaleString('en')} images`}{' '}
-            of the lamp
+            On average {images < 10 ? images.toFixed(1) : Math.round(images).toLocaleString('en')}{' '}
+            images of the lamp within this distance
           </span>
         </output>
-        <p>Drag to look, scroll to fly. Every lamp is the same lamp, and every craft is yours.</p>
+        <p>
+          Drag to look, scroll to fly. Every lamp is the same lamp, and every craft is yours. Light
+          takes no time here.
+        </p>
       </div>
     </>
   );
