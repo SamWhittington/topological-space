@@ -71,6 +71,12 @@ export const EXHIBITS: Exhibit[] = [
     View: lazy(() => import('./mirror/Mirror')),
   },
   {
+    id: 'minimal',
+    title: 'Minimal surfaces',
+    hall: 'Surfaces',
+    View: lazy(() => import('./minimal/Minimal')),
+  },
+  {
     id: 'quintic',
     title: 'A slice of a Calabi–Yau space',
     hall: 'Strings and amplitudes',

@@ -19,6 +19,8 @@ const ALL = [
   'mirror?runs=on',
   'flow?runs=on&balls=4',
   'quintic?runs=on&degree=9',
+  'minimal?family=schwarz&runs=on',
+  'minimal?family=costa&runs=on',
   'eversion?runs=on',
   'hopf?runs=on',
   'hopf?runs=on&knot=2-3&family=sphere',
