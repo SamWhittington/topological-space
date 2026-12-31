@@ -12,20 +12,20 @@ const START = { part: 'doors', turn: 0.6, stop: 0, share: calm ? 1 : 0, runs: !c
 const PARTS: readonly (readonly [Part, string])[] = [
   ['piece', '1. Take four curves out'],
   ['doors', '2. Glue two copies'],
-  ['torus', '3. Turn a torus'],
+  ['torus', '3. Put a torus back differently'],
 ];
 const NOTES: Record<Part, string> = {
   piece:
     'The plane of two complex numbers has four dimensions, and three are seen. Of it, the four sheets of glass are taken away.',
   doors:
-    'A plan, not a likeness: either copy is drawn as a tetrahedron, one inside the other. Four corners and four edges are its doors, and light goes the way the gluing leads.',
+    'A plan, not a likeness: each copy is a tetrahedron, one inside the other, with four points and four edges as doors. Thin wires join doors that also meet. At last every point is made one with its twin in the other copy.',
   torus:
-    'A torus with all that is near it is taken out and put back turned. All of this is to be multiplied by one more circle. Only at the ends of the dial do the threads close.',
+    'The points that are their own twins form a torus. You see a thick ring; times one more circle, it is that torus with all that is near it. It is taken out and put back differently: the threads show where its old circles go. Only at the ends of the dial do they close.',
 };
 
 const within = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
 const named = (door: Door) =>
-  `${door[0] === 'V' ? 'corner' : 'edge'} ${Number(door[1]) + 1} of the ${door[2] === '+' ? 'outer' : 'inner'} copy`;
+  `${door[0] === 'V' ? 'point' : 'edge'} ${Number(door[1]) + 1} of the ${door[2] === '+' ? 'outer' : 'inner'} copy`;
 
 function told(stop: number): string {
   if (stop < PAIRS.length) {
@@ -34,8 +34,8 @@ function told(stop: number): string {
   }
   const steps = ROUNDS[stop - PAIRS.length].length;
   return steps === 3
-    ? 'Round a corner in three steps. The gap in its middle is filled.'
-    : 'Round a corner in four steps. It closes by itself.';
+    ? 'A round of three steps. The gap in its middle is filled.'
+    : 'A round of four steps. It closes by itself.';
 }
 
 export default function Exotic(props: ExhibitProps) {
@@ -88,7 +88,7 @@ export default function Exotic(props: ExhibitProps) {
         )}
         {part === 'torus' && (
           <Slider
-            label="Put the torus back turned"
+            label="Put the torus back differently"
             min={0}
             max={1}
             value={share}

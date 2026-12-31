@@ -73,7 +73,7 @@ export const EXHIBITS: Exhibit[] = [
   },
   {
     id: 'exotic',
-    title: 'The exotic 4-sphere',
+    title: 'An exotic 4-sphere',
     hall: 'Knots and four dimensions',
     View: lazy(() => import('./exotic/Exotic')),
   },
@@ -106,6 +106,12 @@ export const EXHIBITS: Exhibit[] = [
     title: 'Entanglement as area',
     hall: 'Spacetimes',
     View: lazy(() => import('./entanglement/Entanglement')),
+  },
+  {
+    id: 'corrugated',
+    title: 'The flat torus',
+    hall: 'Surfaces',
+    View: lazy(() => import('./corrugated/Corrugated')),
   },
   {
     id: 'minimal',

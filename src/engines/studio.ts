@@ -88,8 +88,16 @@ export async function studio(host: HTMLElement, model: Model): Promise<Easel> {
   controls.addEventListener('start', () => {
     controls.autoRotate = false;
   });
-  // Also when a drag goes on after a pause in which the picture has come to rest.
-  controls.addEventListener('change', () => easel.wake());
+  // At their nearest the controls take the rounding of the last digit for a movement, time and again.
+  const last = camera.position.clone();
+  let moved = false;
+  // This wakes the picture as well when a drag goes on after a pause in which it has come to rest.
+  controls.addEventListener('change', () => {
+    if (camera.position.distanceToSquared(last) < 1e-12) return;
+    last.copy(camera.position);
+    moved = true;
+    easel.wake();
+  });
   made.domElement.addEventListener('wheel', () => easel.wake(), { passive: true });
 
   let pressed = [0, 0];
@@ -115,8 +123,10 @@ export async function studio(host: HTMLElement, model: Model): Promise<Easel> {
   const easel = new Easel(host, made, {
     samples: 1,
     advance(seconds) {
-      const moved = controls.update(seconds || 1 / 60);
-      return model.advance(seconds) || moved || controls.autoRotate;
+      controls.update(seconds || 1 / 60);
+      const went = moved;
+      moved = false;
+      return model.advance(seconds) || went || controls.autoRotate;
     },
     paint(width, height, _, scale) {
       camera.aspect = width / height;

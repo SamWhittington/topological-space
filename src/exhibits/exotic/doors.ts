@@ -1,6 +1,6 @@
 /**
  * The two copies as a plan: tetrahedra whose corners and four of whose edges are the eight ends of each. The other
- * two edges are where ends V meet without an end between them. Light goes the way that the gluing leads.
+ * two edges, and the wires between opposite tubes, are where ends meet that do not touch in the plan. Light goes the way that the gluing leads.
  */
 import {
   cos,
@@ -149,11 +149,13 @@ export function doors() {
     tubes.setMatrixAt(i, rod(a, b, TUBE * Math.abs(sizeOf(door)) ** 0.5));
   });
   const wire = new MeshPhysicalNodeMaterial({ metalness: 1, roughness: 0.35, color: 0x59617a });
-  const wires = new InstancedMesh(new CylinderGeometry(1, 1, 1, 12), wire, 4);
+  const wires = new InstancedMesh(new CylinderGeometry(1, 1, 1, 12), wire, 8);
   Object.values(SIZES).forEach((size, n) =>
     [0, 1].forEach((i) => {
       const [a, b] = [CORNERS[i], CORNERS[i + 2]].map((c) => c.clone().multiplyScalar(size));
-      wires.setMatrixAt(2 * n + i, rod(a, b, 0.008));
+      wires.setMatrixAt(4 * n + i, rod(a, b, 0.008));
+      const [c, d] = [`H${i}`, `H${i + 2}`].map((h) => middle(`${h}${n ? '-' : '+'}` as Door));
+      wires.setMatrixAt(4 * n + 2 + i, rod(c, d, 0.008));
     }),
   );
 
