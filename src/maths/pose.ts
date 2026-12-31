@@ -1,6 +1,21 @@
 /** A pose is the isometry that takes the frame at the origin to that of a traveller. */
 import type { Cell } from './cell';
-import { asn, dot, type Mat, multiply, rotation, sn, translation, type Vec } from './geometry';
+import {
+  add,
+  asn,
+  cn,
+  type Curvature,
+  dot,
+  form,
+  type Mat,
+  multiply,
+  rotation,
+  scale,
+  sn,
+  straighten,
+  translation,
+  type Vec,
+} from './geometry';
 
 export const place = (pose: Mat): Vec => [pose[0][3], pose[1][3], pose[2][3], pose[3][3]];
 
@@ -14,8 +29,40 @@ export function wrap({ faces }: Cell, pose: Mat): Mat {
   return pose;
 }
 
+/** Something in the way: how far off it is, a vector that points away from it, and how near one may come. */
+export interface Obstacle {
+  away: Vec;
+  distance: number;
+  least: number;
+}
+
+/** Pushed clear of what stands in the way, one thing after another, so that a craft slides along it. */
+export function clear(k: Curvature, pose: Mat, obstacles: ((p: Vec) => Obstacle)[]): Mat {
+  for (const obstacle of obstacles) {
+    const p = place(pose);
+    const { away, distance, least } = obstacle(p);
+    const tangent = add(away, p, -k * form(k, away, p));
+    const size = Math.sqrt(form(k, tangent, tangent));
+    if (distance >= least || size < 1e-9) continue;
+    const way = least - distance;
+    const at = add(scale(p, cn(k, way)), tangent, sn(k, way) / size);
+    pose = straighten(k, pose.map((row, i) => [row[0], row[1], row[2], at[i]]) as unknown as Mat);
+  }
+  return pose;
+}
+
+/** The line where two walls meet, whose planes have this product, as something to keep clear of. */
+export const beamAt =
+  (k: Curvature, e: Vec, f: Vec, product: number, least: number) =>
+  (p: Vec): Obstacle => {
+    const [a, b] = [dot(e, p), dot(f, p)];
+    const square = (a * a + b * b - 2 * product * a * b) / (1 - product ** 2);
+    const [x, y, z, w] = add(scale(e, a - product * b), f, b - product * a);
+    return { away: [x, y, z, k * w], distance: asn(k, Math.sqrt(Math.max(square, 0))), least };
+  };
+
 /** The pose by six numbers for an address: the way from the origin, and the turn. */
-export function toNumbers(k: Cell['k'], pose: Mat): number[] {
+export function toNumbers(k: Curvature, pose: Mat): number[] {
   const [x, y, z, w] = place(pose);
   const size = Math.hypot(x, y, z);
   const away: Vec = size ? [x / size, y / size, z / size, 0] : [1, 0, 0, 0];
@@ -35,7 +82,7 @@ export function toNumbers(k: Cell['k'], pose: Mat): number[] {
   ];
 }
 
-export function fromNumbers(k: Cell['k'], numbers: number[]): Mat {
+export function fromNumbers(k: Curvature, numbers: number[]): Mat {
   const [move, turn] = [numbers.slice(0, 3), numbers.slice(3, 6)].map((v) => {
     const size = Math.hypot(...v);
     return {
