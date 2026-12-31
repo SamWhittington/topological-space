@@ -11,9 +11,11 @@ import {
   normalize,
   pow,
   smoothstep,
+  uniform,
   vec3,
 } from 'three/tsl';
 import { view } from '../../engines/view';
+import { rings } from './model';
 import { hall, tint } from './pillars';
 
 /** From ring to ring on a pillar, the light of the haze, and the tangent of half the field of view. */
@@ -23,7 +25,12 @@ const FIELD = 0.8;
 
 export function look() {
   const { uniforms, picture } = view(FIELD);
-  const { set, meet, shift } = hall();
+  const { set: put, meet, shift } = hall();
+  const apart = uniform(RINGS);
+  const set: typeof put = (space, ...rest) => {
+    apart.value = rings(space, RINGS);
+    put(space, ...rest);
+  };
 
   const colour = picture(vec3(...HAZE), ({ towards, pixel }, film) => {
     const halo = vec3(0, 0, 0).toVar();
@@ -38,8 +45,8 @@ export function look() {
       const facing = dot(turned, normalize(out)).negate().mul(u).clamp(0, 1).toVar();
 
       const tone = tint(own.w).toVar();
-      const blur = pixel.mul(far).div(u.max(0.1)).div(RINGS).mul(1.2).toVar();
-      const away = abs(fract(level.div(RINGS)).sub(0.5)).toVar();
+      const blur = pixel.mul(far).div(u.max(0.1)).div(apart).mul(1.2).toVar();
+      const away = abs(fract(level.div(apart)).sub(0.5)).toVar();
       const ring = smoothstep(blur.add(0.035), float(0.035).sub(blur).max(0), away).mul(
         float(0.07).div(blur.add(0.07)),
       );

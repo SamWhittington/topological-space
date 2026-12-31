@@ -2,12 +2,12 @@ import type { Claim } from '../../shell/Claims';
 
 export const CLAIMS: Claim[] = [
   {
-    text: 'Every surface here bends as much one way as the other at each of its points. A film of soap does that, because it pulls itself as small as it can.',
+    text: 'Every surface here bends as much one way as the other at each of its points, as a film of soap does. Not all would hold as a film: this catenoid is so long that it would snap.',
     status: 'checked',
     test: 'have mean curvature zero, and bend without stretching or tilting',
   },
   {
-    text: 'A catenoid bends into a helicoid, and at every moment it is a minimal surface. No length on it changes, and no point of it tilts.',
+    text: 'Cut open along one line, a catenoid bends into one turn of a helicoid, and at every moment it is a minimal surface. No length along it changes, and its normals stay as they are.',
     status: 'checked',
     test: 'have mean curvature zero, and bend without stretching or tilting',
   },
@@ -29,7 +29,7 @@ export const CLAIMS: Claim[] = [
     },
   },
   {
-    text: 'Costa’s surface is a torus with three points moved to infinity. Its normals cover the sphere three times.',
+    text: 'Costa’s surface is a torus with three points moved to infinity. Counted by area, its normals cover the sphere three times.',
     status: 'checked',
     source: {
       cite: 'Costa, Example of a complete minimal immersion in R³ of genus one and three embedded ends',

@@ -24,7 +24,7 @@ export default function Quasicircle(props: ExhibitProps) {
           Hang the sheet inside the ball.
         </Check>
       </Panel>
-      <Dial note="Two maps of the sphere make the whole curve. The dial changes both alike.">
+      <Dial note="Two maps of the sphere make the whole curve. The dial changes both alike; the number is the trace of their matrices, the sum along the diagonal.">
         <Slider
           label="Bend the circle"
           min={0}
@@ -41,7 +41,7 @@ export default function Quasicircle(props: ExhibitProps) {
                   : 'A quasicircle'}
             </b>
           </span>
-          <span>trace of the maps {traceAt(bend).toFixed(3)}</span>
+          <span>{traceAt(bend).toFixed(3)}</span>
         </Slider>
         <Check checked={runs} onChange={(next) => set({ runs: next })}>
           Let it bend

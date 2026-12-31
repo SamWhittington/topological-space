@@ -2,7 +2,7 @@ import type { Claim } from '../../shell/Claims';
 
 export const CLAIMS: Claim[] = [
   {
-    text: 'Cut a closed 3-manifold along spheres and tori in the right way, and every piece has one of eight geometries. Thurston conjectured it, and Perelman proved it.',
+    text: 'Take a closed 3-manifold in which no way round makes you your mirror image. Cut it along spheres and tori in the right way, fill the holes of the spheres with balls, and every piece has one of eight geometries. Thurston conjectured it, and Perelman proved it.',
     status: 'theorem',
     source: {
       cite: 'Scott, The geometries of 3-manifolds; Perelman, Ricci flow with surgery on three-manifolds',
@@ -10,7 +10,7 @@ export const CLAIMS: Claim[] = [
     },
   },
   {
-    text: 'Six of the eight lie on this map: a surface that is curved like a sphere, flat, or hyperbolic, and over each of its points a line. The other two are hyperbolic space and Sol.',
+    text: 'Six of the eight lie on this map: a surface that is curved like a sphere, flat, or hyperbolic, and over each of its points a line, or for the 3-sphere a circle. The other two are hyperbolic space and Sol.',
     status: 'theorem',
     source: {
       cite: 'Daniel, Isometric immersions into 3-dimensional homogeneous manifolds',
@@ -23,7 +23,7 @@ export const CLAIMS: Claim[] = [
     test: 'lift you by twice the twist for each unit of area that you go round',
   },
   {
-    text: 'Light goes along geodesics of each space. What you see is exact: seen from above, every ray is an arc of a circle.',
+    text: 'The paths of light are exact geodesics of each space. On a map of the surface that keeps angles, each is an arc of a circle or a straight line.',
     status: 'checked',
     test: 'have rays that go where the metric sends them',
   },

@@ -2,7 +2,7 @@ import type { Claim } from '../../shell/Claims';
 
 export const CLAIMS: Claim[] = [
   {
-    text: 'To each momentum of an electron in this crystal belongs one point of the surface above. Its distance from the lamp is the energy: while the lamp is not touched, no electron has an energy near zero, and inside the crystal no current flows.',
+    text: 'To each momentum of an electron in this crystal belongs one point of the surface above. Its distance from the lamp, up or down, gives the two energies. While the lamp is not touched, no electron inside the crystal has an energy near zero, and none flows along a voltage.',
     status: 'checked',
     source: {
       cite: 'Qi, Wu and Zhang, Topological quantization of the spin Hall effect in two-dimensional paramagnetic semiconductors',
@@ -16,7 +16,7 @@ export const CLAIMS: Claim[] = [
     test: 'wraps the lamp as often as the Chern number of the states says',
   },
   {
-    text: 'The brightness of the surface is Berry’s curvature: that of a lamp, falling off with the square of the distance.',
+    text: 'The light that a patch of the surface catches is, up to a factor of two, the Berry curvature of its momenta. Like that of any lamp, it falls off with the square of the distance.',
     status: 'theorem',
     source: {
       cite: 'Berry, Quantal phase factors accompanying adiabatic changes',

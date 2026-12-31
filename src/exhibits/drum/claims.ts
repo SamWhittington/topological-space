@@ -16,12 +16,12 @@ export const CLAIMS: Claim[] = [
     test: 'have the tones that are known for the surface of Bolza',
   },
   {
-    text: 'Draw the octagon out into a star, and the surface sounds deeper, though its area is the same: its parts hang together by thinner necks, and swing against one another more slowly.',
+    text: 'Draw the octagon out into a star, and the surface sounds deeper, though its area is the same. It grows two long thin tubes: in its lowest tone one swings up while the other swings down, and waves need longer to run along them.',
     status: 'checked',
     test: 'have a lower first tone the farther they are drawn out',
   },
   {
-    text: 'The larger a surface, the more tones crowd down to 1/4, and none can keep its lowest much above that. Yet surfaces chosen by chance nearly always come close to it.',
+    text: 'The larger a surface, the more eigenvalues crowd down to 1/4, and no very large one can keep its lowest much above that. Yet very large surfaces chosen by chance nearly always come close to it.',
     status: 'theorem',
     source: {
       cite: 'Anantharaman and Monk, Friedman–Ramanujan functions in random hyperbolic geometry; Hide and Magee found the first such surfaces',

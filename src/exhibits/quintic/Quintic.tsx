@@ -44,7 +44,7 @@ export default function Quintic(props: ExhibitProps) {
           Of glass, to see through it.
         </Check>
       </Panel>
-      <Dial note="Each petal has its own two roots of unity. Where petals seem to cut through one another, they are apart in the fourth dimension.">
+      <Dial note="Each petal belongs to a pair of roots of 1, of the degree of the equation. Where petals seem to cut through one another, they are apart in the fourth dimension.">
         <Slider
           label="Turn the fourth dimension into view"
           min={0}

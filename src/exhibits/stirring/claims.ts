@@ -2,7 +2,7 @@ import type { Claim } from '../../shell/Claims';
 
 export const CLAIMS: Claim[] = [
   {
-    text: 'What stirs the fluid is the braid that the rods make. Whatever the fluid is, however thick or fast, a thread in it must grow at least (3 + √5) / 2 = 2.618 times as long in each period of this one.',
+    text: 'What stirs the fluid is the braid that the rods make. Whatever the fluid is, however thick or fast, a thread strung between these rods must in the long run grow at least (3 + √5) / 2 = 2.618 times as long with every two exchanges.',
     status: 'theorem',
     source: {
       cite: 'Boyland, Aref and Stremler, Topological fluid mechanics of stirring',
@@ -16,7 +16,7 @@ export const CLAIMS: Claim[] = [
     test: 'stretches it evenly, not by a factor, with two rods alone',
   },
   {
-    text: 'Thurston showed that every way to deform a surface into itself is made of three kinds: one that comes back to the start after some repetitions, one that leaves some curves in place, and one that stretches everything like this.',
+    text: 'Thurston showed that every map of a surface onto itself can be slid into one of three kinds: one that comes back to the start after some repetitions, one that keeps a set of loops, along which it can be cut into simpler ones, or one that stretches everything like this.',
     status: 'theorem',
     source: {
       cite: 'Thurston, On the geometry and dynamics of diffeomorphisms of surfaces',

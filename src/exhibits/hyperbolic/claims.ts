@@ -8,7 +8,7 @@ const DEVICE = {
 export const CLAIMS: Claim[] = [
   {
     text: 'These lattices have been built. The golden sites are microwave resonators on a superconducting chip, 48 or 56 of them, joined as here. A photon hops from each to its neighbours.',
-    status: 'checked',
+    status: 'observation',
     source: DEVICE,
     test: 'have the sites and couplings of the devices',
   },

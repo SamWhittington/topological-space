@@ -6,6 +6,7 @@ import {
   moved,
   type Place,
   ray,
+  rings,
   seen,
   shifted,
   type Space,
@@ -185,5 +186,16 @@ describe('the spaces over a surface', () => {
     expect(area(1, two[0], two[1])).toBeCloseTo(Math.PI / 2, 9);
     expect(area(-1, two[0], two[1])).toBeCloseTo(Math.PI / 2, 9);
     expect(area(0, two[0], two[1])).toBe(2);
+  });
+
+  it('have rings that fit pillars which close up', () => {
+    // Round the whole sphere the lift is the length of a fibre: in the round 3-sphere that of a great circle.
+    const [k, t] = [1, 0.5];
+    expect((8 * Math.PI * t) / k).toBeCloseTo(2 * Math.PI * 2, 12);
+    for (const space of SPACES.filter((s) => s.k > 0 && s.t)) {
+      const times = (8 * Math.PI * space.t) / space.k / rings(space, 0.7);
+      expect(times).toBeCloseTo(Math.round(times), 9);
+    }
+    expect(rings({ k: 0, t: 1 }, 0.7)).toBe(0.7);
   });
 });

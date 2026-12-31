@@ -7,13 +7,13 @@ const PEARLS = {
 
 export const CLAIMS: Claim[] = [
   {
-    text: 'Take two maps of the sphere that keep angles and circles, and use them again and again in every order. The images of any point crowd towards one curve. For the first two maps here it is a round circle.',
+    text: 'Take the two maps chosen here, which keep angles and circles, and their inverses, and use them again and again in every order. The images of any point crowd towards one curve. For the first two maps here it is a round circle.',
     status: 'checked',
     source: PEARLS,
     test: 'start with a round circle, which is bent more and more',
   },
   {
-    text: 'The curve parts the sphere into two sides, and each side is a torus with one puncture, unrolled. Bers proved that every pair of shapes for the two tori belongs to exactly one such curve.',
+    text: 'The curve parts the sphere into two sides, and each side is a torus with one puncture, unrolled. Bers proved that every pair of shapes for the two tori belongs to such a curve. Once it is fixed which loops on the one match which on the other, there is only one, up to maps that keep circles.',
     status: 'theorem',
     source: {
       cite: 'Bers, Simultaneous uniformization',
@@ -21,7 +21,7 @@ export const CLAIMS: Claim[] = [
     },
   },
   {
-    text: 'At the end of the dial the curve touches itself everywhere and leaves nothing but circles: the gasket of Apollonius. Its dimension is 1.3057, more than that of a line and less than that of a surface.',
+    text: 'At the end of the dial the curve touches itself in every piece of it, however small, and what it leaves free are round discs: the gasket of Apollonius. Its dimension is 1.3057, more than that of a line and less than that of a surface.',
     status: 'checked',
     source: {
       cite: 'McMullen, Hausdorff dimension and conformal dynamics III',

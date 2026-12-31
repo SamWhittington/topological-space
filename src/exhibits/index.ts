@@ -90,6 +90,12 @@ export const EXHIBITS: Exhibit[] = [
     View: lazy(() => import('./mirror/Mirror')),
   },
   {
+    id: 'blackhole',
+    title: 'A black hole made by gluing',
+    hall: 'Spacetimes',
+    View: lazy(() => import('./blackhole/Blackhole')),
+  },
+  {
     id: 'entanglement',
     title: 'Entanglement as area',
     hall: 'Spacetimes',

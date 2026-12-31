@@ -163,9 +163,16 @@ export function feet(k: number, apart: number, rings: number): Foot[] {
   return all;
 }
 
+/** From ring to ring on a pillar: over a sphere with a twist, pillars close up, and the rings share them evenly. */
+export function rings({ k, t }: Space, wanted: number): number {
+  if (k <= 0 || !t) return wanted;
+  const round = (8 * Math.PI * t) / k;
+  return round / Math.max(1, Math.round(round / wanted));
+}
+
 /** The name of the geometry. */
 export function name({ k, t }: Space): string {
   if (t === 0) return k > 0 ? 'S² × R' : k < 0 ? 'H² × R' : 'E³';
   if (k > 0) return Math.abs(k - 4 * t * t) < 1e-4 ? 'S³, perfectly round' : 'S³, squashed';
-  return k < 0 ? 'SL₂' : 'Nil';
+  return k < 0 ? 'Cover of SL₂(R)' : 'Nil';
 }

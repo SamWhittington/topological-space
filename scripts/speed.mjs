@@ -19,6 +19,7 @@ const ALL = [
   'mirror?runs=on',
   'flow?runs=on&balls=4',
   'quintic?runs=on&degree=9',
+  'blackhole?height=1.2',
   'entanglement?runs=on',
   'drum?runs=on&surface=star',
   'geometries',
