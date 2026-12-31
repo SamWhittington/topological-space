@@ -60,6 +60,12 @@ export const EXHIBITS: Exhibit[] = [
     View: lazy(() => import('./hopf/Hopf')),
   },
   {
+    id: 'stirring',
+    title: 'Stirring with three rods',
+    hall: 'Knots and four dimensions',
+    View: lazy(() => import('./stirring/Stirring')),
+  },
+  {
     id: 'horizon',
     title: 'The cosmic horizon',
     hall: 'Spacetimes',
