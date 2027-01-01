@@ -271,6 +271,12 @@ geodesic equation, so one shader walks all torus bundles, and the matrix alone d
 must be able to see the fault: Alexander's polynomial passed a knot that was drawn as its mirror image, and
 Jones' did not. A module that exports a function called `then` is taken for a promise.
 
+**The course on arithmetic tensor geometry** (January 2027) teaches a framework that OpenAI posted in November and
+December 2026 as preprints. Each chapter has one picture that computes, and steps whose tasks the page checks. What
+rests on those preprints alone is marked `preprint`. Chapter 1 stands on finite counting, chapters 4 to 6 on exact
+arithmetic, so most of it stays true whatever becomes of the papers. Left out: why Euclidean prices exist, the
+tripod, and the proofs for zeta functions and periods, for which we found no truthful picture that a hand can move.
+
 ## 9. Risks
 
 | Risk                                                                                 | Answer                                                                                                                    |

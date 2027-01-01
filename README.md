@@ -7,14 +7,15 @@ exact wherever a picture can be.
 
 ## What there is
 
-| Hall                      | Exhibits                                                                                                                                                       |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The shape of space        | A closed universe · The Dehn surgery dial · The sphere-filling curve · A map of geometries · A tower of tori · Geometry that flows · A circle bent to the edge |
-| Surfaces                  | A sphere turned inside out · Minimal surfaces · The loops of a torus · Hearing a surface · The flat torus · Bonnet’s twins                                     |
-| Knots and four dimensions | Hopf fibres and hopfions · An exotic 4-sphere · Five moves, not six · Stirring with three rods                                                                 |
-| Spacetimes                | The cosmic horizon · The mirror at infinity · A black hole made by gluing · Entanglement as area                                                               |
-| Matter                    | Topological matter · Hyperbolic matter                                                                                                                         |
-| Strings and amplitudes    | A slice of a Calabi–Yau space · Where a space pinches · Polytopes of the cosmos                                                                                |
+| Hall                       | Exhibits                                                                                                                                                               |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The shape of space         | A closed universe · The Dehn surgery dial · The sphere-filling curve · A map of geometries · A tower of tori · Geometry that flows · A circle bent to the edge         |
+| Surfaces                   | A sphere turned inside out · Minimal surfaces · The loops of a torus · Hearing a surface · The flat torus · Bonnet’s twins                                             |
+| Knots and four dimensions  | Hopf fibres and hopfions · An exotic 4-sphere · Five moves, not six · Stirring with three rods                                                                         |
+| Spacetimes                 | The cosmic horizon · The mirror at infinity · A black hole made by gluing · Entanglement as area                                                                       |
+| Matter                     | Topological matter · Hyperbolic matter                                                                                                                                 |
+| Strings and amplitudes     | A slice of a Calabi–Yau space · Where a space pinches · Polytopes of the cosmos                                                                                        |
+| Arithmetic tensor geometry | A course in six chapters: Three stencils · The price of a shared bit · Same ranks, different price · Small in two ways · Every prime at once · Addition against primes |
 
 [PLAN.md](PLAN.md) has the research behind them all.
 

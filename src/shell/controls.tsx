@@ -3,8 +3,21 @@ import { type PointerEvent, type ReactNode, useId } from 'react';
 import { type Claim, Claims } from './Claims';
 import styles from './controls.module.css';
 
-export const Panel = ({ children, claims }: { children: ReactNode; claims: Claim[] }) => (
-  <section className={styles.panel} aria-label="Settings">
+export const Panel = ({
+  children,
+  claims,
+  lesson,
+}: {
+  children?: ReactNode;
+  claims: Claim[];
+  /** A lesson stands first, and gets more room. */
+  lesson?: ReactNode;
+}) => (
+  <section
+    className={lesson ? `${styles.panel} ${styles.teaching}` : styles.panel}
+    aria-label="Settings"
+  >
+    {lesson}
     {children}
     <details>
       <summary>What is true here</summary>
@@ -19,6 +32,8 @@ interface ChoiceProps<T extends string> {
   name?: string;
   options: readonly (readonly [T, string])[];
   value: T;
+  /** Side by side, for short names. */
+  row?: boolean;
   onChange(value: T): void;
 }
 
@@ -27,11 +42,12 @@ export function Choice<T extends string>({
   name,
   options,
   value,
+  row,
   onChange,
 }: ChoiceProps<T>) {
   const own = useId();
   return (
-    <fieldset className={styles.choice}>
+    <fieldset className={row ? `${styles.choice} ${styles.row}` : styles.choice}>
       <legend>{legend}</legend>
       {options.map(([id, text]) => (
         <label key={id}>

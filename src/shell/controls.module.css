@@ -38,12 +38,24 @@
   padding: 16px;
 }
 
+.teaching {
+  width: 340px;
+}
+
+.teaching ~ .dial {
+  width: min(560px, calc(100% - 402px));
+}
+
 .choice {
   display: grid;
   gap: 1px;
   margin: 0;
   padding: 0;
   border: 0;
+}
+
+.row {
+  display: flex;
 }
 
 .choice legend {
@@ -159,6 +171,11 @@
     width: 260px;
     max-height: 150px;
     overflow-y: auto;
+  }
+
+  .teaching,
+  .teaching ~ .dial {
+    width: auto;
   }
 
   .dial {

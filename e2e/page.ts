@@ -25,7 +25,9 @@ export const still = (page: Page) => expect(page.locator('canvas[data-still]')).
 /** The picture at rest, without the panels over it. */
 export async function picture(page: Page): Promise<Buffer> {
   await still(page);
-  return page.screenshot({ style: 'section, header, [class*=dial] { visibility: hidden }' });
+  return page.screenshot({
+    style: 'section, header, [class*=dial], [class*=labels] { visibility: hidden }',
+  });
 }
 
 /** The share of the pixels in which two pictures differ to the eye. */

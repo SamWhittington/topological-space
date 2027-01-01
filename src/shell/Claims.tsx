@@ -3,8 +3,11 @@ import styles from './shell.module.css';
 /** What an exhibit says of mathematics or physics. Each statement names what it rests on. */
 export interface Claim {
   text: string;
-  /** How sure it is; `checked` is for what our own tests compute. */
-  status: 'theorem' | 'checked' | 'observation' | 'conjecture';
+  /**
+   * How sure it is: `checked` is for what our own tests compute, `preprint` for what has been proved in a paper
+   * that no referee has approved as yet.
+   */
+  status: 'theorem' | 'checked' | 'preprint' | 'observation' | 'conjecture';
   /** Where it is proved or reported. */
   source?: { cite: string; url: string };
   /** The title of the test that computes it. */

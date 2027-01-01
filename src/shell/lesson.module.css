@@ -1,0 +1,76 @@
+.lesson {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.where {
+  margin: 0;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.text {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.text p {
+  margin: 0 0 8px;
+}
+
+.task,
+.done {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--accent-weak);
+}
+
+.done {
+  background: rgb(70 190 130 / 16%);
+}
+
+.ways {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.ways button,
+.ways a {
+  padding: 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ways button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ways .on {
+  border-color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .lesson {
+    width: min(320px, calc(100vw - 40px));
+    max-height: 184px;
+    overflow-y: auto;
+    border-bottom: 0;
+  }
+
+  /* The way on stays in sight while the text is scrolled. */
+  .ways {
+    position: sticky;
+    bottom: -12px;
+    padding: 6px 0;
+    background: var(--panel-solid);
+  }
+}

@@ -32,6 +32,7 @@ const ALL = [
   'geometries',
   'geometries?k=0.75&t=0.4330127',
   'tower',
+  'price?runs=on',
   'quasicircle?runs=on&bend=0.9',
   'stirring?runs=on&time=12',
   'cosmos?runs=on',

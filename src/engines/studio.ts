@@ -19,6 +19,7 @@ import {
   type WebGPURenderer,
 } from 'three/webgpu';
 import { develop, Easel, renderer } from './easel';
+import type { Labels } from './labels';
 
 export interface Model {
   scene: Scene;
@@ -36,6 +37,10 @@ export interface Model {
   advance(seconds: number): boolean;
   /** A click, as a ray into the scene. */
   tap?(ray: Ray): void;
+  /** Whether the pointer takes hold of something; while it does, the camera rests. */
+  grab?(ray: Ray): boolean;
+  drag?(ray: Ray): void;
+  labels?: Labels;
 }
 
 /** A dark room with soft boxes of light: warm from the side, cool from above and behind. */
@@ -63,6 +68,8 @@ function room(made: WebGPURenderer) {
   return new PMREMGenerator(made).fromScene(scene, 0.02, 0.1, 100, { size: 512 }).texture;
 }
 
+/** Width to height of a window, below which the picture is fitted by its width. */
+const NARROW = 1.12;
 /** After a drag the camera loses its speed at this rate, per second. */
 const GLIDE = 3;
 
@@ -82,7 +89,9 @@ export async function studio(host: HTMLElement, model: Model): Promise<Easel> {
   camera.position.set(...from);
 
   const controls = new OrbitControls(camera, made.domElement);
-  controls.target = new Vector3(...at);
+  // Beside the panels of a wide window things stand a little to the left; in a tall one they belong in the middle.
+  const tall = host.clientWidth < host.clientHeight;
+  controls.target = new Vector3(tall ? 0 : at[0], at[1], at[2]);
   controls.enableDamping = true;
   controls.enablePan = false;
   controls.autoRotate = turns && !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -103,18 +112,39 @@ export async function studio(host: HTMLElement, model: Model): Promise<Easel> {
   });
   made.domElement.addEventListener('wheel', () => easel.wake(), { passive: true });
 
-  let pressed = [0, 0];
-  made.domElement.addEventListener('pointerdown', (e) => {
-    pressed = [e.clientX, e.clientY];
-  });
-  made.domElement.addEventListener('click', (e) => {
-    // A drag ends in a click too.
-    if (Math.hypot(e.clientX - pressed[0], e.clientY - pressed[1]) > 5) return;
+  const rayOf = (e: MouseEvent) => {
     const { left, top, width, height } = made.domElement.getBoundingClientRect();
     const at = [((e.clientX - left) / width) * 2 - 1, 1 - ((e.clientY - top) / height) * 2];
     const caster = new Raycaster();
     caster.setFromCamera(new Vector2(...at), camera);
-    model.tap?.(caster.ray);
+    return caster.ray;
+  };
+  let pressed = [0, 0];
+  const canvas = made.domElement;
+  // Before the controls hear of it.
+  canvas.addEventListener(
+    'pointerdown',
+    (e) => {
+      pressed = [e.clientX, e.clientY];
+      if (!model.grab?.(rayOf(e))) return;
+      controls.enabled = false;
+      canvas.setPointerCapture(e.pointerId);
+    },
+    { capture: true },
+  );
+  canvas.addEventListener('pointermove', (e) => {
+    if (controls.enabled) return;
+    model.drag?.(rayOf(e));
+    easel.wake();
+  });
+  for (const type of ['pointerup', 'pointercancel'] as const)
+    canvas.addEventListener(type, () => {
+      controls.enabled = true;
+    });
+  canvas.addEventListener('click', (e) => {
+    // A drag ends in a click too.
+    if (Math.hypot(e.clientX - pressed[0], e.clientY - pressed[1]) > 5) return;
+    model.tap?.(rayOf(e));
   });
 
   const seen = pass(scene, camera, { samples: 4, type: HalfFloatType });
@@ -122,6 +152,16 @@ export async function studio(host: HTMLElement, model: Model): Promise<Easel> {
   const pipeline = new RenderPipeline(made);
   pipeline.outputColorTransform = false;
   pipeline.outputNode = develop(vec3(light.rgb.add(bloom(light, glow, 0.6, 1).rgb)));
+
+  /** In a tall window the width of the picture stays in view, and the panels below it get room. */
+  const fit = (aspect: number) => {
+    const wide = Math.tan((field * Math.PI) / 360) * Math.max(1, NARROW / aspect);
+    camera.fov = (Math.atan(wide) * 360) / Math.PI;
+    camera.aspect = aspect;
+    if (aspect < 1) camera.setViewOffset(aspect, 1, 0, 0.21, aspect, 1);
+    else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+  };
 
   const easel = new Easel(host, made, {
     samples: 1,
@@ -135,13 +175,14 @@ export async function studio(host: HTMLElement, model: Model): Promise<Easel> {
       return model.advance(seconds) || went || controls.autoRotate;
     },
     paint(width, height, _, scale) {
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
+      fit(width / height);
       seen.setResolutionScale(scale);
       pipeline.render();
+      model.labels?.place(camera);
     },
     dispose() {
       controls.dispose();
+      model.labels?.dispose();
       pipeline.dispose();
     },
   });

@@ -18,165 +18,119 @@ export interface Exhibit {
     | 'Knots and four dimensions'
     | 'Spacetimes'
     | 'Matter'
-    | 'Strings and amplitudes';
+    | 'Strings and amplitudes'
+    | 'Arithmetic tensor geometry';
   View: LazyExoticComponent<ComponentType<ExhibitProps>>;
 }
 
+const page = (
+  id: string,
+  title: string,
+  hall: Exhibit['hall'],
+  load: () => Promise<{ default: ComponentType<ExhibitProps> }>,
+): Exhibit => ({ id, title, hall, View: lazy(load) });
+
 export const EXHIBITS: Exhibit[] = [
-  {
-    id: 'universe',
-    title: 'A closed universe',
-    hall: 'The shape of space',
-    View: lazy(() => import('./universe/Universe')),
-  },
-  {
-    id: 'surgery',
-    title: 'The Dehn surgery dial',
-    hall: 'The shape of space',
-    View: lazy(() => import('./surgery/Surgery')),
-  },
-  {
-    id: 'curve',
-    title: 'The sphere-filling curve',
-    hall: 'The shape of space',
-    View: lazy(() => import('./curve/Curve')),
-  },
-  {
-    id: 'geometries',
-    title: 'A map of geometries',
-    hall: 'The shape of space',
-    View: lazy(() => import('./geometries/Geometries')),
-  },
-  {
-    id: 'tower',
-    title: 'A tower of tori',
-    hall: 'The shape of space',
-    View: lazy(() => import('./tower/Tower')),
-  },
-  {
-    id: 'flow',
-    title: 'Geometry that flows',
-    hall: 'The shape of space',
-    View: lazy(() => import('./flow/Flow')),
-  },
-  {
-    id: 'quasicircle',
-    title: 'A circle bent to the edge',
-    hall: 'The shape of space',
-    View: lazy(() => import('./quasicircle/Quasicircle')),
-  },
-  {
-    id: 'eversion',
-    title: 'A sphere turned inside out',
-    hall: 'Surfaces',
-    View: lazy(() => import('./eversion/Eversion')),
-  },
-  {
-    id: 'hopf',
-    title: 'Hopf fibres and hopfions',
-    hall: 'Knots and four dimensions',
-    View: lazy(() => import('./hopf/Hopf')),
-  },
-  {
-    id: 'moves',
-    title: 'Five moves, not six',
-    hall: 'Knots and four dimensions',
-    View: lazy(() => import('./moves/Moves')),
-  },
-  {
-    id: 'exotic',
-    title: 'An exotic 4-sphere',
-    hall: 'Knots and four dimensions',
-    View: lazy(() => import('./exotic/Exotic')),
-  },
-  {
-    id: 'stirring',
-    title: 'Stirring with three rods',
-    hall: 'Knots and four dimensions',
-    View: lazy(() => import('./stirring/Stirring')),
-  },
-  {
-    id: 'horizon',
-    title: 'The cosmic horizon',
-    hall: 'Spacetimes',
-    View: lazy(() => import('./horizon/Horizon')),
-  },
-  {
-    id: 'mirror',
-    title: 'The mirror at infinity',
-    hall: 'Spacetimes',
-    View: lazy(() => import('./mirror/Mirror')),
-  },
-  {
-    id: 'blackhole',
-    title: 'A black hole made by gluing',
-    hall: 'Spacetimes',
-    View: lazy(() => import('./blackhole/Blackhole')),
-  },
-  {
-    id: 'entanglement',
-    title: 'Entanglement as area',
-    hall: 'Spacetimes',
-    View: lazy(() => import('./entanglement/Entanglement')),
-  },
-  {
-    id: 'loops',
-    title: 'The loops of a torus',
-    hall: 'Surfaces',
-    View: lazy(() => import('./loops/Loops')),
-  },
-  {
-    id: 'twins',
-    title: 'Bonnet’s twins',
-    hall: 'Surfaces',
-    View: lazy(() => import('./twins/Twins')),
-  },
-  {
-    id: 'corrugated',
-    title: 'The flat torus',
-    hall: 'Surfaces',
-    View: lazy(() => import('./corrugated/Corrugated')),
-  },
-  {
-    id: 'minimal',
-    title: 'Minimal surfaces',
-    hall: 'Surfaces',
-    View: lazy(() => import('./minimal/Minimal')),
-  },
-  {
-    id: 'insulator',
-    title: 'Topological matter',
-    hall: 'Matter',
-    View: lazy(() => import('./insulator/Insulator')),
-  },
-  {
-    id: 'hyperbolic',
-    title: 'Hyperbolic matter',
-    hall: 'Matter',
-    View: lazy(() => import('./hyperbolic/Hyperbolic')),
-  },
-  {
-    id: 'conifold',
-    title: 'Where a space pinches',
-    hall: 'Strings and amplitudes',
-    View: lazy(() => import('./conifold/Conifold')),
-  },
-  {
-    id: 'cosmos',
-    title: 'Polytopes of the cosmos',
-    hall: 'Strings and amplitudes',
-    View: lazy(() => import('./cosmos/Cosmos')),
-  },
-  {
-    id: 'drum',
-    title: 'Hearing a surface',
-    hall: 'Surfaces',
-    View: lazy(() => import('./drum/Drum')),
-  },
-  {
-    id: 'quintic',
-    title: 'A slice of a Calabi–Yau space',
-    hall: 'Strings and amplitudes',
-    View: lazy(() => import('./quintic/Quintic')),
-  },
+  page('universe', 'A closed universe', 'The shape of space', () => import('./universe/Universe')),
+  page('surgery', 'The Dehn surgery dial', 'The shape of space', () => import('./surgery/Surgery')),
+  page('curve', 'The sphere-filling curve', 'The shape of space', () => import('./curve/Curve')),
+  page(
+    'geometries',
+    'A map of geometries',
+    'The shape of space',
+    () => import('./geometries/Geometries'),
+  ),
+  page('tower', 'A tower of tori', 'The shape of space', () => import('./tower/Tower')),
+  page('flow', 'Geometry that flows', 'The shape of space', () => import('./flow/Flow')),
+  page(
+    'quasicircle',
+    'A circle bent to the edge',
+    'The shape of space',
+    () => import('./quasicircle/Quasicircle'),
+  ),
+  page('eversion', 'A sphere turned inside out', 'Surfaces', () => import('./eversion/Eversion')),
+  page(
+    'hopf',
+    'Hopf fibres and hopfions',
+    'Knots and four dimensions',
+    () => import('./hopf/Hopf'),
+  ),
+  page('moves', 'Five moves, not six', 'Knots and four dimensions', () => import('./moves/Moves')),
+  page(
+    'exotic',
+    'An exotic 4-sphere',
+    'Knots and four dimensions',
+    () => import('./exotic/Exotic'),
+  ),
+  page(
+    'stirring',
+    'Stirring with three rods',
+    'Knots and four dimensions',
+    () => import('./stirring/Stirring'),
+  ),
+  page('horizon', 'The cosmic horizon', 'Spacetimes', () => import('./horizon/Horizon')),
+  page('mirror', 'The mirror at infinity', 'Spacetimes', () => import('./mirror/Mirror')),
+  page(
+    'blackhole',
+    'A black hole made by gluing',
+    'Spacetimes',
+    () => import('./blackhole/Blackhole'),
+  ),
+  page(
+    'entanglement',
+    'Entanglement as area',
+    'Spacetimes',
+    () => import('./entanglement/Entanglement'),
+  ),
+  page('loops', 'The loops of a torus', 'Surfaces', () => import('./loops/Loops')),
+  page('twins', 'Bonnet’s twins', 'Surfaces', () => import('./twins/Twins')),
+  page('corrugated', 'The flat torus', 'Surfaces', () => import('./corrugated/Corrugated')),
+  page('minimal', 'Minimal surfaces', 'Surfaces', () => import('./minimal/Minimal')),
+  page('insulator', 'Topological matter', 'Matter', () => import('./insulator/Insulator')),
+  page('hyperbolic', 'Hyperbolic matter', 'Matter', () => import('./hyperbolic/Hyperbolic')),
+  page(
+    'conifold',
+    'Where a space pinches',
+    'Strings and amplitudes',
+    () => import('./conifold/Conifold'),
+  ),
+  page(
+    'cosmos',
+    'Polytopes of the cosmos',
+    'Strings and amplitudes',
+    () => import('./cosmos/Cosmos'),
+  ),
+  page('drum', 'Hearing a surface', 'Surfaces', () => import('./drum/Drum')),
+  page(
+    'quintic',
+    'A slice of a Calabi–Yau space',
+    'Strings and amplitudes',
+    () => import('./quintic/Quintic'),
+  ),
+  page(
+    'stencils',
+    'Three stencils',
+    'Arithmetic tensor geometry',
+    () => import('./stencils/Stencils'),
+  ),
+  page(
+    'price',
+    'The price of a shared bit',
+    'Arithmetic tensor geometry',
+    () => import('./price/Price'),
+  ),
+  page(
+    'tables',
+    'Same ranks, different price',
+    'Arithmetic tensor geometry',
+    () => import('./tables/Tables'),
+  ),
+  page('small', 'Small in two ways', 'Arithmetic tensor geometry', () => import('./small/Small')),
+  page(
+    'places',
+    'Every prime at once',
+    'Arithmetic tensor geometry',
+    () => import('./places/Places'),
+  ),
+  page('abc', 'Addition against primes', 'Arithmetic tensor geometry', () => import('./abc/Abc')),
 ];
