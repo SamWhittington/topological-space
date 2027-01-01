@@ -38,8 +38,8 @@ jobs:
         include:
           - { on: ubuntu-latest, project: chromium, software: 1, shaders: true }
           - { on: macos-latest, project: firefox }
-          - { on: macos-latest, project: webkit }
-          - { on: macos-latest, project: phone }
+          # The phone has the same engine and few tests: on a machine of its own it would only wait for one.
+          - { on: macos-latest, project: webkit, also: --project phone }
     runs-on: ${{ matrix.on }}
     env:
       SOFTWARE: ${{ matrix.software }}
@@ -50,11 +50,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps ${{ matrix.project == 'phone' && 'webkit' || matrix.project }}
+      - run: npx playwright install --with-deps ${{ matrix.project }}
       - run: npm run build
       - run: npm run test:gpu
         if: matrix.shaders
-      - run: npm run test:e2e -- --project ${{ matrix.project }}
+      - run: npm run test:e2e -- --project ${{ matrix.project }} ${{ matrix.also }}
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
