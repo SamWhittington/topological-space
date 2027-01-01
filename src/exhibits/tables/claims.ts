@@ -19,6 +19,15 @@ export const CLAIMS: Claim[] = [
     test: 'differ in price from 25 values on, and by as much as one likes',
   },
   {
+    text: 'With two values the right table is the W state of physics. From many copies of it one gets back at most 0.918 shared bits for each, and as near to that as one likes.',
+    status: 'theorem',
+    source: {
+      cite: 'Vrana and Christandl, Asymptotic entanglement transformation between W and GHZ states',
+      url: 'https://arxiv.org/abs/1310.3244',
+    },
+    test: 'let everyone name the most if the three stand aside equally often',
+  },
+  {
     text: 'An average over cuts also charges a wire its length, but it does not add up for alternatives. Take a square, its two midlines as cuts, and two wires of one bit along two sides that meet. Multiply the two ranks and take the root: that gives √2 for each wire, and 3 for both as alternatives, not 2√2.',
     status: 'checked',
     source: {

@@ -22,7 +22,8 @@ test('fits a phone, and a finger turns the sky', async ({ page }) => {
 });
 
 test('a lesson fits a phone, and can be followed on it', async ({ page }) => {
-  for (const chapter of ['stencils', 'price', 'tables', 'small', 'places', 'abc']) {
+  const chapters = ['stencils', 'price', 'rules', 'tables', 'matrices', 'small', 'places', 'roots'];
+  for (const chapter of [...chapters, 'abc']) {
     await page.goto(`/#/${chapter}`);
     await still(page);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -32,4 +33,10 @@ test('a lesson fits a phone, and can be followed on it', async ({ page }) => {
     await expect(page.getByRole('button', { name: 'Back' })).toBeInViewport();
     await still(page);
   }
+  await page.goto('/#/words');
+  await expect(page.getByRole('heading', { name: 'The course' })).toBeVisible();
+  const wide = await page
+    .locator('article')
+    .evaluate((article) => article.scrollWidth - article.clientWidth);
+  expect(wide).toBeLessThanOrEqual(0);
 });

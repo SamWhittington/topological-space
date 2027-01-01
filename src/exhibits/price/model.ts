@@ -26,6 +26,27 @@ export function price(sites: readonly Point[]): number {
   return corners.reduce((sum, p, i) => sum + distance(p, corners[(i + 1) % corners.length]), 0) / 2;
 }
 
+/**
+ * The sum of the figure and so much of itself turned half round: every point of the one and every point of the other
+ * added, and the whole moved back to the middle.
+ */
+export function withTurned(sites: readonly Point[], much: number): Point[] {
+  const middle = [0, 1].map((k) => sites.reduce((sum, p) => sum + p[k], 0) / sites.length);
+  return sites.flatMap((p) =>
+    sites.map((q): Point => [p[0] - much * (q[0] - middle[0]), p[1] - much * (q[1] - middle[1])]),
+  );
+}
+
+/** The side of a triangle, from corner i to the next, to which a line runs the most nearly parallel. */
+export function sideOf(sites: readonly Point[], from: Point, to: Point): number {
+  const way = minus(to, from);
+  const off = sites.map((p, i) => {
+    const side = minus(sites[(i + 1) % sites.length], p);
+    return Math.abs(side[0] * way[1] - side[1] * way[0]) / (Math.hypot(...side) || 1);
+  });
+  return off.indexOf(Math.min(...off));
+}
+
 /** The ends of the shadow that all of them throw on a line in this direction. */
 export function shadow(sites: readonly Point[], angle: number): [low: number, high: number] {
   const at = sites.map(([x, y]) => x * Math.cos(angle) + y * Math.sin(angle));

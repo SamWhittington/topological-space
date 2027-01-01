@@ -45,6 +45,13 @@ export function ceiling(numbers: Numbers, place: number, lambda: number): number
   return common(numbers) + lambda * Math.log(norm);
 }
 
+/** The ordinary size of a table and its sizes at all primes, as logarithms added up. */
+export const height = (numbers: Numbers) =>
+  [Infinity, ...primes(numbers)].reduce(
+    (sum, place) => sum + ceiling(numbers, place, 1) - common(numbers),
+    0,
+  );
+
 /** How far the local prices lie above the common one, added up over all places. It is never negative. */
 export const balance = (numbers: Numbers, lambda: number) =>
   [Infinity, ...primes(numbers)].reduce(

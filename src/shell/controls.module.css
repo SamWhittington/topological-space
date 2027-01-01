@@ -127,7 +127,8 @@
   font-weight: 560;
 }
 
-.dial .slider + .slider {
+.dial .slider + .slider,
+.dial .check + .slider {
   margin-top: 8px;
 }
 

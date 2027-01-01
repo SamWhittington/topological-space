@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { factored, hits, LARGEST, quality, radicals, triples } from '../../src/exhibits/abc/model';
+import {
+  factored,
+  FIXED,
+  gain,
+  hits,
+  LARGEST,
+  MOST_BITS,
+  quality,
+  radicals,
+  triples,
+} from '../../src/exhibits/abc/model';
 
 const rad = radicals(LARGEST);
 const all = hits(LARGEST, rad);
@@ -43,6 +53,25 @@ describe('a + b = c', () => {
       expect(ratio).toBeGreaterThan(last);
       last = ratio;
     }
+  });
+
+  it('make a place known to all worth more than the guess, unless Carol stands on the line', () => {
+    const [alice, bob] = [
+      [-1, 0],
+      [1, 0],
+    ];
+    for (let i = 0; i <= 100; i++) {
+      const away = i / 100;
+      const from = ([x, y]: number[]) => Math.hypot(x, y - away);
+      const half = (2 + from(alice) + from(bob)) / 2;
+      expect(gain(away)).toBeCloseTo(half - 2, 12);
+      if (i) expect(gain(away)).toBeGreaterThan(0);
+    }
+    expect(gain(0)).toBe(0);
+    // Both tasks of the lesson can be done: with Carol at 0.6, and with her at 0.3.
+    for (const away of [0.6, 0.3]) expect(gain(away) * MOST_BITS).toBeGreaterThan(FIXED);
+    expect(gain(0.6)).toBeLessThan(FIXED);
+    expect(gain(0.3) * 20).toBeLessThan(FIXED);
   });
 
   it('knows the primes of a number', () => {

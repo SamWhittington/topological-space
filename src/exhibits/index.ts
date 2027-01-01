@@ -30,6 +30,12 @@ const page = (
   load: () => Promise<{ default: ComponentType<ExhibitProps> }>,
 ): Exhibit => ({ id, title, hall, View: lazy(load) });
 
+const course = (
+  id: string,
+  title: string,
+  load: () => Promise<{ default: ComponentType<ExhibitProps> }>,
+): Exhibit => page(id, title, 'Arithmetic tensor geometry', load);
+
 export const EXHIBITS: Exhibit[] = [
   page('universe', 'A closed universe', 'The shape of space', () => import('./universe/Universe')),
   page('surgery', 'The Dehn surgery dial', 'The shape of space', () => import('./surgery/Surgery')),
@@ -107,30 +113,20 @@ export const EXHIBITS: Exhibit[] = [
     'Strings and amplitudes',
     () => import('./quintic/Quintic'),
   ),
-  page(
-    'stencils',
-    'Three stencils',
-    'Arithmetic tensor geometry',
-    () => import('./stencils/Stencils'),
-  ),
-  page(
-    'price',
-    'The price of a shared bit',
-    'Arithmetic tensor geometry',
-    () => import('./price/Price'),
-  ),
-  page(
-    'tables',
-    'Same ranks, different price',
-    'Arithmetic tensor geometry',
-    () => import('./tables/Tables'),
-  ),
-  page('small', 'Small in two ways', 'Arithmetic tensor geometry', () => import('./small/Small')),
-  page(
-    'places',
-    'Every prime at once',
-    'Arithmetic tensor geometry',
-    () => import('./places/Places'),
-  ),
-  page('abc', 'Addition against primes', 'Arithmetic tensor geometry', () => import('./abc/Abc')),
+  course('stencils', 'Three stencils', () => import('./stencils/Stencils')),
+  course('price', 'The price of a shared bit', () => import('./price/Price')),
+  course('rules', 'The rules of a fair price', () => import('./rules/Rules')),
+  course('tables', 'Same ranks, different price', () => import('./tables/Tables')),
+  course('matrices', 'Multiplying matrices', () => import('./matrices/Matrices')),
+  course('small', 'Small in two ways', () => import('./small/Small')),
+  course('places', 'Every prime at once', () => import('./places/Places')),
+  course('roots', 'Roots that repeat', () => import('./roots/Roots')),
+  course('abc', 'Addition against primes', () => import('./abc/Abc')),
+  course('words', 'Words and papers', () => import('./words/Words')),
 ];
+
+/** The course in its order: the chapters, and after them the page with the words and the papers. */
+export const COURSE = EXHIBITS.filter((e) => e.hall === 'Arithmetic tensor geometry');
+/** The number of a chapter, from 1; 0 for what is none. */
+export const chapter = (id: string) =>
+  id === 'words' ? 0 : COURSE.findIndex((e) => e.id === id) + 1;

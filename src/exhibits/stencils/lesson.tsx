@@ -33,6 +33,16 @@ export function lesson({ n, words, clean, shut }: State): Step<{ n: number; sten
         </>
       ),
       set: { n: 2, stencils: '' },
+      papers: (
+        <p>
+          A wire with <i>n</i> values between Alice and Bob is the tensor D<sub>AB</sub>(<i>n</i>) =
+          Σ<sub>i</sub> <i>e</i>
+          <sub>i</sub> ⊗ <i>e</i>
+          <sub>i</sub>. The three wires together are D<sub>AB</sub>(<i>n</i>) ⊗ D<sub>BC</sub>(
+          <i>n</i>) ⊗ D<sub>CA</sub>(<i>n</i>). Every lamp is one of its entries 1. Alice’s index is
+          the pair (<i>k</i>, <i>i</i>), Bob’s (<i>i</i>, <i>j</i>), Carol’s (<i>j</i>, <i>k</i>).
+        </p>
+      ),
     },
     {
       text: (
@@ -47,6 +57,13 @@ export function lesson({ n, words, clean, shut }: State): Step<{ n: number; sten
         ask: 'Shut a tile, on a wall or below. Which lamps go out?',
         done: shut,
       },
+      papers: (
+        <p>
+          A stencil is the simplest linear map: it keeps some basis vectors and sends the others to
+          0. One linear map for each person makes a <b>tensor restriction</b>, written <i>X</i> ⪯{' '}
+          <i>T</i>.
+        </p>
+      ),
     },
     {
       text: (
@@ -58,6 +75,14 @@ export function lesson({ n, words, clean, shut }: State): Step<{ n: number; sten
       ),
       set: { n: 2, stencils: '' },
       task: { ask: 'Leave two lamps, and no red bar.', done: clean && words === 2 },
+      papers: (
+        <p>
+          What is left is the <b>diagonal tensor</b> D<sub>ABC</sub>(<i>N</i>) = Σ <i>e</i>
+          <sub>w</sub> ⊗ <i>e</i>
+          <sub>w</sub> ⊗ <i>e</i>
+          <sub>w</sub>, one term for each of the <i>N</i> words. Physicists call it a GHZ state.
+        </p>
+      ),
     },
     {
       text: (
@@ -68,6 +93,12 @@ export function lesson({ n, words, clean, shut }: State): Step<{ n: number; sten
         </p>
       ),
       set: { n: 2, stencils: two },
+      papers: (
+        <p>
+          D<sub>ABC</sub>(2) ⪯ D<sub>AB</sub>(2) ⊗ D<sub>BC</sub>(2). The cost of the wires is the
+          sum of log₂ of their dimensions.
+        </p>
+      ),
     },
     {
       text: (
@@ -82,6 +113,13 @@ export function lesson({ n, words, clean, shut }: State): Step<{ n: number; sten
         ask: 'Find at least five words without a red bar. Six can be done, and seven cannot.',
         done: n === 3 && clean && words > 4,
       },
+      papers: (
+        <p>
+          The largest <i>N</i> with D(<i>N</i>) ⪯ <i>T</i> is the <b>subrank</b> of <i>T</i>. Here
+          we look for it with stencils only, which are not all linear maps. So the 6 is a lower
+          bound for the subrank.
+        </p>
+      ),
     },
     {
       text: (
@@ -98,6 +136,14 @@ export function lesson({ n, words, clean, shut }: State): Step<{ n: number; sten
         </>
       ),
       set: { n: 3, stencils: write(best(3)) },
+      papers: (
+        <p>
+          Let the wires at Alice carry <i>a</i> and <i>c</i> bits, and the word <i>m</i> bits. Bob
+          and Carol together against Alice: a matrix of rank 2<sup>m</sup> made from one of rank 2
+          <sup>a+c</sup>. So <i>a</i> + <i>c</i> ≥ <i>m</i>, and in the same way for the others. The
+          sum is 2(<i>a</i> + <i>b</i> + <i>c</i>) ≥ 3<i>m</i>.
+        </p>
+      ),
     },
     {
       text: (
@@ -117,6 +163,14 @@ export function lesson({ n, words, clean, shut }: State): Step<{ n: number; sten
         </>
       ),
       set: { n: 8, stencils: write(progressions(8)) },
+      papers: (
+        <p>
+          There are sets of <i>n</i>
+          <sup>1−o(1)</sup> steps below <i>n</i> without three in arithmetic progression. They give{' '}
+          <i>n</i>
+          <sup>2−o(1)</sup> words, and 3 log <i>n</i> / ((2 − o(1)) log <i>n</i>) → 3/2.
+        </p>
+      ),
     },
   ];
 }

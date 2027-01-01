@@ -44,11 +44,10 @@ export default function Stencils(props: ExhibitProps) {
         claims={CLAIMS}
         lesson={
           <Lesson
-            chapter={1}
+            id="stencils"
             steps={steps}
             step={options.step}
             onStep={(step, next) => set({ ...next, step })}
-            next={{ id: 'price', title: 'The price of a shared bit' }}
           />
         }
       >

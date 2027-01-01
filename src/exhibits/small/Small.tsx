@@ -5,7 +5,8 @@ import { useOptions, within } from '../../shell/options';
 import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { lesson } from './lesson';
-import { DIGITS, impostor, leastShare, rank, readAs, roundingError, ROWS } from './model';
+import { DIGITS, impostor, leastShare, plates, rank, readAs, roundingError, ROWS } from './model';
+import { enter as enterPlates } from './plates';
 import { enter, LAPS } from './scene';
 
 const START = {
@@ -17,7 +18,10 @@ const START = {
   r: 4,
   rounds: false,
   wraps: false,
+  b: 9,
 };
+/** The most binary places that the plates allow for. */
+const PLACES = 30;
 /** Less than a half, or the nearest whole number would be another one. */
 const PUSH = 0.49;
 const whole = (x: number, [low, high]: readonly [number, number]) =>
@@ -31,28 +35,38 @@ export default function Small(props: ExhibitProps) {
     turns: whole(options.turns, [0, LAPS - 1]),
     off: within(options.off, -PUSH, PUSH),
     r: whole(options.r, ROWS),
+    b: whole(options.b, [0, PLACES]),
   };
-  const { q, r, turns, off, rounds, wraps } = view;
+  const { q, r, turns, off, rounds, wraps, b } = view;
   const number = view.what === 'number';
   const table = impostor(r, q);
   const seen = rank(readAs(table, q, rounds, wraps));
   const least = leastShare(q, table.places, roundingError(r, q));
   return (
     <>
-      <Canvas
-        view={view}
-        label="A line of numbers wound round like a screw, or a table of bars. Drag to go round."
-        enter={enter}
-      />
+      {view.what === 'plates' ? (
+        <Canvas
+          key="plates"
+          view={{ r, q, b }}
+          label="Two plates, one for the size of a determinant and one for its twos, and a bead if there is room between them. Drag to go round."
+          enter={enterPlates}
+        />
+      ) : (
+        <Canvas
+          key="numbers"
+          view={view}
+          label="A line of numbers wound round like a screw, or a table of bars. Drag to go round."
+          enter={enter}
+        />
+      )}
       <Panel
         claims={CLAIMS}
         lesson={
           <Lesson
-            chapter={4}
+            id="small"
             steps={lesson(view)}
             step={step}
             onStep={(to, next) => set({ ...next, step: to })}
-            next={{ id: 'places', title: 'Every prime at once' }}
           />
         }
       >
@@ -62,6 +76,7 @@ export default function Small(props: ExhibitProps) {
           options={[
             ['number', 'One number'],
             ['table', 'A table'],
+            ['plates', 'Determinant'],
           ]}
           value={view.what}
           onChange={(what) => set({ what })}
@@ -79,7 +94,34 @@ export default function Small(props: ExhibitProps) {
           </span>
         </Slider>
       </Panel>
-      {number ? (
+      {view.what === 'plates' && (
+        <Dial note="Heights count twos. Rounding may lose no more here than in our table.">
+          <Slider
+            label="Binary places allowed"
+            min={0}
+            max={q * (r - 1) + 2}
+            step={1}
+            value={Math.min(b, q * (r - 1) + 2)}
+            onChange={(next) => set({ b: next })}
+          >
+            <span>
+              <b>{b}</b> places for <b>{r}</b> rows and <b>{q}</b> digits:{' '}
+              {plates(r, q, b).low <= plates(r, q, b).high
+                ? 'there is room for D'
+                : 'no room for D'}
+            </span>
+          </Slider>
+          <Slider
+            label="Rows"
+            min={ROWS[0]}
+            max={ROWS[1]}
+            step={1}
+            value={r}
+            onChange={(next) => set({ r: next })}
+          />
+        </Dial>
+      )}
+      {view.what === 'plates' ? null : number ? (
         <Dial note="The reader sees the direction, and the nearest whole number.">
           <Slider
             label="Whole turns"

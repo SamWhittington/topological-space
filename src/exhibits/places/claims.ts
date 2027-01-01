@@ -23,6 +23,12 @@ export const CLAIMS: Claim[] = [
     test: 'never add up to less than nothing, and lie under their ceilings',
   },
   {
+    text: 'What is lost at all places together, and what is left over, add up to λ times the height. The height does not change if all entries are multiplied by the same number.',
+    status: 'checked',
+    source: ADELIC,
+    test: 'lose at all places together what the height allows and the balance does not keep',
+  },
+  {
     text: 'Modulo p a row is lost as soon as p divides its number, and the rank cannot tell p from p². The price can: for 1 and p^m it is log(1 + p^(−λm)).',
     status: 'checked',
     source: ADELIC,

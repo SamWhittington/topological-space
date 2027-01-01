@@ -9,7 +9,9 @@ import {
   price,
   read,
   shadow,
+  sideOf,
   wires,
+  withTurned,
   write,
 } from '../../src/exhibits/price/model';
 import { best, bill, passed } from '../../src/exhibits/stencils/model';
@@ -93,6 +95,47 @@ describe('the price of a shared bit', () => {
         expect(cost / shared).toBeGreaterThan(price(sites) - 1e-9);
       }
     }
+  });
+
+  it('is at most what any net of wires costs, since in every direction their shadows cover that of the group', () => {
+    for (let round = 0; round < 200; round++) {
+      const sites = some(3 + (round % 4));
+      // A net at random, with up to two meeting points where nobody stands.
+      const points = [...sites, ...some(round % 3)];
+      const net = points
+        .slice(1)
+        .map((p, i): [Point, Point] => [p, points[Math.floor(chance() * (i + 1))]]);
+      for (let k = 0; k < 24; k++) {
+        const angle = (Math.PI * k) / 24;
+        const long = (s: readonly Point[]) => shadow(s, angle)[1] - shadow(s, angle)[0];
+        expect(net.reduce((sum, wire) => sum + long(wire), 0)).toBeGreaterThan(long(sites) - 1e-9);
+      }
+      expect(net.reduce((sum, [a, b]) => sum + distance(a, b), 0)).toBeGreaterThan(
+        price(sites) - 1e-9,
+      );
+    }
+  });
+
+  it('adds up when a triangle is added to itself turned half round', () => {
+    for (let round = 0; round < 200; round++) {
+      const sites = some(3);
+      for (const much of [0, 0.3, 1])
+        expect(price(withTurned(sites, much))).toBeCloseTo((1 + much) * price(sites), 9);
+      // Six sides: each of the triangle twice. So half the way round it is all the way round the triangle.
+      const ring = outline(withTurned(sites, 1));
+      expect(ring).toHaveLength(6);
+      const found = ring.map((p, i) => {
+        const q = ring[(i + 1) % 6];
+        const side = sideOf(sites, p, q);
+        expect(distance(p, q)).toBeCloseTo(distance(sites[side], sites[(side + 1) % 3]), 9);
+        return side;
+      });
+      expect(found.sort()).toEqual([0, 0, 1, 1, 2, 2]);
+    }
+    const sum = withTurned(evenly(3), 1);
+    expect(price(sum)).toBeCloseTo(3, 12);
+    // It stays on the floor of the picture.
+    expect(Math.max(...sum.map((p) => Math.hypot(...p)))).toBeCloseTo(1, 12);
   });
 
   it('lets somebody go a step, though not out of the circle', () => {

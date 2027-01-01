@@ -31,6 +31,15 @@ export const CLAIMS: Claim[] = [
     test: 'pays for each lost row with binary places, just as much as the theorem asks',
   },
   {
+    text: 'The determinant of the table with its whole turns taken out is a multiple of 2 to the power q(r − 1) − b, and at most (1 + e) to the power r, where e is the relative size of what rounding takes away. For the sizes shown here, with 3 digits or more, this leaves room only from b = q(r − 1) on, which our table needs.',
+    status: 'checked',
+    source: {
+      cite: 'Feng, Arithmetic tensor geometry and the cost of sharing information, section 4.3, a preprint',
+      url: FENG,
+    },
+    test: 'has a determinant that its twos hold up and its size holds down',
+  },
+  {
     text: 'A preprint states the same for the price. If b is small against q and the error in size goes to zero, then for many copies both kinds of error together save nothing: a shared bit still costs half the way round.',
     status: 'preprint',
     source: ATG,

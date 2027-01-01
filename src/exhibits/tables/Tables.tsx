@@ -31,11 +31,10 @@ export default function Tables(props: ExhibitProps) {
         claims={CLAIMS}
         lesson={
           <Lesson
-            chapter={3}
+            id="tables"
             steps={lesson(view)}
             step={options.step}
             onStep={(step, next) => set({ ...next, step })}
-            next={{ id: 'small', title: 'Small in two ways' }}
           />
         }
       >

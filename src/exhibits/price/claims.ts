@@ -29,6 +29,17 @@ export const CLAIMS: Claim[] = [
     },
   },
   {
+    text: 'In every direction the shadows of wires that join a group, whatever their plan, are together at least as long as the shadow of the group. So no such plan costs less than half the band for a bit.',
+    status: 'checked',
+    test: 'is at most what any net of wires costs, since in every direction their shadows cover that of the group',
+  },
+  {
+    text: 'The triangle added to itself turned half round is a hexagon that has every side of the triangle twice. Half the way round it is all the way round the triangle.',
+    status: 'checked',
+    source: EUCLID,
+    test: 'adds up when a triangle is added to itself turned half round',
+  },
+  {
     text: 'A copy for somebody inside the outline is free. A copy outside costs at most half the detour over that place.',
     status: 'checked',
     test: 'does not rise when someone inside the outline gets a copy',

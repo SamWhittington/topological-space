@@ -1,5 +1,5 @@
 /** The way from one exhibit to another. */
-import { EXHIBITS } from '../exhibits';
+import { chapter, EXHIBITS } from '../exhibits';
 import styles from './shell.module.css';
 
 const HALLS = [...new Set(EXHIBITS.map((e) => e.hall))];
@@ -20,7 +20,7 @@ export const Menu = ({ open }: { open: string }) => (
               aria-current={id === open ? 'page' : undefined}
               onClick={(e) => e.currentTarget.closest('nav')!.hidePopover()}
             >
-              {title}
+              {chapter(id) ? `${chapter(id)}. ${title}` : title}
             </a>
           ))}
         </section>

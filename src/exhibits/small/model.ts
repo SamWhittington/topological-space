@@ -75,6 +75,23 @@ export function roundingError(r: number, q: number): number {
 export const leastShare = (q: number, b: number, e: number) =>
   Math.max(0, ((1 - e * e) * (q - Math.log2(1 + e))) / (q + b));
 
+/**
+ * A table of rank one with r rows and b binary places is to read as the identity, and rounding may lose no more than in
+ * our table. When the whole turns are taken out, the determinant is a multiple of 2^low, and at most 2^high.
+ */
+export const plates = (r: number, q: number, b: number) => ({
+  low: q * (r - 1) - b,
+  high: r * Math.log2(1 + roundingError(r, q)),
+});
+/** With fewer places there is no room between the two. */
+export const fewest = (r: number, q: number) => {
+  let b = 0;
+  for (; ; b++) {
+    const { low, high } = plates(r, q, b);
+    if (low <= high) return b;
+  }
+};
+
 /** An entry 2^n as it is written. */
 export const power = (n: number) => (n < 0 ? `1/${2 ** -n}` : `${2 ** n}`);
 

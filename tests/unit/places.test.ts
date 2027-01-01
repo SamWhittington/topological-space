@@ -3,6 +3,7 @@ import {
   balance,
   ceiling,
   common,
+  height,
   local,
   order,
   primes,
@@ -56,6 +57,37 @@ describe('prices at every prime at once', () => {
       for (let a = 1; a < 60; a++)
         for (let b = a + 1; b <= 60; b++)
           expect(balance([a, b], lambda)).toBeGreaterThan(least + 1e-3);
+    }
+  });
+
+  it('lose at all places together what the height allows and the balance does not keep', () => {
+    for (let round = 0; round < 2000; round++) {
+      const numbers = Array.from({ length: 1 + (round % 3) }, () => chance(round % 2 ? 40 : 1000));
+      const lambda = LAMBDAS[round % 3];
+      const lost = [Infinity, ...primes(numbers)].map(
+        (place) => ceiling(numbers, place, lambda) - local(numbers, place, lambda),
+      );
+      for (const gap of lost) expect(gap).toBeGreaterThan(-1e-9);
+      const all = lost.reduce((a, b) => a + b);
+      expect(all + balance(numbers, lambda)).toBeCloseTo(lambda * height(numbers), 9);
+      // The height by another way: take out the common divisor, and the ordinary size is all.
+      const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+      const d = numbers.reduce(gcd);
+      expect(height(numbers)).toBeCloseTo(Math.log(Math.hypot(...numbers.map((a) => a / d))), 9);
+      const more = numbers.map((a) => a * (1 + (round % 7)));
+      expect(height(more)).toBeCloseTo(height(numbers), 9);
+      expect(balance(more, lambda)).toBeCloseTo(balance(numbers, lambda), 9);
+    }
+    expect(height([3, 4])).toBeCloseTo(Math.log(5), 12);
+    // Nothing is lost for equal numbers, and only for them.
+    for (const [a, b] of [
+      [6, 6],
+      [6, 7],
+      [1, 512],
+    ]) {
+      const lost = height([a, b]) - balance([a, b], 1);
+      if (a === b) expect(lost).toBeCloseTo(0, 9);
+      else expect(lost).toBeGreaterThan(1e-3);
     }
   });
 

@@ -3,6 +3,7 @@ import {
   agree,
   type Cell,
   mostOfPairs,
+  nameable,
   pairs,
   priceOfAgree,
   rank,
@@ -52,6 +53,25 @@ describe('two tables', () => {
     const both = one.map((r, i) => r + other[i]);
     expect(mean(both)).toBe(3);
     expect(mean(one) + mean(other)).toBeCloseTo(2 * Math.SQRT2, 12);
+  });
+
+  it('let everyone name the most if the three stand aside equally often', () => {
+    const third = nameable([1 / 3, 1 / 3, 1 / 3]);
+    expect(third).toBeCloseTo(Math.log2(3) - 2 / 3, 12);
+    expect(third).toBeCloseTo(0.918, 3);
+    for (let i = 0; i <= 200; i++)
+      for (let j = 0; i + j <= 200; j++)
+        expect(nameable([i / 200, j / 200, 1 - (i + j) / 200])).toBeLessThan(third + 1e-12);
+    // Patterns with a third of the places marked, for each place.
+    let bits = 0;
+    for (let k = 1; k <= 1000; k++) bits += Math.log2((2000 + k) / k);
+    expect(bits / 3000).toBeCloseTo(third, 2);
+    // With two values the table has three beads, in each of which one person differs from the other two.
+    expect(pairs(2).map(({ cell }) => cell)).toEqual([
+      [0, 1, 1],
+      [1, 0, 1],
+      [1, 1, 0],
+    ]);
   });
 
   it('unfold with one entry in every column', () => {

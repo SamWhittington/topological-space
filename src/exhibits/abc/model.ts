@@ -45,6 +45,15 @@ export function triples(n: number, rad = radicals(n)): Hit[] {
 /** The exponent q with c = radical^q. */
 export const quality = ({ c, radical }: Hit) => Math.log(c) / Math.log(radical);
 
+/**
+ * The idea of the proof, with Alice and Bob 2 apart and Carol so far from the line between them: what a place that
+ * all three know is worth, less what it costs that Alice and Bob share a guess of it, for each bit.
+ */
+export const gain = (away: number) => Math.hypot(1, away) - 1;
+/** How much a hidden mark may add to the price of the row. The paper has some fixed number here; we take 3. */
+export const FIXED = 3;
+export const MOST_BITS = 100;
+
 /** Below 100,000, as in the published tables. */
 export const LARGEST = 99999;
 /** A number as its primes: 2^3 · 5. */

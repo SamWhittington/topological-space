@@ -1,5 +1,6 @@
 /** A lesson, step by step. A step may set the picture, and may ask for something that the page can check. */
 import type { ReactNode } from 'react';
+import { chapter, COURSE } from '../exhibits';
 import styles from './lesson.module.css';
 import { write } from './address';
 
@@ -8,25 +9,29 @@ export interface Step<T> {
   /** What the picture shows when the step is opened. */
   set?: Partial<T>;
   task?: { ask: string; done: boolean };
+  /** The same in the terms and signs of the papers. */
+  papers: ReactNode;
 }
 
 interface Props<T> {
   steps: readonly Step<T>[];
   step: number;
   onStep(step: number, set?: Partial<T>): void;
-  /** The chapter of this lesson, and the exhibit that goes on with it. */
-  chapter: number;
-  next?: { id: string; title: string };
+  /** The exhibit that this lesson belongs to. */
+  id: string;
 }
 
-export function Lesson<T>({ steps, step, onStep, chapter, next }: Props<T>) {
+export function Lesson<T>({ steps, step, onStep, id }: Props<T>) {
   const at = Math.min(steps.length - 1, Math.max(0, Math.round(step)));
-  const { text, task } = steps[at];
+  const { text, task, papers } = steps[at];
+  const number = chapter(id);
+  // After chapter n stands the one with the index n.
+  const next = COURSE[number];
   const go = (to: number) => onStep(to, steps[to].set);
   return (
     <div className={styles.lesson}>
       <p className={styles.where}>
-        Chapter {chapter}, step {at + 1} of {steps.length}
+        Chapter {number}, step {at + 1} of {steps.length}
       </p>
       <div aria-live="polite">
         <div className={styles.text}>{text}</div>
@@ -46,13 +51,16 @@ export function Lesson<T>({ steps, step, onStep, chapter, next }: Props<T>) {
             Next
           </button>
         ) : (
-          next && (
-            <a className={styles.on} href={write(next.id, {})}>
-              {next.title}
-            </a>
-          )
+          <a className={styles.on} href={write(next.id, {})}>
+            {next.title}
+          </a>
         )}
       </div>
+      {/* Shut again at every step. */}
+      <details key={at} className={styles.papers}>
+        <summary>In the papers’ words</summary>
+        <div>{papers}</div>
+      </details>
     </div>
   );
 }

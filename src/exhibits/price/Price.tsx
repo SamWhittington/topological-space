@@ -5,7 +5,7 @@ import { calm } from '../../shell/motion';
 import { useOptions, within } from '../../shell/options';
 import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
-import { lesson } from './lesson';
+import { lesson, TURNING } from './lesson';
 import {
   evenly,
   length,
@@ -21,7 +21,7 @@ import {
 import styles from './price.module.css';
 import { enter, NAMES } from './scene';
 
-const START = { step: 0, sites: write(evenly(3)), turn: 0.07, runs: !calm };
+const START = { step: 0, sites: write(evenly(3)), turn: 0.07, runs: !calm, turned: 0 };
 /** How far an arrow key moves somebody. */
 const PACE = 0.05;
 const KEYS: Record<string, Point> = {
@@ -37,12 +37,14 @@ export default function Price(props: ExhibitProps) {
   const sites = read(options.sites) ?? evenly(3);
   const turn = within(options.turn, 0, 0.5);
   const { runs } = options;
+  const three = sites.length === 3;
+  const turned = three ? within(options.turned, 0, 1) : 0;
   const [low, high] = shadow(sites, 2 * Math.PI * turn);
   const cost = price(sites);
   return (
     <>
       <Canvas
-        view={{ sites: write(sites), turn, runs }}
+        view={{ sites: write(sites), turn, runs, turned }}
         label="People on a round floor, the shadows they throw, and a curtain that is higher where the shadow is longer. Drag a person to move them, drag elsewhere to go round. The names are buttons beside it, and arrow keys move them as well."
         enter={(host, view) => enter(host, view, set)}
       />
@@ -50,11 +52,10 @@ export default function Price(props: ExhibitProps) {
         claims={CLAIMS}
         lesson={
           <Lesson
-            chapter={2}
-            steps={lesson({ sites, turn })}
+            id="price"
+            steps={lesson({ sites, turn, turned })}
             step={options.step}
             onStep={(step, next) => set({ ...next, step })}
-            next={{ id: 'tables', title: 'Same ranks, different price' }}
           />
         }
       >
@@ -104,6 +105,19 @@ export default function Price(props: ExhibitProps) {
         <Check checked={runs} onChange={(next) => set({ runs: next })}>
           Let it turn
         </Check>
+        {three && (turned > 0 || options.step === TURNING) && (
+          <Slider
+            label="Add the triangle turned half round"
+            min={0}
+            max={1}
+            value={turned}
+            onChange={(next) => set({ turned: next })}
+          >
+            <span>
+              half the way round the sum <b>{(cost * (1 + turned)).toFixed(3)}</b>
+            </span>
+          </Slider>
+        )}
       </Dial>
     </>
   );

@@ -27,6 +27,12 @@ export const CLAIMS: Claim[] = [
     source: CHECKS,
   },
   {
+    text: 'The picture of the proof is a sketch. The paper places four people and not three, its tests make errors, and its constants are chosen in a strict order. Only the lengths in the picture are computed: what a place that all three know is worth, less what the guess costs, is more than 0 for each bit unless Carol stands between the others.',
+    status: 'checked',
+    source: { ...ABC, cite: 'OpenAI, The abc conjecture, sections 1.6, 11 and 12, a preprint' },
+    test: 'make a place known to all worth more than the guess, unless Carol stands on the line',
+  },
+  {
     text: 'The same geometry is used in posted proofs of the extended Riemann hypothesis, of Schanuel’s conjecture and of more. These too are preprints. For the first Rubinstein reports that a formal version has passed every check.',
     status: 'observation',
     source: {
@@ -40,14 +46,6 @@ export const CLAIMS: Claim[] = [
     source: {
       cite: 'Sutherland, Verification files for Lean proofs of Schanuel’s conjecture, as of 19 December 2026',
       url: 'https://math.mit.edu/~drew/schanuel/',
-    },
-  },
-  {
-    text: 'Matrix multiplication is three wires round a triangle, and a method with r products makes them out of one shared choice among r. So every fair price gives a bound on how fast matrices can be multiplied. Triangles in the plane show only that the exponent is at least 2. A space shaped like a tripod enters the proof, in another of these preprints, that it is 9/4.',
-    status: 'preprint',
-    source: {
-      cite: 'OpenAI, The matrix multiplication exponent is nine fourths, section 1.3, a preprint',
-      url: 'https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf',
     },
   },
 ];

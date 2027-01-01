@@ -2,6 +2,9 @@
  * Two tables with three indices of d values. In the one all three agree. In the other two agree on a value above
  * the first, while the third shows the first.
  */
+import { entropy } from '../../maths/entropy';
+
+/** Which value each of the three shows, from 0. */
 export type Cell = readonly [number, number, number];
 
 export const agree = (d: number): Cell[] => Array.from({ length: d }, (_, j) => [j, j, j]);
@@ -55,5 +58,11 @@ export function rank(cells: readonly Cell[], who: number, d: number): number {
 /** On the triangle with sides 1, in bits: what the first table costs, and what the second costs at most. */
 export const priceOfAgree = (d: number) => 1.5 * Math.log2(d);
 export const mostOfPairs = (d: number) => Math.log2(d - 1) + 1.5 * Math.log2(3);
+
+/**
+ * With two values the second table has three beads. At each place of a long word of them one person stands aside, and
+ * all that a person sees is where. If the three stand aside with these shares, so many bits can be named by everyone.
+ */
+export const nameable = (shares: readonly number[]) => Math.min(...shares.map(entropy));
 
 export const MOST = 64;

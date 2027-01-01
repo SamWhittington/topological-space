@@ -1,15 +1,14 @@
 import {
   BoxGeometry,
-  CylinderGeometry,
   Mesh,
   MeshBasicNodeMaterial,
-  MeshPhysicalMaterial,
   type Ray,
   Scene as Space,
   SphereGeometry,
   TorusGeometry,
 } from 'three/webgpu';
 import { vec3 } from 'three/tsl';
+import { bar, floor } from '../../engines/floor';
 import { type Label, Labels } from '../../engines/labels';
 import { studio } from '../../engines/studio';
 import { swarm, type Triple } from '../../engines/swarm';
@@ -25,7 +24,9 @@ import {
   REACH,
   read,
   shadow,
+  sideOf,
   wires,
+  withTurned,
   write,
 } from './model';
 
@@ -34,6 +35,8 @@ export interface View {
   /** The direction of the line on which the shadow falls, in turns from 0 to a half. */
   turn: number;
   runs: boolean;
+  /** How much of the triangle turned half round is added to it, from 0 to 1. */
+  turned: number;
 }
 
 export const NAMES = ['Alice', 'Bob', 'Carol', 'Dora', 'Emil', 'Fay'];
@@ -48,6 +51,12 @@ const PACE = 0.035;
 const GOLD: Triple = [1, 0.5, 0.1];
 const WHITE: Triple = [1, 0.95, 0.85];
 const BLUE: Triple = [0.35, 0.65, 1];
+/** For the three sides of a triangle in the hexagon. */
+const SIDES: Triple[] = [
+  [0.3, 1, 0.55],
+  [1, 0.14, 0.34],
+  [0.62, 0.35, 1],
+];
 
 export async function enter(
   host: HTMLElement,
@@ -55,11 +64,6 @@ export async function enter(
   tell: (news: { turn?: number; sites?: string }) => void,
 ): Promise<Scene<View>> {
   const scene = new Space();
-  const floor = new Mesh(
-    new CylinderGeometry(WALL + 0.06, WALL + 0.06, 0.05, 160),
-    new MeshPhysicalMaterial({ color: 0x0a0f1c, roughness: 0.28, metalness: 0.3, clearcoat: 1 }),
-  );
-  floor.position.y = -0.03;
   const { mesh: cloth, hang } = curtain(WALL);
   const gilt = new MeshBasicNodeMaterial();
   gilt.colorNode = vec3(1.9, 1, 0.3);
@@ -70,7 +74,7 @@ export async function enter(
   // What the pointer drags follows at once.
   const people = swarm(new SphereGeometry(1, 32, 20), MOST, true);
   const rods = swarm(new BoxGeometry(1, 1, 1), 40, true);
-  scene.add(floor, cloth, level, people.mesh, rods.mesh);
+  scene.add(floor(WALL + 0.06), cloth, level, people.mesh, rods.mesh);
   const labels = new Labels(host);
 
   let sites = read(view.sites)!;
@@ -100,13 +104,21 @@ export async function enter(
       colour: Triple,
       glow: number,
     ) => {
-      const middle: Point = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-      const way = Math.atan2(b[1] - a[1], b[0] - a[0]);
-      rods.put(n++, put(middle, height), [SCALE * distance(a, b), thick, thick], colour, glow, way);
+      const [p, q] = [a, b].map(([x, y]): Point => [SCALE * x, SCALE * y]);
+      const [at, size, way] = bar(p, q, height, thick);
+      rods.put(n++, at, size, colour, glow, way);
     };
     const corners = outline(sites);
     corners.forEach((p, i) => rod(p, corners[(i + 1) % corners.length], 0.075, 0.028, WHITE, 1));
     for (const [a, b] of wires(sites)) rod(sites[a], sites[b], 0.012, 0.014, GOLD, 0.7);
+    // The sum has every side of the triangle twice, and each pair has its colour.
+    if (view.turned && sites.length === 3) {
+      const ring = outline(withTurned(sites, view.turned));
+      ring.forEach((p, i) => {
+        const q = ring[(i + 1) % ring.length];
+        rod(p, q, 0.04, 0.035, SIDES[sideOf(sites, p, q)], 1);
+      });
+    }
 
     // Parallel light comes over the floor, and the shadow falls on a line across it.
     const [u, across]: Point[] = [

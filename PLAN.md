@@ -273,9 +273,11 @@ Jones' did not. A module that exports a function called `then` is taken for a pr
 
 **The course on arithmetic tensor geometry** (January 2027) teaches a framework that OpenAI posted in November and
 December 2026 as preprints. Each chapter has one picture that computes, and steps whose tasks the page checks. What
-rests on those preprints alone is marked `preprint`. Chapter 1 stands on finite counting, chapters 4 to 6 on exact
-arithmetic, so most of it stays true whatever becomes of the papers. Left out: why Euclidean prices exist, the
-tripod, and the proofs for zeta functions and periods, for which we found no truthful picture that a hand can move.
+rests on those preprints alone is marked `preprint`. Chapters 1, 3 and 8 stand on finite counting and on theorems that
+are older, chapters 6, 7 and 9 on exact arithmetic, so most of it stays true whatever becomes of the papers. Every step
+also says the same in the words of the papers, and the last page has a glossary and a guide to reading them. Left out:
+why Euclidean prices exist, and the proofs for zeta functions and periods, for which we found no truthful picture that
+a hand can move.
 A review before the release found most faults in words again, and one in a claim that our own test had confirmed: a
 least cost must be searched by the rule by which the dial counts, and over everything that the sentence allows.
 
