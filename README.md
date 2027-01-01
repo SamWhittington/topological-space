@@ -20,8 +20,8 @@ exact wherever a picture can be.
 
 ## How it is made
 
-- **Exact light.** Where you are inside a space, rays are followed along its geodesics by closed formulas,
-  in one form for all curvatures. So 32 bits are enough as far as the dials go.
+- **Exact light.** Where you are inside a space, rays follow its geodesics: by closed formulas, in one form
+  for all curvatures, and only in the tower of tori step by step, held against its metric.
 - **WebGPU, or WebGL 2 where there is none,** from the same shader source.
 - **Statements are data.** Each claim in the panel rests on a source or a test, and names it.
 - **Checked from outside.** Models against published numbers, shaders against slow programs that share

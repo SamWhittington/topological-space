@@ -60,7 +60,7 @@ Throwaway code on this machine (M4 Pro), to find out whether the plan can work:
 | Is it fast enough?                                      | Seifert–Weber space, up to 48 cells deep, at 3024 × 1964: 6.6 ms (Chromium, WebGPU), 13 ms (WebKit, WebGPU), at most 17 ms on WebGL2, 25 ms in Firefox on WebGL2                                                    |
 | Is 32-bit arithmetic honest in hyperbolic space?        | Yes, if each ray is carried back into the cell at every wall. Over 4,000 rays to distance 32, no pixel was displaced by more than 0.003 pixels. Without that, positions are lost by distance 12                     |
 | Can 3+1 de Sitter and anti-de Sitter be traced exactly? | Yes. Light is a straight line in the ambient space, and a ball carried by a free observer is a quadric, so each hit is one quadratic equation. 3,000 random hits in each space agree with a separate check to 1e-11 |
-| Are the printed exotic-sphere charts usable?            | Yes. The symmetry and all four families of corner identities hold to 1e-49 in 60-digit arithmetic. The gluing maps are not yet checked                                                                              |
+| Are the printed exotic-sphere charts usable?            | Yes. The symmetry and all four families of corner identities hold to 1e-49 in 60-digit arithmetic. The gluing maps have since been checked, at sample points, by our tests                                          |
 | Is the 2025 unknotting counterexample right?            | Yes. In SnapPy, five crossing changes take 7₁ # mirror(7₁) to the unknot, through the knots the paper names                                                                                                         |
 
 Two problems showed up. Distant edges break into noise, so filtering by the ray's footprint must be in
@@ -265,7 +265,8 @@ braid does, and drawing a surface out does not send its lowest tone to zero as f
 found twenty faults in the texts of eight exhibits after all tests had passed. Six of the eight geometries
 lie in one family with closed formulas, so exhibit 2 became a map of them.
 
-**Learned from the last.** A torus that height changes by exp(z M) is flat, Nil or Sol by one and the same
+**Learned from the last.** Exhibit 8 became the loops of a punctured torus, where a theorem can be read off the
+dial: McShane's sum stays a half. Gluing polygons and genus 2 are left out. Exhibits 2 and 23 became two each. A torus that height changes by exp(z M) is flat, Nil or Sol by one and the same
 geodesic equation, so one shader walks all torus bundles, and the matrix alone decides the geometry. A test
 must be able to see the fault: Alexander's polynomial passed a knot that was drawn as its mirror image, and
 Jones' did not. A module that exports a function called `then` is taken for a promise.
