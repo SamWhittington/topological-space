@@ -1,5 +1,7 @@
 # Topological Space
 
+![Topological Space: the gasket of Apollonius on a sphere, Hopf fibres, and a slice of a Calabi–Yau space](docs/images/banner.jpg)
+
 Step inside the spaces of modern topology, geometry and physics. Interactive, in the browser, and
 exact wherever a picture can be.
 
