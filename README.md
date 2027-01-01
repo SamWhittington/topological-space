@@ -14,9 +14,9 @@ exact wherever a picture can be.
 | Knots and four dimensions | Hopf fibres and hopfions · An exotic 4-sphere · Five moves, not six · Stirring with three rods                                               |
 | Spacetimes                | The cosmic horizon · The mirror at infinity · A black hole made by gluing · Entanglement as area                                             |
 | Matter                    | Topological matter · Hyperbolic matter                                                                                                       |
-| Strings and amplitudes    | A slice of a Calabi–Yau space · Polytopes of the cosmos                                                                                      |
+| Strings and amplitudes    | A slice of a Calabi–Yau space · Where a space pinches · Polytopes of the cosmos                                                              |
 
-Two parts are to come: Sol, the last of the eight geometries to be shown, and the conifold. [PLAN.md](PLAN.md) has them, and the research behind them all.
+One part is to come: Sol, the last of the eight geometries to be shown. [PLAN.md](PLAN.md) has it, and the research behind them all.
 
 ## How it is made
 

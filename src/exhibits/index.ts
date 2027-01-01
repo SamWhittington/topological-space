@@ -150,6 +150,12 @@ export const EXHIBITS: Exhibit[] = [
     View: lazy(() => import('./hyperbolic/Hyperbolic')),
   },
   {
+    id: 'conifold',
+    title: 'Where a space pinches',
+    hall: 'Strings and amplitudes',
+    View: lazy(() => import('./conifold/Conifold')),
+  },
+  {
     id: 'cosmos',
     title: 'Polytopes of the cosmos',
     hall: 'Strings and amplitudes',
