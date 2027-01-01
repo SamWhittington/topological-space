@@ -41,19 +41,25 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
     const t = open * open * (3 - 2 * open);
     const spot = (x: number, n: number) => -1 + (2 * x + 1) / n;
     const mix = (a: number, b: number) => a + (b - a) * t;
-    let [n, m] = [0, 0];
+    // Every bead, edge and row has a number of its own, which does not change with the number of values.
+    let m = 0;
     tables.forEach((table, side) => {
       const middle = PLACES[side];
       const { columns, place } = unfolded(
         table.map(({ cell }) => cell),
         who,
       );
-      for (const { cell, colour } of table) {
+      // The left table is one line of beads, the right one three. What is not in use rests at the end of its line.
+      const lines = side ? 3 : 1;
+      const used = table.length / lines;
+      for (let i = 0; i < lines * MOST; i++) {
+        const [line, k] = [Math.floor(i / MOST), i % MOST];
+        const { cell, colour } = table[line * used + Math.min(k, used - 1)];
         const { row, column } = place(cell);
         const [x, y, z] = at(cell, d, spot);
-        const size = mix(Math.min(0.13, 0.6 / d), Math.min(0.11, 0.95 / columns));
+        const size = k < used ? mix(Math.min(0.13, 0.6 / d), Math.min(0.11, 0.95 / columns)) : 0;
         beads.put(
-          n++,
+          side * MOST + i,
           [middle + mix(x, spot(column, columns)), mix(y, -spot(row, d)), mix(z, 0)],
           [size, size, size],
           colour,
@@ -69,17 +75,19 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
           bars.put(m++, [middle + a, b, 0], [0.008, 0.008, 2 * deep], EDGE, 0.35);
         }
       // Rows that are in use count the rank, as every column has one entry only.
-      for (let row = 0; row < d; row++)
+      for (let row = 0; row < MOST; row++) {
+        const here = row < d ? t : 0;
         bars.put(
-          m++,
-          [middle - 1.09, -spot(row, d), 0],
-          [0.07 * t, (1.5 * t) / d, 0.02 * t],
+          24 + side * MOST + row,
+          [middle - 1.09, -spot(Math.min(row, d - 1), d), 0],
+          [0.07 * here, (1.5 * here) / d, 0.02 * here],
           [0.3, 1, 0.55],
-          0.9 * t,
+          0.9 * here,
         );
+      }
     });
-    beads.keep(n);
-    bars.keep(m);
+    beads.keep(4 * MOST);
+    bars.keep(24 + 2 * MOST);
 
     const words: Label[] = [
       { text: 'all three agree', at: [PLACES[0], 1.28, 0] },

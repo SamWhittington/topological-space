@@ -53,13 +53,15 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
     const scale = Math.min(SCALE, TALL / (ceilings ? over(Infinity) : up));
     const words: Label[] = [];
     const tops: Triple[] = [];
-    let [n, m, level, most] = [0, 0, 0, 0];
+    // The number 0 is for what is left over, which so stays itself when primes come and go.
+    let [n, m, level, most] = [1, 0, 0, 0];
     // A staircase: every place goes on from where the one before it has ended.
     const stair = (i: number, from: number, to: number, colour: Triple) => {
       const high = scale * Math.abs(to - from);
       const middle = (scale * (from + to)) / 2;
-      bars.put(n++, [spot(i), middle, 0], [wide, high + 0.014, 0.62], colour, 0.5);
-      if (i <= places.length - 1)
+      const last = i === places.length;
+      bars.put(last ? 0 : n++, [spot(i), middle, 0], [wide, high + 0.014, 0.62], colour, 0.5);
+      if (!last)
         bars.put(
           n++,
           [spot(i) + apart / 2, scale * to, 0],
