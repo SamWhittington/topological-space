@@ -20,7 +20,7 @@ export const Panel = ({
     {lesson}
     {children}
     <details>
-      <summary>What is true here</summary>
+      <summary>Mathematics</summary>
       <Claims claims={claims} />
     </details>
   </section>

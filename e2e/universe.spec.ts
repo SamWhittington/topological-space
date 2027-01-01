@@ -121,7 +121,7 @@ test('the keyboard alone is enough', async ({ page, browserName }) => {
   await page.getByRole('radio', { name: 'Seifert–Weber space' }).focus();
   await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('radio', { name: 'Weeks manifold' })).toBeChecked();
-  await page.getByText('What is true here').focus();
+  await page.getByText('Mathematics', { exact: true }).focus();
   await page.keyboard.press(browserName === 'webkit' ? 'Space' : 'Enter');
   await expect(page.getByText('The smallest of all closed hyperbolic')).toBeVisible();
   await expect(page.getByRole('link', { name: /Milley/ })).toHaveAttribute('href', /^https:/);
