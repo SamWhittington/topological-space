@@ -83,7 +83,8 @@ test('dragging turns and the wheel flies', async ({ page }) => {
 });
 
 test('the keys fly the craft through a wall and back into the cell', async ({ page }) => {
-  await open(page, `space=torus&at=0,0.5,0.8,0,3.1416,0`);
+  // So near to the wall that a single tap leads through it, as a slow machine may see no more of the key.
+  await open(page, `space=torus&at=0,0.5,0.97,0,3.1416,0`);
   await sky(page).focus();
   await expect
     .poll(async () => {

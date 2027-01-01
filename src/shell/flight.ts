@@ -25,12 +25,16 @@ const KEYS: Record<string, [axis: number, sign: number]> = {
   KeyE: [2, -1],
 };
 
+/** A key that was down for no frame at all counts as if it had been held for so long, in seconds. */
+const TAP = 0.1;
+
 /** Shares of a push that are still to come fade at this rate, per second. */
 const EASE = 9;
 
 export class Flight {
   private readonly left: Push = [0, 0, 0, 0, 0, 0];
-  private readonly held = new Set<string>();
+  /** The keys that are down, and whether a frame has seen them. */
+  private readonly held = new Map<string, boolean>();
   private readonly fingers = new Map<number, { x: number; y: number }>();
 
   constructor(
@@ -89,21 +93,34 @@ export class Flight {
     on('keydown', (e) => {
       if (!(e.code in KEYS) || e.metaKey || e.ctrlKey || e.altKey) return;
       e.preventDefault();
-      this.held.add(e.code);
+      if (!this.held.has(e.code)) this.held.set(e.code, false);
       touch();
     });
-    on('keyup', (e) => this.held.delete(e.code));
+    on('keyup', (e) => {
+      // On a slow machine a key may go down and up between two frames.
+      if (this.held.get(e.code) === false) {
+        this.push(e.code, TAP);
+        touch();
+      }
+      this.held.delete(e.code);
+    });
     on('blur', () => this.held.clear());
     return () => stop.abort();
+  }
+
+  /** What a key does in some seconds. */
+  private push(key: string, seconds: number): void {
+    const [axis, sign] = KEYS[key];
+    this.left[axis] += sign * seconds * (axis < 3 ? 0.9 : 0.7 * this.unit);
   }
 
   /** Moves on by some seconds; false when there is nothing left to do. */
   advance(seconds: number): boolean {
     const { k, unit, left } = this;
     const step = unit * seconds;
-    for (const key of this.held) {
-      const [axis, sign] = KEYS[key];
-      left[axis] += sign * (axis < 3 ? 0.9 * seconds : 0.7 * step);
+    for (const key of this.held.keys()) {
+      this.push(key, seconds);
+      this.held.set(key, true);
     }
     if (this.drifts) {
       left[5] -= 0.13 * step;
