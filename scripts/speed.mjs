@@ -31,6 +31,7 @@ const ALL = [
   'drum?runs=on&surface=star',
   'geometries',
   'geometries?k=0.75&t=0.4330127',
+  'tower',
   'quasicircle?runs=on&bend=0.9',
   'stirring?runs=on&time=12',
   'cosmos?runs=on',

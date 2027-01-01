@@ -263,8 +263,12 @@ showed that two of Schwarz's surfaces had been swapped, and the known tones of B
 drum. A claim is measured before it is written: stirring the same way each time stretches _more_ than the
 braid does, and drawing a surface out does not send its lowest tone to zero as far as we can see. A referee
 found twenty faults in the texts of eight exhibits after all tests had passed. Six of the eight geometries
-lie in one family with closed formulas, so exhibit 2 became a map of them; Sol, and the torus bundle for a
-matrix that you type, are still to do. So is the conifold half of exhibit 23.
+lie in one family with closed formulas, so exhibit 2 became a map of them.
+
+**Learned from the last.** A torus that height changes by exp(z M) is flat, Nil or Sol by one and the same
+geodesic equation, so one shader walks all torus bundles, and the matrix alone decides the geometry. A test
+must be able to see the fault: Alexander's polynomial passed a knot that was drawn as its mirror image, and
+Jones' did not. A module that exports a function called `then` is taken for a promise.
 
 ## 9. Risks
 

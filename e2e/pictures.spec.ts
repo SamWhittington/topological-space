@@ -25,6 +25,8 @@ const PICTURES: Record<string, string> = {
   drum: 'drum?runs=off',
   'drum-star': 'drum?runs=off&surface=star&tone=9',
   nil: 'geometries',
+  tower: 'tower',
+  'tower-nil': 'tower?matrix=1.1.0.1',
   sphere3: 'geometries?k=0.75&t=0.4330127',
   sl2: 'geometries?k=-0.9&t=0.5',
   quasicircle: 'quasicircle?runs=off&bend=0.5',

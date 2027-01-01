@@ -48,6 +48,12 @@ export const EXHIBITS: Exhibit[] = [
     View: lazy(() => import('./geometries/Geometries')),
   },
   {
+    id: 'tower',
+    title: 'A tower of tori',
+    hall: 'The shape of space',
+    View: lazy(() => import('./tower/Tower')),
+  },
+  {
     id: 'flow',
     title: 'Geometry that flows',
     hall: 'The shape of space',
