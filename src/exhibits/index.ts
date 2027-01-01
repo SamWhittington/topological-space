@@ -114,6 +114,12 @@ export const EXHIBITS: Exhibit[] = [
     View: lazy(() => import('./entanglement/Entanglement')),
   },
   {
+    id: 'loops',
+    title: 'The loops of a torus',
+    hall: 'Surfaces',
+    View: lazy(() => import('./loops/Loops')),
+  },
+  {
     id: 'twins',
     title: 'Bonnet’s twins',
     hall: 'Surfaces',
