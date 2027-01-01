@@ -29,14 +29,15 @@ jobs:
         with:
           path: dist
 
-  # Each engine on a machine where it can draw: Linux by software, a Mac on its graphics card.
+  # Each engine on a machine where it can draw: Linux by software, a Mac on its graphics card. Without a card
+  # Firefox does not draw at all.
   browsers:
     strategy:
       fail-fast: false
       matrix:
         include:
           - { on: ubuntu-latest, project: chromium, software: 1, shaders: true }
-          - { on: ubuntu-latest, project: firefox }
+          - { on: macos-latest, project: firefox }
           - { on: macos-latest, project: webkit }
           - { on: macos-latest, project: phone }
     runs-on: ${{ matrix.on }}

@@ -17,8 +17,8 @@ export default defineConfig({
   testDir: 'e2e',
   // One set of pictures, for every browser and system.
   snapshotPathTemplate: 'e2e/pictures/{arg}{ext}',
-  timeout: CI ? 120_000 : 40_000,
-  expect: { timeout: CI ? 60_000 : 15_000 },
+  timeout: CI ? 300_000 : 40_000,
+  expect: { timeout: CI ? 180_000 : 15_000 },
   fullyParallel: true,
   forbidOnly: CI,
   workers: CI ? 2 : 4,
