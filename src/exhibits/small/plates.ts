@@ -43,6 +43,8 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
     const scale = TALL / all;
     const room = low <= high;
     let n = 0;
+    bars.put(n++, [0.75, ONE + scale * low, 0], [1.5, 0.035, 1.1], BLUE, 0.8);
+    bars.put(n++, [0.75, ONE + scale * high + 0.05, 0], [1.5, 0.035, 1.1], ORANGE, 0.8);
     // Each row from the whole turns brings q twos.
     for (let row = 0; row < r - 1; row++)
       bars.put(
@@ -55,8 +57,6 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
     // Every binary place takes one of them back.
     for (let k = 0; k < b; k++)
       bars.put(n++, [-0.6, ONE + scale * (all - k - 0.5), 0], [0.3, scale * 0.86, 0.3], DIM, 0.3);
-    bars.put(n++, [0.75, ONE + scale * low, 0], [1.5, 0.035, 1.1], BLUE, 0.8);
-    bars.put(n++, [0.75, ONE + scale * high + 0.05, 0], [1.5, 0.035, 1.1], ORANGE, 0.8);
     bars.keep(n);
     beads.put(0, [0.75, ONE, 0.2], room ? [0.075, 0.075, 0.075] : [0, 0, 0], WHITE, 1.6);
     beads.keep(1);

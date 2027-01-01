@@ -53,6 +53,10 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
     };
     const bead = (at: Triple, r: number, colour: Triple) =>
       beads.put(n++, at, [r, r, r], colour, 0.7);
+    /** Beads that are not in use keep their number, so that no other flies to another cube. */
+    const rest = (upTo: number, at: Triple, colour: Triple) => {
+      while (n < upTo) bead(at, 0, colour);
+    };
 
     for (const [cube, values, colour] of [
       [FIRST, a, GOLD],
@@ -61,6 +65,7 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
       frame(cube.at, cube.half, EDGE, 0.35);
       for (let i = 0; i < values; i++)
         bead(on(cube, i, values), Math.min(0.09, 0.26 / values), colour);
+      rest(cube === FIRST ? MOST : 2 * MOST, on(cube, values - 1, values), colour);
     }
     frame(LARGE.at, LARGE.half, EDGE, 0.35);
     const all = both ? a * b : a + b;

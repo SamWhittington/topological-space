@@ -5,7 +5,7 @@ import { studio } from '../../engines/studio';
 import { swarm, type Triple } from '../../engines/swarm';
 import type { Scene } from '../../shell/Canvas';
 import { calm } from '../../shell/motion';
-import { doubts, passed, read, SEES, filled } from './model';
+import { doubts, filled, passed, read, SEES, type Word } from './model';
 
 export interface View {
   n: number;
@@ -37,7 +37,7 @@ export async function enter(
   const scene = new Space();
   const lamps = swarm(new SphereGeometry(1, 24, 16), MOST ** 3, calm);
   const tiles = swarm(new RoundedBoxGeometry(1, 1, 1, 3, 0.12), 3 * MOST ** 2, calm);
-  const rods = swarm(new BoxGeometry(1, 1, 1), 6 * MOST ** 2, calm);
+  const rods = swarm(new BoxGeometry(1, 1, 1), 3 * MOST ** 2, calm);
   for (const { mesh } of [lamps, tiles, rods]) scene.add(mesh);
   const labels = new Labels(host);
 
@@ -89,28 +89,40 @@ export async function enter(
     });
     tiles.keep(i);
 
-    i = 0;
-    // What each of the three sees of a word; and where words look alike, a red bar from one to the other.
+    // Every tile has one rod of its own, so that none flies across when others go: a thread to the lamp that is seen
+    // there, or a red bar where lamps look alike, or nothing.
+    SEES.forEach((_, who) => {
+      for (let at = 0; at < n * n; at++) {
+        const middle = [0, 0, 0];
+        middle[SEES[who][0]] = place(n, Math.floor(at / n));
+        middle[SEES[who][1]] = place(n, at % n);
+        rods.put(who * n * n + at, middle as unknown as Triple, [0, 0, 0], LIGHT[who], 0);
+      }
+    });
+    const rod = (
+      who: number,
+      word: Word,
+      from: number,
+      to: number,
+      thick: number,
+      red: boolean,
+    ) => {
+      const axis = blind(who);
+      const at = word.map((x, k) =>
+        k === axis ? (from + to) / 2 : place(n, x),
+      ) as unknown as Triple;
+      const own = who * n * n + word[SEES[who][0]] * n + word[SEES[who][1]];
+      const size = along(axis, to - from, thick);
+      rods.put(own, at, size, red ? [1, 0.1, 0.05] : LIGHT[who], red ? 0.9 : 1.1);
+    };
     if (clean)
       for (const word of words)
-        SEES.forEach((_, who) => {
-          const axis = blind(who);
-          const end = place(n, word[axis]);
-          const at = word.map((x, k) =>
-            k === axis ? (end + WALL) / 2 : place(n, x),
-          ) as unknown as Triple;
-          rods.put(i++, at, along(axis, end - WALL, 0.011), LIGHT[who], 1.1);
-        });
+        SEES.forEach((_, who) => rod(who, word, WALL, place(n, word[blind(who)]), 0.011, false));
     for (const { who, words: same } of red) {
-      const axis = blind(who);
-      const ends = same.map((w) => place(n, w[axis]));
-      const [low, high] = [Math.min(...ends), Math.max(...ends)];
-      const at = same[0].map((x, k) =>
-        k === axis ? (low + high) / 2 : place(n, x),
-      ) as unknown as Triple;
-      rods.put(i++, at, along(axis, high - low, 0.1 * size), [1, 0.1, 0.05], 0.9);
+      const ends = same.map((w) => place(n, w[blind(who)]));
+      rod(who, same[0], Math.min(...ends), Math.max(...ends), 0.1 * size, true);
     }
-    rods.keep(i);
+    rods.keep(3 * n * n);
 
     labels.set([
       { text: 'Alice', at: [1.3, WALL, -0.9], colour: COLOURS[0] },

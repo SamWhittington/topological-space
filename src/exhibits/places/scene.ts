@@ -52,6 +52,7 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
     const over = (place: number) => ceiling(numbers, place, lambda) - common(numbers);
     const scale = Math.min(SCALE, TALL / (ceilings ? over(Infinity) : up));
     const words: Label[] = [];
+    const tops: Triple[] = [];
     let [n, m, level, most] = [0, 0, 0, 0];
     // A staircase: every place goes on from where the one before it has ended.
     const stair = (i: number, from: number, to: number, colour: Triple) => {
@@ -73,8 +74,7 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
       level = next;
       // The ceiling goes as far up, or as little down, as it may at this place.
       most += over(place);
-      if (ceilings)
-        bars.put(n++, [spot(i) + apart / 2, scale * most, 0], [apart + wide, 0.022, 0.1], TAN, 0.9);
+      tops.push([spot(i) + apart / 2, scale * most, 0]);
       // Lamps for the rank that is left modulo the prime.
       numbers.forEach((_, k) => {
         const on = !i || k < rankAt(numbers, place);
@@ -97,6 +97,8 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
     words.push({ text: 'left over', at: [spot(places.length), -0.2, 0.75] });
     const lost = most - Math.max(0, level);
     if (ceilings) {
+      // After the staircase, so that its steps stay where they are when this comes and goes.
+      for (const at of tops) bars.put(n++, at, [apart + wide, 0.022, 0.1], TAN, 0.9);
       const high = scale * lost;
       const middle = scale * (most - lost / 2);
       bars.put(

@@ -35,7 +35,10 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
     const top = Math.log2(a + b);
     const scale = TALL / top;
     const high = (bits: number) => FLOOR + scale * bits;
+    // What is always there comes first, and keeps its number when the bars change theirs.
     let n = 0;
+    bars.put(n++, [0, high(top), 0], [WIDE + 0.3, 0.014, 0.014], GREEN, 1);
+    bars.put(n++, [0, FLOOR - 0.03, 0], [WIDE + 0.5, 0.03, 0.7], [0.16, 0.2, 0.32], 0.12);
     for (let k = 0; k <= letters; k++) {
       const p = k / letters;
       const long = Math.max(0.01, scale * slice(letters, k, a, b));
@@ -43,8 +46,6 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
       const wide = (0.72 * WIDE) / (letters + 1);
       bars.put(n++, [LEFT + WIDE * p, FLOOR + long / 2, 0], [wide, long, 0.3], colour, 0.4);
     }
-    bars.put(n++, [0, high(top), 0], [WIDE + 0.3, 0.014, 0.014], GREEN, 1);
-    bars.put(n++, [0, FLOOR - 0.03, 0], [WIDE + 0.5, 0.03, 0.7], [0.16, 0.2, 0.32], 0.12);
     bars.keep(n);
     for (let i = 0; i <= DOTS; i++) {
       const p = i / DOTS;
