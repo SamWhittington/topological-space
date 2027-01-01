@@ -37,7 +37,7 @@ import {
   Scene,
   TorusGeometry,
 } from 'three/webgpu';
-import type { Float, Int, Vec3 } from '../../engines/nodes';
+import { type Float, type Int, type Vec3, rimOf } from '../../engines/nodes';
 import { threads } from '../../engines/threads';
 import { APART, INNER, OUTER, ROD, rods, type Way } from './model';
 
@@ -139,7 +139,7 @@ export function look() {
     // The rods and their image bend with the ripples of the lacquer.
     mirror.uvNode = (mirror.uvNode as unknown as Vec2).add(tilt.mul(0.012));
     const up = dot(normalize(positionView.negate()), transformNormalToView(vec3(0, 0, 1)));
-    lacquer.emissiveNode = mirror.rgb.mul(pow(up.clamp(0, 1).oneMinus(), 3).mul(0.7).add(0.1));
+    lacquer.emissiveNode = mirror.rgb.mul(rimOf(up.clamp(0, 1), 3).mul(0.7).add(0.1));
     const surface = new Mesh(new CircleGeometry(1, 160), lacquer);
     surface.rotation.x = -Math.PI / 2;
     scene.add(mirror.target, surface);

@@ -24,7 +24,7 @@ import {
   SphereGeometry,
   Vector3,
 } from 'three/webgpu';
-import type { Float } from '../../engines/nodes';
+import { type Float, rimOf } from '../../engines/nodes';
 import { threads } from '../../engines/threads';
 import { DRAWINGS, type Moment, moment, rope } from './model';
 
@@ -76,7 +76,7 @@ export function look() {
   const near = exp(distance(positionWorld, spot).mul(-10)).toVar();
   const facing = normalView.dot(positionView.normalize().negate()).clamp(0, 1);
   silk.emissiveNode = tint
-    .mul(pow(facing.oneMinus(), 3).mul(0.25).add(0.03))
+    .mul(rimOf(facing, 3).mul(0.25).add(0.03))
     .add(vec3(1, 0.36, 0.12).mul(near.mul(1.1)))
     .add(vec3(1, 0.86, 0.66).mul(near.mul(spark).mul(3.2)))
     .add(tint.mul(thick.oneMinus()).mul(2));

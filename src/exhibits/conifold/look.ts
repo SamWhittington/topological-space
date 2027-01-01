@@ -10,7 +10,6 @@ import {
   normalize,
   positionGeometry,
   positionView,
-  pow,
   sin,
   smoothstep,
   sqrt,
@@ -31,7 +30,7 @@ import {
   TorusGeometry,
 } from 'three/webgpu';
 import { grid } from '../../engines/arcs';
-import type { Float, Vec3 } from '../../engines/nodes';
+import { type Float, type Vec3, rimOf } from '../../engines/nodes';
 import { shapeAt } from './model';
 
 const GOLD = vec3(1, 0.52, 0.12);
@@ -70,14 +69,15 @@ export function look() {
   const towards = dot(outwards, normalize(positionView.negate()));
   material.normalNode = outwards.mul(step(0, towards).mul(2).sub(1));
   const tint = varying(mix(GOLD, BLUE, kind)) as unknown as Vec3;
-  const far = varying(t) as unknown as Float;
+  // On a silhouette the card may follow a triangle beyond its edge, where this would be negative.
+  const far = (varying(t) as unknown as Float).clamp(0, FAR);
   const thread = (x: Float) => {
     const u = varying(x) as unknown as Float;
     const away = float(0.5).sub(u.fract().sub(0.5).abs());
     return smoothstep(2, 0.4, away.div(fwidth(u).max(1e-6))).mul(smoothstep(0.5, 0.15, fwidth(u)));
   };
   const lines = thread(t.mul(4)).max(thread(turn.mul(12 / Math.PI)));
-  const rim = pow(towards.abs().oneMinus(), 2.5);
+  const rim = rimOf(towards, 2.5);
   const fade = smoothstep(FAR, FAR * 0.6, far);
   material.colorNode = tint.mul(0.7);
   material.emissiveNode = tint.mul(

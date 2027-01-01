@@ -14,6 +14,7 @@ import {
   type Vec3,
   type Vec4,
   vectors,
+  rimOf,
 } from '../../engines/nodes';
 import { view } from '../../engines/view';
 import { type Cell, pairs } from '../../maths/cell';
@@ -102,7 +103,7 @@ export function sky(cell: Cell, sizes: Sizes) {
         // Panes of coloured glass, of which the two that are glued share a colour. Glass shows more
         // aslant, and panes farther off show less, or their colours would mix to mud.
         const facing = form(k, along, gradient(k, planes(face), at)).abs();
-        const cover = pow(facing.oneMinus(), 2)
+        const cover = rimOf(facing, 2)
           .mul(0.35)
           .add(0.28)
           .mul(exp(distance.mul(-0.55 / inradius)))

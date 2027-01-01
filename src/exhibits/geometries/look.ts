@@ -9,11 +9,11 @@ import {
   fract,
   If,
   normalize,
-  pow,
   smoothstep,
   uniform,
   vec3,
 } from 'three/tsl';
+import { rimOf } from '../../engines/nodes';
 import { view } from '../../engines/view';
 import { rings } from './model';
 import { hall, tint } from './pillars';
@@ -59,7 +59,7 @@ export function look() {
         .mul(flute.mul(0.5).add(0.6))
         .add(tone.mul(tone).mul(glow).mul(0.95).mul(flute.mul(0.45).add(0.65)))
         .add(tone.mul(ring).mul(2.1))
-        .add(vec3(0.2, 0.32, 0.6).mul(pow(facing.oneMinus(), 4)).mul(0.5));
+        .add(vec3(0.2, 0.32, 0.6).mul(rimOf(facing, 4)).mul(0.5));
       const haze = exp(far.mul(-0.2));
       film.cover(light.mul(haze).add(vec3(...HAZE).mul(haze.oneMinus())), float(1));
     });

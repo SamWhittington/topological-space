@@ -10,7 +10,6 @@ import {
   mix,
   normalize,
   positionWorld,
-  pow,
   smoothstep,
   step,
   transformNormalToView,
@@ -31,7 +30,7 @@ import {
   SphereGeometry,
   Vector3,
 } from 'three/webgpu';
-import type { Float, Vec3 } from '../../engines/nodes';
+import { type Float, type Vec3, rimOf } from '../../engines/nodes';
 import { threads } from '../../engines/threads';
 import { type Parts, type Triple, twin } from './model';
 import { curvature, LONG, net, ROUND } from './pair';
@@ -129,7 +128,7 @@ export function look() {
     return smoothstep(1.9, 0.5, away.div(fwidth(u).max(1e-6))).mul(smoothstep(0.6, 0.2, fwidth(u)));
   };
   const lines = thread(uv().x as unknown as Float, 12).max(thread(uv().y as unknown as Float, 48));
-  const rim = pow(towards.abs().oneMinus(), 2);
+  const rim = rimOf(towards, 2);
   lacquer.colorNode = tone.mul(0.75);
   lacquer.emissiveNode = tone.mul(rim.mul(0.45).add(lines.mul(0.5)).add(0.06));
   lacquer.opacityNode = rim.mul(0.5).add(lines.mul(0.35)).add(0.34).min(1);

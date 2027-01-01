@@ -18,7 +18,7 @@ import {
 } from 'three/tsl';
 import { BEAM, BODY, march } from '../../engines/cells';
 import { glow, photograph } from '../../engines/heat';
-import { arc, type Float, shrink, type Vec3 } from '../../engines/nodes';
+import { arc, type Float, shrink, type Vec3, rimOf } from '../../engines/nodes';
 import { cellRoom } from '../../engines/rooms';
 import { view } from '../../engines/view';
 import { HALL } from './model';
@@ -113,7 +113,7 @@ export function look() {
           const away = near(at.z);
           const ring = smoothstep(0.1, 0.05, away);
           const fade = exp(distance.mul(-0.2));
-          const metal = light(at.z, facing.mul(0.16).add(pow(facing.oneMinus(), 3).mul(0.22)));
+          const metal = light(at.z, facing.mul(0.16).add(rimOf(facing, 3).mul(0.22)));
           const flutes = cos(asinh(abs(at.z)).mul(60))
             .mul(0.12)
             .add(0.88);

@@ -11,6 +11,7 @@ import {
   type Square,
   type Vec4,
   vectors,
+  rimOf,
 } from '../../engines/nodes';
 import { TetrahedraRoom } from '../../engines/rooms';
 import { view } from '../../engines/view';
@@ -102,7 +103,7 @@ export function look() {
             .map((wall) => abs(dot(wall(), at)))
             .reduce((least, height) => min(least, height))
             .toVar();
-          const rim = pow(form(-1, along, normal).abs().oneMinus(), 3).mul(1.3);
+          const rim = rimOf(form(-1, along, normal), 3).mul(1.3);
           const heat = exp(seam.mul(-260))
             .mul(5)
             .add(exp(seam.mul(-38)).mul(0.5));

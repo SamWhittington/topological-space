@@ -16,5 +16,5 @@ test('the exotic sphere is built in three steps', async ({ page }) => {
   await page.getByText('1. Take four curves out').click();
   await still(page);
   await page.getByText('What is true here').click();
-  await expect(page.getByText('As of 31 December 2026')).toBeVisible();
+  await expect(page.getByText('As of 1 January 2027')).toBeVisible();
 });

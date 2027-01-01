@@ -33,7 +33,7 @@ import {
   MeshPhysicalNodeMaterial,
   Scene,
 } from 'three/webgpu';
-import type { Float, Vec3, Vec4 } from '../../engines/nodes';
+import { type Float, type Vec3, type Vec4, rimOf } from '../../engines/nodes';
 
 export const MOST = 9;
 /** How far towards infinity the petals go. */
@@ -67,7 +67,8 @@ function square(steps: number): BufferGeometry {
 export function petal(n: Float, turn: Float, which: Float) {
   const root = (re: Float, im: Float, i: Float) => {
     const size = pow(sqrt(re.mul(re).add(im.mul(im))).max(1e-9), float(2).div(n)).toVar();
-    const angle = atan(im, re.max(1e-9)).toVar();
+    // Not atan(im, re): for an im of minus zero some cards answer with half a turn.
+    const angle = atan(im.div(re.max(1e-6))).toVar();
     const turned = angle
       .mul(2)
       .add(i.mul(2 * Math.PI))
@@ -136,7 +137,7 @@ export function look() {
   const edge = varying(here.w).min(float(EDGE).sub(abs(t)).mul(2.8).div(n));
   const seam = smoothstep(0.016, 0.007, edge);
   const facing = abs(normal.dot(normalize(positionView)));
-  const rim = pow(facing.oneMinus(), 2.5);
+  const rim = rimOf(facing, 2.5);
   material.colorNode = tint.mul(0.85);
   material.emissiveNode = tint
     .mul(lines.mul(0.22).add(rim.mul(0.5)))

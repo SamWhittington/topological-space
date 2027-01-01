@@ -12,7 +12,6 @@ import {
   mix,
   normalView,
   positionView,
-  pow,
   smoothstep,
   uniform,
   varying,
@@ -29,7 +28,7 @@ import {
   Vector3,
   Vector4,
 } from 'three/webgpu';
-import { type Float, type Int, vectors } from '../../engines/nodes';
+import { type Float, type Int, vectors, rimOf } from '../../engines/nodes';
 import { threads } from '../../engines/threads';
 import { type Door, PAIRS, partner, ROUNDS } from './model';
 
@@ -119,9 +118,7 @@ export function doors() {
       clearcoat: 1,
     });
     material.colorNode = tint.mul(0.5);
-    material.emissiveNode = tint.mul(
-      bright.mul(1.5).add(pow(facing.oneMinus(), 2.5).mul(0.55)).add(0.04),
-    );
+    material.emissiveNode = tint.mul(bright.mul(1.5).add(rimOf(facing, 2.5).mul(0.55)).add(0.04));
     return material;
   };
   // The doors V come first in some pairs and last in others, so each kind has a list of its own.

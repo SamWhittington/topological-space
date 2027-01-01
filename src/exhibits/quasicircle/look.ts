@@ -14,7 +14,6 @@ import {
   positionGeometry,
   positionView,
   positionWorld,
-  pow,
   sin,
   smoothstep,
   sqrt,
@@ -38,7 +37,7 @@ import {
   SphereGeometry,
 } from 'three/webgpu';
 import { grid } from '../../engines/arcs';
-import type { Float, Vec3, Vec4 } from '../../engines/nodes';
+import { type Float, type Vec3, type Vec4, rimOf } from '../../engines/nodes';
 import type { Limit } from './model';
 
 const THREAD = 0.0042;
@@ -152,7 +151,7 @@ export function look() {
     blending: AdditiveBlending,
   });
   const facing = dot(normalWorld, normalize(cameraPosition.sub(positionWorld))).clamp(0, 1);
-  glass.colorNode = vec3(0.16, 0.34, 0.8).mul(pow(facing.oneMinus(), 3).mul(0.55).add(0.012));
+  glass.colorNode = vec3(0.16, 0.34, 0.8).mul(rimOf(facing, 3).mul(0.55).add(0.012));
   const ball = new Mesh(new SphereGeometry(0.998, 128, 64), glass);
 
   // What is level in the model is level here.

@@ -7,7 +7,7 @@ const OUTLINE = {
 
 export const CLAIMS: Claim[] = [
   {
-    text: 'There is a space of four dimensions that can be matched with the 4-sphere point for point without tearing, but never smoothly in both directions. This was the smooth form of Poincaré’s conjecture in dimension four, long open; the answer is that it fails. It came in December 2026, from OpenAI and from Levent Alpöge at Anthropic, both using AI. Computers have checked a formal version of each proof. As of 31 December 2026 the written papers had not been refereed.',
+    text: 'There is a space of four dimensions that can be matched with the 4-sphere point for point without tearing, but never smoothly in both directions. This was the smooth form of Poincaré’s conjecture in dimension four, long open; the answer is that it fails. It came in December 2026, from OpenAI and from Levent Alpöge at Anthropic, both using AI. Computers have checked a formal version of each proof. As of 1 January 2027 the written papers had not been refereed.',
     status: 'theorem',
     source: {
       cite: 'Sutherland, who ran both proofs through several checkers',

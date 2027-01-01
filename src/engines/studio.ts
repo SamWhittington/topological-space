@@ -63,6 +63,9 @@ function room(made: WebGPURenderer) {
   return new PMREMGenerator(made).fromScene(scene, 0.02, 0.1, 100, { size: 512 }).texture;
 }
 
+/** After a drag the camera loses its speed at this rate, per second. */
+const GLIDE = 3;
+
 export async function studio(host: HTMLElement, model: Model): Promise<Easel> {
   const made = await renderer();
   const {
@@ -123,7 +126,10 @@ export async function studio(host: HTMLElement, model: Model): Promise<Easel> {
   const easel = new Easel(host, made, {
     samples: 1,
     advance(seconds) {
-      controls.update(seconds || 1 / 60);
+      // By time and not by frames, or else a slow machine would take minutes to come to rest.
+      const passed = seconds || 1 / 60;
+      controls.dampingFactor = 1 - Math.exp(-GLIDE * passed);
+      controls.update(passed);
       const went = moved;
       moved = false;
       return model.advance(seconds) || went || controls.autoRotate;

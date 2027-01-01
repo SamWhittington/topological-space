@@ -14,7 +14,7 @@ import {
   smoothstep,
   vec3,
 } from 'three/tsl';
-import type { Float, Int, Vec3 } from '../../engines/nodes';
+import { type Float, type Int, type Vec3, rimOf } from '../../engines/nodes';
 import { view } from '../../engines/view';
 import { FAR, hall } from './hall';
 
@@ -57,7 +57,7 @@ export function look() {
           const wide = blur.add(0.035);
           return smoothstep(wide, 0, away).mul(float(0.035).div(wide));
         };
-        const rim = pow(abs(going.z).oneMinus(), 3);
+        const rim = rimOf(going.z, 3);
         const light = GOLD.mul(line(c.y))
           .add(ROSE.mul(line(c.x)))
           .mul(0.9)
@@ -92,7 +92,7 @@ export function look() {
       const shine = pow(facing, 40).mul(1.3);
       const light = tone
         .mul(facing.mul(0.1).add(sky.mul(0.07)).add(0.015))
-        .add(tone.mul(pow(facing.oneMinus(), 2.5)).mul(1.25))
+        .add(tone.mul(rimOf(facing, 2.5)).mul(1.25))
         .add(mix(tone, vec3(1, 1, 1), 0.45).mul(shine))
         .add(vec3(0.75, 0.9, 1).mul(ring).mul(3))
         .add(select(found.kind.equal(3), tone.mul(0.22), vec3(0, 0, 0)));

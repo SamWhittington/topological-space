@@ -8,7 +8,6 @@ import {
   normalize,
   positionGeometry,
   positionView,
-  pow,
   smoothstep,
   step,
   transformNormalToView,
@@ -19,7 +18,7 @@ import {
 } from 'three/tsl';
 import { DoubleSide, Mesh, MeshPhysicalNodeMaterial, type Node, Scene } from 'three/webgpu';
 import { grid } from '../../engines/arcs';
-import type { Float } from '../../engines/nodes';
+import { type Float, rimOf } from '../../engines/nodes';
 import { WAVES } from './model';
 import { waves } from './waves';
 
@@ -72,7 +71,7 @@ export function look() {
   );
   const side = mix(vec3(0.05, 0.3, 0.42), gold, step(0, towards));
   material.colorNode = mix(side, vec3(1, 0.95, 0.85), lines.mul(0.75));
-  material.emissiveNode = side.mul(pow(abs(towards).oneMinus(), 3).mul(0.25)).add(lines.mul(0.05));
+  material.emissiveNode = side.mul(rimOf(towards, 3).mul(0.25)).add(lines.mul(0.05));
 
   const torus = new Mesh(grid(440, 820), material);
   torus.frustumCulled = false;

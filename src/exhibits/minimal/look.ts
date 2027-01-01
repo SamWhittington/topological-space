@@ -14,7 +14,6 @@ import {
   normalize,
   positionView,
   positionWorld,
-  pow,
   sin,
   smoothstep,
   step,
@@ -32,7 +31,7 @@ import {
   Scene,
   Vector4,
 } from 'three/webgpu';
-import { type Float, type Int, type Vec3, vectors } from '../../engines/nodes';
+import { type Float, type Int, type Vec3, vectors, rimOf } from '../../engines/nodes';
 import { film } from '../../engines/film';
 import { mesh } from './mesh';
 import { FAMILIES, type FamilyId } from './model';
@@ -67,7 +66,7 @@ export function look() {
     return material;
   };
   const facing = abs(towards);
-  const rim = pow(facing.oneMinus(), 3);
+  const rim = rimOf(facing, 3);
   const edge = smoothstep(4, 1, place.z.oneMinus().div(fwidth(place.z).max(1e-6)));
 
   const soap = dress(

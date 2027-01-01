@@ -1,5 +1,18 @@
 /** Shader nodes with their types, and the geometry of constant curvature in terms of them. */
-import { atan, dot, float, log, mat4, max, select, sqrt, uniformArray, vec4 } from 'three/tsl';
+import {
+  abs,
+  atan,
+  dot,
+  float,
+  log,
+  mat4,
+  max,
+  pow,
+  select,
+  sqrt,
+  uniformArray,
+  vec4,
+} from 'three/tsl';
 import { Matrix4, type Node, Vector4 } from 'three/webgpu';
 import type { Curvature, Mat, Vec } from '../maths/geometry';
 
@@ -121,3 +134,10 @@ export const fromOrigin = (p: Vec4, d: Vec4): Square => ({
   b: dot(p.xyz, d.xyz),
   d: dot(d.xyz, d.xyz),
 });
+
+/**
+ * How much light a surface throws back along its edge, for the cosine between its normal and the way to the eye. By
+ * rounding that may pass 1, and a power of a negative number is whatever the graphics card makes of it.
+ */
+export const rimOf = (cosine: Float, power: number): Float =>
+  pow(abs(cosine).oneMinus().max(0), power);

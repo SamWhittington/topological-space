@@ -11,7 +11,6 @@ import {
   normalize,
   positionGeometry,
   positionView,
-  pow,
   sin,
   smoothstep,
   step,
@@ -24,7 +23,7 @@ import {
 } from 'three/tsl';
 import { DoubleSide, Group, Mesh, MeshPhysicalNodeMaterial, type Node } from 'three/webgpu';
 import { grid } from '../../engines/arcs';
-import type { Float, Vec3, Vec4 } from '../../engines/nodes';
+import { type Float, type Vec3, type Vec4, rimOf } from '../../engines/nodes';
 
 type Vec2 = Node<'vec2'>;
 /** How far from the middle the curves are followed. */
@@ -95,7 +94,7 @@ export function piece() {
     // The sheets go on for ever: here they fade.
     const p = varying(length(at(vec2(cos(around), sin(around)).mul(size(0))))) as unknown as Float;
     const fade = smoothstep(FAR * 1.12, FAR * 0.55, p);
-    const rim = pow(abs(towards).oneMinus(), 2.5);
+    const rim = rimOf(towards, 2.5);
     material.colorNode = tint.mul(0.6);
     material.emissiveNode = tint.mul(lines.mul(0.45).add(rim.mul(0.5)).add(0.03));
     material.opacityNode = fade.mul(lines.mul(0.35).add(rim.mul(0.45)).add(0.2)).min(1);

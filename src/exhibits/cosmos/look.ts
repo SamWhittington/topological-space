@@ -34,7 +34,7 @@ import {
   Scene,
   Vector4,
 } from 'three/webgpu';
-import { type Float, type Int, type Vec3, type Vec4, vectors } from '../../engines/nodes';
+import { type Float, type Int, type Vec3, type Vec4, vectors, rimOf } from '../../engines/nodes';
 import { type Facet, polygons, SETS } from './model';
 
 const COUNT = SETS.length;
@@ -103,7 +103,7 @@ export function look() {
       const out = refract(way, normal, index).toVar();
       const leaves = dot(out, out).greaterThan(0.5);
       const facing = dot(way, normal).negate();
-      const kept = mix(0.06, 1, pow(facing.oneMinus(), 5)).toVar();
+      const kept = mix(0.06, 1, rimOf(facing, 5)).toVar();
       If(leaves, () => {
         light.addAssign(room(out).mul(share).mul(kept.oneMinus()));
         share.mulAssign(kept);
@@ -129,7 +129,7 @@ export function look() {
   const edge = varying(attribute<'float'>('edge')) as unknown as Float;
   const way = normalize(positionLocal.sub(cameraPosition)).toVar();
   const facing = dot(way, normal).negate().clamp(0, 1);
-  const thrown = mix(0.06, 1, pow(facing.oneMinus(), 5));
+  const thrown = mix(0.06, 1, rimOf(facing, 5));
   const [red, green, blue] = INDEX.map((n) =>
     inside(positionLocal, refract(way, normal, float(1 / n)), float(n)),
   );

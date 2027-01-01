@@ -35,7 +35,7 @@ import {
 } from 'three/webgpu';
 import { grid } from '../../engines/arcs';
 import { film } from '../../engines/film';
-import { type Float, type Int, type Vec3, vectors } from '../../engines/nodes';
+import { type Float, type Int, type Vec3, vectors, rimOf } from '../../engines/nodes';
 import { inBall, type Pair, tube } from './model';
 
 const COUNT = 121;
@@ -66,7 +66,7 @@ function round(flows: Float) {
   const towards = dot(outwards, normalize(positionView.negate()));
   material.normalNode = outwards.mul(step(0, towards).mul(2).sub(1));
   const facing = abs(towards);
-  const rim = pow(facing.oneMinus(), 3);
+  const rim = rimOf(facing, 3);
   const swirl = mx_fractal_noise_float(
     positionWorld.mul(1.9).add(vec3(0, time.mul(-0.08).mul(flows), 0)),
     4,
@@ -117,7 +117,7 @@ export function look() {
     return light.mul(inside.mul(facing.oneMinus().mul(0.22).add(0.035)).add(edge.mul(0.75)));
   };
   glass.colorNode = vec3(0.14, 0.3, 0.75)
-    .mul(pow(facing.oneMinus(), 3).mul(0.5).add(0.008))
+    .mul(rimOf(facing, 3).mul(0.5).add(0.008))
     .add(region(from.sub(along), vec3(1, 0.5, 0.14)))
     .add(region(along.sub(to), vec3(0.12, 0.72, 0.95)));
   const ball = new Mesh(new SphereGeometry(1, 160, 96), glass);

@@ -14,7 +14,6 @@ import {
   normalize,
   positionGeometry,
   positionView,
-  pow,
   select,
   sin,
   smoothstep,
@@ -38,7 +37,7 @@ import {
 } from 'three/webgpu';
 import { grid } from '../../engines/arcs';
 import { photograph } from '../../engines/heat';
-import type { Float, Vec3, Vec4 } from '../../engines/nodes';
+import { type Float, type Vec3, type Vec4, rimOf } from '../../engines/nodes';
 import type { Crystal, Wave } from './model';
 
 const GOLD = vec3(1, 0.55, 0.16);
@@ -87,7 +86,7 @@ function shell(m: Float) {
     return smoothstep(2, 0.4, away).mul(smoothstep(0.45, 0.15, fwidth(u)));
   };
   const lines = thread(varying(x) as unknown as Float).max(thread(varying(y) as unknown as Float));
-  const rim = pow(abs(towards).oneMinus(), 2.5);
+  const rim = rimOf(towards, 2.5);
   const lit = photograph(side.mul(abs(flux)));
   material.colorNode = vec3(0.05, 0.06, 0.1);
   material.emissiveNode = lit.mul(lines.mul(0.7).add(0.42)).add(side.mul(rim.mul(0.12)));

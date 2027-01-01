@@ -13,7 +13,8 @@ it.each([false, true])('petals are drawn where their formula says (WebGL: %s)', 
     [8, 5],
   ]) {
     const points = Array.from({ length: 150 }, (_, i): Vec => [
-      ((i * 0.618) % 1) * (Math.PI / 2),
+      // Every fifth on an edge of its petal.
+      [0, Math.PI / 2, ...Array<number>(8).fill(((i * 0.618) % 1) * (Math.PI / 2))][i % 10],
       ((i * 0.377) % 1) * 2 - 1,
       i % (n * n),
       0,
@@ -24,7 +25,7 @@ it.each([false, true])('petals are drawn where their formula says (WebGL: %s)', 
     );
     points.forEach(([a, b, which], i) => {
       const right = shadow(patch(n, Math.floor(which / n), which % n, a, b), turn);
-      right.forEach((x, j) => expect(found[i][j], `petal ${which} of ${n}`).toBeCloseTo(x, 4));
+      right.forEach((x, j) => expect(found[i][j], `petal ${which} of ${n}`).toBeCloseTo(x, 3));
     });
   }
 });

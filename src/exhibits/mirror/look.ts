@@ -43,7 +43,7 @@ import {
   SphereGeometry,
 } from 'three/webgpu';
 import { arcs } from '../../engines/arcs';
-import type { Float, Vec3 } from '../../engines/nodes';
+import { type Float, type Vec3, rimOf } from '../../engines/nodes';
 import { honeycomb } from './model';
 
 /** How far out the honeycomb is drawn, and how many sparks there are. */
@@ -149,7 +149,7 @@ export function look() {
     });
     material.positionNode = thrown(normalize(positionGeometry), float(7), time);
     const facing = abs(dot(normalize(positionLocal.sub(cameraPosition)), normalLocal));
-    material.colorNode = vec3(0.5, 0.75, 1).mul(pow(facing.oneMinus(), 3).mul(0.09).add(0.003));
+    material.colorNode = vec3(0.5, 0.75, 1).mul(rimOf(facing, 3).mul(0.09).add(0.003));
     const mesh = new Mesh(new IcosahedronGeometry(1, 24), material);
     mesh.frustumCulled = false;
     return mesh;
@@ -164,7 +164,7 @@ export function look() {
       side,
     });
     const n = normalize(positionLocal).toVar();
-    const rim = pow(abs(dot(normalize(positionLocal.sub(cameraPosition)), n)).oneMinus(), 3.2);
+    const rim = rimOf(dot(normalize(positionLocal.sub(cameraPosition)), n), 3.2);
     const late = time.sub(acos(n.x.mul(tanh(off)))).toVar();
     // For light that sets out again at half time from the other side.
     const again = time

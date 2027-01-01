@@ -34,7 +34,7 @@ import {
   Vector2,
 } from 'three/webgpu';
 import { grid } from '../../engines/arcs';
-import type { Float, Vec3 } from '../../engines/nodes';
+import { type Float, type Vec3, rimOf } from '../../engines/nodes';
 import { turned } from './model';
 
 const [LARGE, SMALL] = [1, 0.56];
@@ -106,7 +106,7 @@ export function torus() {
     blending: AdditiveBlending,
   });
   const facing = abs(dot(normalWorld, normalize(cameraPosition.sub(positionWorld)))).clamp(0, 1);
-  glass.colorNode = vec3(0.25, 0.42, 0.85).mul(pow(facing.oneMinus(), 2.6).mul(0.6).add(0.02));
+  glass.colorNode = vec3(0.25, 0.42, 0.85).mul(rimOf(facing, 2.6).mul(0.6).add(0.02));
   group.add(new Mesh(new TorusGeometry(LARGE, SMALL, 64, 200).rotateX(Math.PI / 2), glass));
 
   function set(share: number) {
