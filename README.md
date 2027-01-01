@@ -10,13 +10,13 @@ exact wherever a picture can be.
 | Hall                      | Exhibits                                                                                                                                     |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | The shape of space        | A closed universe · The Dehn surgery dial · The sphere-filling curve · A map of geometries · Geometry that flows · A circle bent to the edge |
-| Surfaces                  | A sphere turned inside out · Minimal surfaces · Hearing a surface · The flat torus                                                           |
+| Surfaces                  | A sphere turned inside out · Minimal surfaces · Hearing a surface · The flat torus · Bonnet’s twins                                          |
 | Knots and four dimensions | Hopf fibres and hopfions · An exotic 4-sphere · Five moves, not six · Stirring with three rods                                               |
 | Spacetimes                | The cosmic horizon · The mirror at infinity · A black hole made by gluing · Entanglement as area                                             |
 | Matter                    | Topological matter · Hyperbolic matter                                                                                                       |
 | Strings and amplitudes    | A slice of a Calabi–Yau space · Polytopes of the cosmos                                                                                      |
 
-Two more are to come, and two parts of others. [PLAN.md](PLAN.md) has them, and the research behind them all.
+One more is to come, and two parts of others. [PLAN.md](PLAN.md) has them, and the research behind them all.
 
 ## How it is made
 
