@@ -1,6 +1,6 @@
 import { Canvas } from '../../shell/Canvas';
 import { Dial, Pad, Panel } from '../../shell/controls';
-import { useOptions } from '../../shell/options';
+import { useOptions, within } from '../../shell/options';
 import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import styles from './geometries.module.css';
@@ -19,7 +19,6 @@ const NAMES: [k: number, t: number, text: string][] = [
   [0, 0.7, 'Nil'],
   [0.75, 0.75, 'S³'],
 ];
-const within = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
 /** To the lines on the map, if it is near one. */
 function snapped(k: number, t: number) {
   const [x, y] = [Math.abs(k) < 0.05 ? 0 : k, t < 0.04 ? 0 : t];

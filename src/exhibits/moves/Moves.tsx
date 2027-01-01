@@ -5,8 +5,8 @@ import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { CHANGES } from './model';
 import { enter } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { time: 0, runs: !calm };
 const NAMES = [
   'The knot 7₁ and its mirror image, tied in one rope',

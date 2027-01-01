@@ -6,8 +6,8 @@ import { CLAIMS } from './claims';
 import { MOST } from './look';
 import { GROWN, type Way } from './model';
 import { enter } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { way: 'braid', time: calm ? 5 : 0, runs: !calm };
 
 const WAYS = [

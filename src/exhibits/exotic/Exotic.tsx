@@ -1,12 +1,12 @@
 import { Canvas } from '../../shell/Canvas';
 import { Check, Choice, Dial, Panel, Slider } from '../../shell/controls';
-import { useOptions } from '../../shell/options';
+import { useOptions, within } from '../../shell/options';
 import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { type Door, PAIRS, ROUNDS, STOPS } from './model';
 import { enter, type Part } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { part: 'doors', turn: 0.6, stop: 0, share: calm ? 1 : 0, runs: !calm };
 
 const PARTS: readonly (readonly [Part, string])[] = [
@@ -23,7 +23,6 @@ const NOTES: Record<Part, string> = {
     'The points that are their own twins form a torus. You see a thick ring; times one more circle, it is that torus with all that is near it. It is taken out and put back differently: the threads show where its old circles go. Only at the ends of the dial do they close.',
 };
 
-const within = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
 const named = (door: Door) =>
   `${door[0] === 'V' ? 'point' : 'edge'} ${Number(door[1]) + 1} of the ${door[2] === '+' ? 'outer' : 'inner'} copy`;
 

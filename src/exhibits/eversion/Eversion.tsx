@@ -1,19 +1,17 @@
 import { Canvas } from '../../shell/Canvas';
 import { Check, Choice, Dial, Panel, Slider } from '../../shell/controls';
-import { useOptions } from '../../shell/options';
+import { useOptions, within } from '../../shell/options';
 import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { enter } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { time: calm ? -0.25 : -1, runs: !calm, symmetry: '2', cut: 0, ribbons: false };
 
 const WAYS = [
   ['2', 'Twofold: the simplest known'],
   ['3', 'Threefold: through Boy’s surface'],
 ] as const;
-
-const within = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
 
 export default function Eversion(props: ExhibitProps) {
   const [options, set] = useOptions(START, props);

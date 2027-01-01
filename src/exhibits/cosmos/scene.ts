@@ -2,6 +2,7 @@ import { studio } from '../../engines/studio';
 import type { Scene } from '../../shell/Canvas';
 import { look } from './look';
 import { DEEPEST, type Facet, facets } from './model';
+import { seldom } from '../../shell/motion';
 
 export interface View {
   /** From 0, the associahedron, to 1, the cosmohedron cut as deep as it can be. */
@@ -14,7 +15,6 @@ export interface View {
 /** Seconds from one end to the other, and of rest there. */
 const LENGTH = 9;
 const REST = 2;
-const REPORT = 0.1;
 
 export async function enter(
   host: HTMLElement,
@@ -23,7 +23,8 @@ export async function enter(
 ): Promise<Scene<View>> {
   const { scene, cut, chosen } = look();
   let depth = view.cut;
-  let [way, rest, told] = [1, REST, 0];
+  let [way, rest] = [1, REST];
+  const report = seldom(tell);
   let now: Facet[] = [];
   const show = () => {
     now = facets(DEEPEST * depth);
@@ -48,10 +49,7 @@ export async function enter(
             [way, rest] = [-way, REST];
           }
         }
-        if ((told += seconds) > REPORT) {
-          told = 0;
-          tell({ cut: depth });
-        }
+        report({ cut: depth });
         show();
       }
       return view.runs;

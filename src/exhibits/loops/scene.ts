@@ -2,6 +2,7 @@ import { studio } from '../../engines/studio';
 import type { Scene } from '../../shell/Canvas';
 import { look } from './look';
 import { loops } from './model';
+import { seldom } from '../../shell/motion';
 
 export interface View {
   belt: number;
@@ -12,11 +13,11 @@ export interface View {
 }
 
 export const LOOPS = loops(8);
-export const MOST_TWIST = 3;
-/** Lengths in a second, for the lights and for the twist. */
+/** In turns. A whole turn gives the same torus again, so half a turn either way leads through all. */
+export const MOST_TWIST = 0.5;
+/** Lengths in a second for the lights, and turns for the twist. */
 const PACE = 0.9;
-const TWIST = 0.12;
-const REPORT = 0.1;
+const TWIST = 0.05;
 
 export async function enter(
   host: HTMLElement,
@@ -25,8 +26,9 @@ export async function enter(
 ): Promise<Scene<View>> {
   const { scene, set, time, only } = look(LOOPS);
   let { twist } = view;
-  let [way, told] = [1, 0];
-  set(view.belt, twist);
+  let way = 1;
+  const report = seldom(twisted);
+  set(view.belt, twist * view.belt);
   only.value = view.only;
   time.value = 1.3;
   const easel = await studio(host, {
@@ -41,11 +43,8 @@ export async function enter(
         time.value += PACE * seconds;
         twist += way * TWIST * seconds;
         if (Math.abs(twist) > MOST_TWIST) [twist, way] = [Math.sign(twist) * MOST_TWIST, -way];
-        set(view.belt, twist);
-        if ((told += seconds) > REPORT) {
-          told = 0;
-          twisted(twist);
-        }
+        set(view.belt, twist * view.belt);
+        report(twist);
       }
       return view.runs;
     },
@@ -56,7 +55,7 @@ export async function enter(
       if (!next.runs || !view.runs) ({ twist } = next);
       view = next;
       only.value = view.only;
-      set(view.belt, twist);
+      set(view.belt, twist * view.belt);
       easel.wake();
     },
     dispose: () => easel.dispose(),

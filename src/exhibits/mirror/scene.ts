@@ -2,6 +2,7 @@
 import { studio } from '../../engines/studio';
 import type { Scene } from '../../shell/Canvas';
 import { look } from './look';
+import { seldom } from '../../shell/motion';
 
 export interface View {
   time: number;
@@ -13,8 +14,6 @@ export interface View {
 
 export const ROUND = 2 * Math.PI;
 const PACE = 0.62;
-/** Seconds between two reports of the time to the page. */
-const REPORT = 0.1;
 
 export async function enter(
   host: HTMLElement,
@@ -23,7 +22,7 @@ export async function enter(
 ): Promise<Scene<View>> {
   const { scene, ...values } = look();
   let { time } = view;
-  let told = 0;
+  const report = seldom(passed);
   const show = () => {
     values.time.value = time;
     values.off.value = view.off;
@@ -40,11 +39,7 @@ export async function enter(
     advance(seconds) {
       if (view.runs) {
         time = (time + PACE * seconds) % ROUND;
-        told += seconds;
-        if (told > REPORT) {
-          told = 0;
-          passed(time);
-        }
+        report(time);
       }
       show();
       return view.runs;

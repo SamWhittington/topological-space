@@ -1,6 +1,7 @@
 import { studio } from '../../engines/studio';
 import type { Scene } from '../../shell/Canvas';
 import { look } from './look';
+import { seldom } from '../../shell/motion';
 
 export interface View {
   degree: number;
@@ -12,7 +13,6 @@ export interface View {
 
 /** Radians in a second. */
 const PACE = 0.35;
-const REPORT = 0.1;
 
 export async function enter(
   host: HTMLElement,
@@ -21,7 +21,7 @@ export async function enter(
 ): Promise<Scene<View>> {
   const { scene, set } = look();
   let angle = view.turn;
-  let told = 0;
+  const report = seldom(turned);
   const show = () => set(view.degree, angle, view.glass);
   show();
   const easel = await studio(host, {
@@ -34,11 +34,7 @@ export async function enter(
     advance(seconds) {
       if (view.runs) {
         angle = (angle + PACE * seconds) % (2 * Math.PI);
-        told += seconds;
-        if (told > REPORT) {
-          told = 0;
-          turned(angle);
-        }
+        report(angle);
         show();
       }
       return view.runs;

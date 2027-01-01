@@ -8,6 +8,7 @@ import { tetrahedra } from '../../maths/tetrahedra';
 import type { Scene } from '../../shell/Canvas';
 import { Flight } from '../../shell/flight';
 import { look } from './look';
+import { calm } from '../../shell/motion';
 
 /** Seconds in which the sky unfolds when you come in. */
 const OPENING = 9;
@@ -21,7 +22,6 @@ export async function enter(
   host: HTMLElement,
   view: { sight: number },
 ): Promise<Scene<{ sight: number }>> {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const both = tetrahedra(surgery(COMPLETE, 0)!);
   const { colour, uniforms, start, base, sight } = look(both);
   let opened = calm ? 1 : 0;

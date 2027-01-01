@@ -4,8 +4,8 @@ import { useOptions } from '../../shell/options';
 import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { enter, traceAt } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { bend: calm ? 0.7 : 0, runs: !calm, sheet: true };
 
 export default function Quasicircle(props: ExhibitProps) {

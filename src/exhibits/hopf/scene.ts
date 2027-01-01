@@ -2,6 +2,7 @@ import { studio } from '../../engines/studio';
 import type { Scene } from '../../shell/Canvas';
 import { look } from './look';
 import { FAMILIES, family, type Family } from './model';
+import { seldom } from '../../shell/motion';
 
 export interface View {
   family: Family;
@@ -17,8 +18,6 @@ export const FAMILY_IDS = Object.keys(FAMILIES) as Family[];
 export const COUNT = 200;
 /** Radians in a second. */
 const PACE = 0.22;
-/** Seconds between two reports to the page. */
-const REPORT = 0.1;
 
 export async function enter(
   host: HTMLElement,
@@ -27,7 +26,7 @@ export async function enter(
 ): Promise<Scene<View>> {
   const { scene, windings, turn, show, fibres, magnet } = look();
   let angle = view.turn;
-  let told = 0;
+  const report = seldom(turned);
   const set = () => {
     // Torus knots are long: fewer of them fill the same space.
     show(family(view.family, Math.round((view.magnet ? 24 : COUNT) / Math.sqrt(view.p * view.q))));
@@ -47,11 +46,7 @@ export async function enter(
     advance(seconds) {
       if (view.runs) {
         angle = (angle + PACE * seconds) % (2 * Math.PI);
-        told += seconds;
-        if (told > REPORT) {
-          told = 0;
-          turned(angle);
-        }
+        report(angle);
       }
       turn.value = view.magnet ? 0 : angle;
       return view.runs;

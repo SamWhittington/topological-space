@@ -2,6 +2,7 @@ import { studio } from '../../engines/studio';
 import type { Scene } from '../../shell/Canvas';
 import { look } from './look';
 import { WAVES } from './model';
+import { seldom } from '../../shell/motion';
 
 export interface View {
   /** How many sets of waves are laid; a part of one is laid to a part of its height. */
@@ -12,7 +13,6 @@ export interface View {
 /** Seconds for a set of waves to rise, and of rest after each. */
 const RISE = 3.5;
 const REST = 2.2;
-const REPORT = 0.1;
 const MOST = WAVES.length;
 
 export async function enter(
@@ -22,7 +22,8 @@ export async function enter(
 ): Promise<Scene<View>> {
   const { scene, set } = look();
   let { steps } = view;
-  let [way, rest, told] = [1, REST, 0];
+  let [way, rest] = [1, REST];
+  const report = seldom(rose);
   set(steps);
   const easel = await studio(host, {
     scene,
@@ -43,10 +44,7 @@ export async function enter(
           } else steps = next;
           set(steps);
         }
-        if ((told += seconds) > REPORT) {
-          told = 0;
-          rose(steps);
-        }
+        report(steps);
       }
       return view.runs;
     },

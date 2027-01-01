@@ -2,6 +2,7 @@ import { studio } from '../../engines/studio';
 import type { Scene } from '../../shell/Canvas';
 import { look } from './look';
 import { dumbbell, type Film, film, type Law } from './model';
+import { seldom } from '../../shell/motion';
 
 export interface View {
   law: Law;
@@ -15,7 +16,6 @@ export interface View {
 /** Seconds for a film, and that it rests at the end. */
 const LENGTH = 13;
 const REST = 1.5;
-const REPORT = 0.1;
 
 export interface News {
   time: number;
@@ -40,7 +40,8 @@ export async function enter(
 ): Promise<Scene<View>> {
   const { scene, show } = look();
   let { time } = view;
-  let [told, rest] = [0, 0];
+  let rest = 0;
+  const report = seldom(tell);
   const put = () => {
     const { frames, cuts, end } = filmOf(view);
     const frame = frames[Math.round(time * (frames.length - 1))];
@@ -67,12 +68,7 @@ export async function enter(
         if (time >= 1) rest += seconds;
         else time = Math.min(1, time + seconds / LENGTH);
         if (rest > REST) [time, rest] = [0, 0];
-        told += seconds;
-        const news = put();
-        if (told > REPORT) {
-          told = 0;
-          tell(news);
-        }
+        report(put());
       }
       return view.runs;
     },

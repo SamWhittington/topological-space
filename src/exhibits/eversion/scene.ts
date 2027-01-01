@@ -2,6 +2,7 @@ import { studio } from '../../engines/studio';
 import type { Scene } from '../../shell/Canvas';
 import { look } from './look';
 import { frame, phaseAt } from './model';
+import { seldom } from '../../shell/motion';
 
 export interface View {
   /** From -1, a sphere, to 1, the sphere inside out. */
@@ -15,9 +16,8 @@ export interface View {
 
 /** Seconds from one end to the other. */
 const LENGTH = 16;
-/** Seconds that it rests at either end, and between two reports to the page. */
+/** Seconds that it rests at either end. */
 const REST = 1.2;
-const REPORT = 0.1;
 
 export async function enter(
   host: HTMLElement,
@@ -26,7 +26,8 @@ export async function enter(
 ): Promise<Scene<View>> {
   const { scene, set, cut, ribbons, both } = look();
   let { time } = view;
-  let [way, rest, told] = [1, 0, 0];
+  let [way, rest] = [1, 0];
+  const report = seldom(went);
   const show = () => {
     set(view.symmetry, phaseAt(time), frame(view.symmetry, time));
     cut.value = view.cut;
@@ -49,11 +50,7 @@ export async function enter(
           time = Math.sign(time);
           if (Math.sign(time) === way) [way, rest] = [-way, REST];
         }
-        told += seconds;
-        if (told > REPORT) {
-          told = 0;
-          went(time);
-        }
+        report(time);
         show();
       }
       return view.runs;

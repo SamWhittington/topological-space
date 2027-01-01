@@ -6,6 +6,7 @@ import { Flight } from '../../shell/flight';
 import { look } from './look';
 import { feet, moved, type Place, type Space, tangent } from './model';
 import { RADIUS } from './pillars';
+import { calm } from '../../shell/motion';
 
 /** Between pillars, and how many rings of them stand round the first. */
 const APART = 1.15;
@@ -18,7 +19,6 @@ const START: Place = { at: [-0.62, 0.25 * Math.sqrt(3) * APART], turn: 0, height
 const AHEAD = multiply(rotation([0, 1, 0, 0], -Math.PI / 2 + 0.16), rotation([1, 0, 0, 0], 0.1));
 
 export async function enter(host: HTMLElement, view: Space): Promise<Scene<Space>> {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const { colour, uniforms, set } = look();
   let eye = START;
   let pillars = feet(view.k, APART, RINGS);

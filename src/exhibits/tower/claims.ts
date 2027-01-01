@@ -12,13 +12,13 @@ export const CLAIMS: Claim[] = [
     test: 'is glued so that no length changes, and each storey fits the next',
   },
   {
-    text: 'The sum a + d of the matrix decides the geometry. Between −2 and 2 the space is flat. At 2 or −2 it is Nil, unless the matrix is 1 or −1 itself. Beyond that it is Sol, the last of Thurston’s eight.',
+    text: 'Add the top left number of the matrix, a, and the bottom right one, d: the sum decides the geometry. Between −2 and 2 the space is flat. At 2 or −2 it is Nil, or flat if the other two numbers are 0. Beyond that it is Sol, the last on the usual list of Thurston’s eight.',
     status: 'theorem',
     source: SCOTT,
     test: 'has its geometry from the trace of the matrix',
   },
   {
-    text: 'In Sol, whoever climbs sees the floors stretch one way and shrink the other, both by the factor e for each unit of height. After one storey the torus fits itself again.',
+    text: 'In Sol, whoever climbs sees the posts draw apart one way and together the other, both by the factor e, about 2.718, for each unit of height. After one storey the torus fits itself again.',
     status: 'checked',
     test: 'is glued so that no length changes, and each storey fits the next',
   },

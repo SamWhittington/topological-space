@@ -48,3 +48,6 @@ export function useOptions<T extends Options>(
   });
   return [options, (patch) => setOptions((old) => ({ ...old, ...patch }))];
 }
+
+/** A number, or the nearest end of its range. */
+export const within = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));

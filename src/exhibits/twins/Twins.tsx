@@ -5,8 +5,8 @@ import { useOptions } from '../../shell/options';
 import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { enter, type News } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { part: 0.9, time: 0.3, runs: !calm };
 const MOST = 1.6;
 

@@ -6,13 +6,13 @@ import type { Scene } from '../../shell/Canvas';
 import { Flight } from '../../shell/flight';
 import { look } from './look';
 import { HALL, height } from './model';
+import { calm, seldom } from '../../shell/motion';
 
 export interface View {
   /** Your height over the edge of space; the horizon is infinitely high. */
   height: number;
 }
 export const [LOWEST, HIGHEST] = [0.3, 2.6];
-const REPORT = 0.1;
 
 /**
  * Hovering at a height near the middle of the hall. The horizon fills the sky, and the higher you are, the more
@@ -36,7 +36,6 @@ export async function enter(
   view: View,
   moved: (height: number) => void,
 ): Promise<Scene<View>> {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const { colour, uniforms, here } = look();
   let last = hovering(view.height);
   const settle = (pose: Mat): Mat => {
@@ -47,7 +46,7 @@ export async function enter(
     return (last = next);
   };
   const flight = new Flight(-1, 0.4, last, settle, !calm, () => easel.wake());
-  let told = 0;
+  const report = seldom(moved);
   const show = () => {
     uniforms.eye.value.copy(toMatrix(flight.pose));
     here.value = flight.pose[2][3];
@@ -59,10 +58,7 @@ export async function enter(
     advance(seconds) {
       const flying = flight.advance(seconds);
       show();
-      if ((told += seconds) > REPORT && flying) {
-        told = 0;
-        moved(height(flight.pose));
-      }
+      if (flying) report(height(flight.pose));
       return flying;
     },
   });

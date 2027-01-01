@@ -1,6 +1,7 @@
 import { studio } from '../../engines/studio';
 import type { Scene } from '../../shell/Canvas';
 import { look } from './look';
+import { seldom } from '../../shell/motion';
 
 export interface View {
   /** The number e: how much the twins differ. */
@@ -12,7 +13,6 @@ export interface View {
 
 /** Of a round in a second. */
 const PACE = 0.05;
-const REPORT = 0.15;
 
 export interface News {
   time: number;
@@ -27,7 +27,7 @@ export async function enter(
 ): Promise<Scene<View>> {
   const { scene, set, light } = look();
   let { time } = view;
-  let told = 0;
+  const report = seldom(tell);
   const show = () => tell({ time, apart: light(time) });
   set(view.part);
   show();
@@ -42,10 +42,7 @@ export async function enter(
       if (view.runs) {
         time = (time + PACE * seconds) % 4;
         const apart = light(time);
-        if ((told += seconds) > REPORT) {
-          told = 0;
-          tell({ time, apart });
-        }
+        report({ time, apart });
       }
       return view.runs;
     },

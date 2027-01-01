@@ -8,6 +8,7 @@ import type { Scene } from '../../shell/Canvas';
 import { Flight } from '../../shell/flight';
 import { MOST_CRAFTS, settle, sizesOf } from './model';
 import { sky } from './sky';
+import { calm } from '../../shell/motion';
 
 export interface View {
   sight: number;
@@ -34,7 +35,6 @@ export async function enter(
   const here = cell(id);
   const sizes = sizesOf(here);
   const { colour, uniforms } = sky(here, sizes);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const flight = new Flight(
     here.k,
     here.inradius,

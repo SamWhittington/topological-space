@@ -4,8 +4,8 @@ import { useOptions } from '../../shell/options';
 import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { enter, ROUND } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { time: calm ? 0.9 : 0, runs: !calm, off: 0.6, honeycomb: true };
 const FARTHEST = 1.6;
 

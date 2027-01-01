@@ -6,8 +6,8 @@ import { CLAIMS } from './claims';
 import styles from './cosmos.module.css';
 import { pieces, SETS } from './model';
 import { enter } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { cut: calm ? 0.8 : 0, facet: -1, runs: !calm };
 
 const corner = (i: number) => {

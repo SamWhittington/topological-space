@@ -6,6 +6,7 @@ import type { Scene } from '../../shell/Canvas';
 import { Flight } from '../../shell/flight';
 import { look } from './look';
 import { LAST, roomAt } from './model';
+import { seldom } from '../../shell/motion';
 
 export interface View {
   time: number;
@@ -17,8 +18,6 @@ export interface View {
 
 /** Hubble times in a second, while time runs. */
 const PACE = 0.16;
-/** Seconds between two reports of the time to the page. */
-const REPORT = 0.1;
 
 const ENTRANCE = multiply(rotation([0, 1, 0, 0], 2.5), rotation([1, 0, 0, 0], -0.2));
 
@@ -29,7 +28,7 @@ export async function enter(
 ): Promise<Scene<View>> {
   const { colour, uniforms, room, speed, marks } = look();
   let { time } = view;
-  let told = 0;
+  const report = seldom(passed);
   const flight = new Flight(
     0,
     1,
@@ -53,11 +52,7 @@ export async function enter(
       const running = view.runs && time < LAST;
       if (running) {
         time = Math.min(LAST, time + PACE * seconds);
-        told += seconds;
-        if (told > REPORT || time === LAST) {
-          told = 0;
-          passed(time);
-        }
+        (time === LAST ? passed : report)(time);
       }
       show();
       return flying || running;

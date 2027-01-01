@@ -16,6 +16,7 @@ import {
   tower,
   type Triple,
 } from './model';
+import { calm } from '../../shell/motion';
 
 /** The eye keeps this far from the beams. */
 const CLEAR = 0.05;
@@ -24,7 +25,6 @@ const AHEAD = multiply(rotation([0, 1, 0, 0], -0.42), rotation([1, 0, 0, 0], -0.
 const start = (space: Tower) => home(space, on(space.basis, [0.5, 0.42]), 0.46 * space.tall);
 
 export async function enter(host: HTMLElement, matrix: Square): Promise<Scene<Square>> {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const { colour, uniforms, set } = look();
   let space = tower(matrix);
   let eye: { at: Pair; z: number } = start(space);

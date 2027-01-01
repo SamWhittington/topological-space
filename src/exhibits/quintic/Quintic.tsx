@@ -1,16 +1,14 @@
 import { Canvas } from '../../shell/Canvas';
 import { Check, Dial, Panel, Slider } from '../../shell/controls';
-import { useOptions } from '../../shell/options';
+import { useOptions, within } from '../../shell/options';
 import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { MOST } from './look';
 import { genus } from './model';
 import { enter } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { degree: 5, turn: 0.8, runs: !calm, glass: true };
-
-const within = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
 
 export default function Quintic(props: ExhibitProps) {
   const [options, set] = useOptions(START, props);

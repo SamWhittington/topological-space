@@ -5,6 +5,7 @@ import { doors } from './doors';
 import { STOPS } from './model';
 import { piece } from './piece';
 import { torus } from './torus';
+import { seldom } from '../../shell/motion';
 
 export type Part = 'piece' | 'doors' | 'torus';
 export interface View {
@@ -21,7 +22,6 @@ const PACE = 0.3;
 const STAY = 4.5;
 const LENGTH = 8;
 const REST = 2;
-const REPORT = 0.1;
 
 export async function enter(
   host: HTMLElement,
@@ -32,7 +32,8 @@ export async function enter(
   const parts = { piece: piece(), doors: doors(), torus: torus() };
   for (const { group } of Object.values(parts)) scene.add(group);
   let { turn, stop, share } = view;
-  let [way, rest, stayed, told, time] = [1, REST, 0, 0, 0.55];
+  let [way, rest, stayed, time] = [1, REST, 0, 0.55];
+  const report = seldom(tell);
 
   const show = () => {
     for (const [name, { group }] of Object.entries(parts)) group.visible = name === view.part;
@@ -74,10 +75,7 @@ export async function enter(
       if (view.runs) {
         steps[view.part](seconds);
         parts.doors.time.value = time;
-        if ((told += seconds) > REPORT) {
-          told = 0;
-          tell({ turn, stop, share });
-        }
+        report({ turn, stop, share });
         show();
       }
       return view.runs;

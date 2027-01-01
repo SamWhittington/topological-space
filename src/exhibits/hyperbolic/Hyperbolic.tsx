@@ -5,8 +5,8 @@ import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { device, type LatticeId, LATTICES } from './model';
 import { enter } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { lattice: 'octagons', ring: false, at: 0, small: false, runs: !calm };
 
 const CHOICES: readonly (readonly [LatticeId, string])[] = [

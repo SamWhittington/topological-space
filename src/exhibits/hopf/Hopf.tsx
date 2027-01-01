@@ -6,8 +6,8 @@ import { BaseSphere } from './BaseSphere';
 import { CLAIMS } from './claims';
 import { FAMILIES, family } from './model';
 import { COUNT, enter, FAMILY_IDS } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { family: 'rings', knot: '1-1', turn: 0, runs: !calm, magnet: false };
 
 const KNOTS = [

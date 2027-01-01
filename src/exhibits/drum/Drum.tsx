@@ -5,8 +5,8 @@ import { useOptions } from '../../shell/options';
 import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { COUNT, drumOf, enter, ring, type SurfaceId } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { surface: 'bolza', tone: 0, at: 0, runs: !calm, sound: true };
 
 const CHOICES: readonly (readonly [SurfaceId, string])[] = [

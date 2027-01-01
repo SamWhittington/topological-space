@@ -5,8 +5,8 @@ import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { gap, wraps } from './model';
 import { enter } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { m: 1, runs: !calm, notch: true };
 const MOST = 3;
 

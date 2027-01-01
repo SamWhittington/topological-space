@@ -3,6 +3,7 @@ import type { Scene } from '../../shell/Canvas';
 import { look } from './look';
 import type { FamilyId } from './model';
 import { GYROID } from './schwarz';
+import { seldom } from '../../shell/motion';
 
 export interface View {
   family: FamilyId;
@@ -30,7 +31,6 @@ export const NAMED: Record<FamilyId, [turn: number, name: string][]> = {
 /** Radians in a second, and seconds of rest. */
 const PACE = 0.3;
 const REST = 2.4;
-const REPORT = 0.1;
 
 export async function enter(
   host: HTMLElement,
@@ -39,7 +39,8 @@ export async function enter(
 ): Promise<Scene<View>> {
   const { scene, set } = look();
   let { turn } = view;
-  let [way, rest, told] = [1, REST, 0];
+  let [way, rest] = [1, REST];
+  const report = seldom(turned);
   const show = () => set(view.family, turn, view.soap, view.runs);
 
   function bend(seconds: number) {
@@ -64,11 +65,7 @@ export async function enter(
     advance(seconds) {
       if (view.runs) {
         bend(seconds);
-        told += seconds;
-        if (told > REPORT) {
-          told = 0;
-          turned(turn);
-        }
+        report(turn);
         show();
       }
       return view.runs;

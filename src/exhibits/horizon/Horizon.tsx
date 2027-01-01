@@ -5,8 +5,8 @@ import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { LAST, reachable, roomAt, visible } from './model';
 import { enter } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { time: 0, runs: !calm, speed: 0, marks: false };
 
 const count = (n: number) => (n < 10 ? n.toFixed(1) : Math.round(n).toLocaleString('en'));

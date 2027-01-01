@@ -2,6 +2,7 @@ import { studio } from '../../engines/studio';
 import type { Scene } from '../../shell/Canvas';
 import { look } from './look';
 import { JUMP, waist } from './model';
+import { seldom } from '../../shell/motion';
 
 export interface View {
   distance: number;
@@ -14,7 +15,6 @@ export const [NEAREST, FARTHEST] = [0.25, 1.4];
 /** Seconds for a way there and back, and in which a film snaps. */
 const LENGTH = 16;
 const SNAP = 0.35;
-const REPORT = 0.1;
 
 export async function enter(
   host: HTMLElement,
@@ -28,7 +28,7 @@ export async function enter(
   /** Where it is on its way, which begins at the distance given. */
   let phase = Math.asin(Math.max(-1, Math.min(1, (distance - middle) / half)));
   let share = distance < JUMP ? 1 : 0;
-  let told = 0;
+  const report = seldom(went);
   const show = () => {
     const flash = 4 * share * (1 - share);
     set(distance, view.along, waist(distance), share, flash, view.runs);
@@ -46,10 +46,7 @@ export async function enter(
       if (view.runs) {
         phase += (2 * Math.PI * seconds) / LENGTH;
         distance = middle + half * Math.sin(phase);
-        if ((told += seconds) > REPORT) {
-          told = 0;
-          went(distance);
-        }
+        report(distance);
       }
       const goal = distance < JUMP ? 1 : 0;
       const snaps = share !== goal;

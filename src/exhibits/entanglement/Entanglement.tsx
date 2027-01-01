@@ -1,15 +1,13 @@
 import { Canvas } from '../../shell/Canvas';
 import { Check, Dial, Panel, Slider } from '../../shell/controls';
-import { useOptions } from '../../shell/options';
+import { useOptions, within } from '../../shell/options';
 import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { excess, JUMP, waist } from './model';
 import { enter, FARTHEST, NEAREST } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { distance: 0.6, along: 0, runs: !calm };
-
-const within = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
 
 export default function Entanglement(props: ExhibitProps) {
   const [options, set] = useOptions(START, props);

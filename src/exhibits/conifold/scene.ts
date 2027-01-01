@@ -1,6 +1,7 @@
 import { studio } from '../../engines/studio';
 import type { Scene } from '../../shell/Canvas';
 import { look } from './look';
+import { seldom } from '../../shell/motion';
 
 export interface View {
   /** From -1, where the 3-sphere is open, to 1, where the 2-sphere is. */
@@ -11,7 +12,6 @@ export interface View {
 /** Seconds from one end to the other, and of rest there. */
 const LENGTH = 9;
 const REST = 1.6;
-const REPORT = 0.1;
 
 export async function enter(
   host: HTMLElement,
@@ -20,7 +20,8 @@ export async function enter(
 ): Promise<Scene<View>> {
   const { scene, set } = look();
   let { dial } = view;
-  let [way, rest, told] = [1, REST, 0];
+  let [way, rest] = [1, REST];
+  const report = seldom(went);
   set(dial);
   const easel = await studio(host, {
     scene,
@@ -37,10 +38,7 @@ export async function enter(
           if (Math.abs(dial) >= 1) [dial, way, rest] = [Math.sign(dial), -Math.sign(dial), REST];
           set(dial);
         }
-        if ((told += seconds) > REPORT) {
-          told = 0;
-          went(dial);
-        }
+        report(dial);
       }
       return view.runs;
     },

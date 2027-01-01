@@ -7,6 +7,7 @@ import { Flight } from '../../shell/flight';
 import { look } from './look';
 import { type Station } from '../../maths/station';
 import { fill, type Filled, settle, type Slope } from './model';
+import { calm } from '../../shell/motion';
 
 const CRAFT = 0.03;
 /** Shares of the way to a new slope that are left fade at this rate, per second. */
@@ -25,7 +26,6 @@ export async function enter(
   view: Slope,
   changed: (filled: Filled) => void,
 ): Promise<Scene<Slope>> {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const { colour, uniforms, start, set } = look();
   let filled = fill(view)!;
   let now = turned(view);

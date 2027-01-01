@@ -1,15 +1,13 @@
 import { Canvas } from '../../shell/Canvas';
 import { Check, Dial, Panel, Slider } from '../../shell/controls';
-import { useOptions } from '../../shell/options';
+import { useOptions, within } from '../../shell/options';
 import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { generators, letters, sum } from './model';
 import { enter, LOOPS, MOST_TWIST } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { belt: 1.925, twist: 0, only: -1, runs: !calm };
-
-const within = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
 
 export default function Loops(props: ExhibitProps) {
   const [options, set] = useOptions(START, props);
@@ -47,12 +45,12 @@ export default function Loops(props: ExhibitProps) {
         >
           <span>
             {shown
-              ? `${Math.abs(shown.p)} times one way, ${shown.q} times the other`
+              ? `${Math.abs(shown.p)} times one way${shown.p < 0 ? ' backwards' : ''}, ${shown.q} times the other`
               : 'all of them'}
           </span>
         </Slider>
       </Panel>
-      <Dial note="Every loop has one light, and all run equally fast: the longer the loop, the rarer its light. Short loops shine brightest.">
+      <Dial note="Every loop has one light, and all run equally fast: the longer the loop, the rarer its light. Short loops shine brightest. A whole turn would give the same torus again, with other names for its loops.">
         <Slider
           label="Twist the torus"
           min={-MOST_TWIST}
@@ -61,11 +59,12 @@ export default function Loops(props: ExhibitProps) {
           onChange={(next) => set({ twist: next, runs: false })}
         >
           <span>
-            <b>{twist.toFixed(2)}</b>
+            <b>{twist.toFixed(2)}</b> of a turn
           </span>
           <span>
             the {LOOPS.length} shown add up to{' '}
-            <b>{sum(LOOPS, letters(generators(belt, twist))).toFixed(4)}</b>; all would give ½
+            <b>{sum(LOOPS, letters(generators(belt, twist * belt))).toFixed(4)}</b>; all would give
+            ½
           </span>
         </Slider>
         <Check checked={runs} onChange={(next) => set({ runs: next })}>

@@ -9,7 +9,7 @@ const PICTURES: Record<string, string> = {
   quintic: 'quintic?runs=off',
   conifold: 'conifold?runs=off',
   'conifold-two': 'conifold?runs=off&dial=0.6',
-  loops: 'loops?runs=off&twist=0.6',
+  loops: 'loops?runs=off&twist=0.3',
   'loops-one': 'loops?runs=off&only=9',
   twins: 'twins?runs=off',
   moves: 'moves?runs=off&time=0',

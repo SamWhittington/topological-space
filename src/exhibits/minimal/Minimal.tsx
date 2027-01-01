@@ -5,8 +5,8 @@ import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import type { FamilyId } from './model';
 import { enter, NAMED } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { family: 'catenoid', turn: calm ? 0.9 : 0, runs: !calm, soap: true };
 
 const CHOICES: readonly (readonly [FamilyId, string])[] = [

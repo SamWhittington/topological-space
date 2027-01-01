@@ -19,6 +19,8 @@ const SHAPES: [length: number, twist: number][] = [
   [1.2, -0.5],
   [3, 1.1],
 ];
+/** Once round the puncture. */
+const round = (a: Map2, b: Map2) => join(join(a, b), join(back(a), back(b)));
 const product = (word: number[], maps: Map2[]) => word.map((i) => maps[i]).reduce(join);
 
 describe('loops on a torus with one puncture', () => {
@@ -29,7 +31,7 @@ describe('loops on a torus with one puncture', () => {
       const [x, y, z] = [trace(a), trace(b), trace(join(a, b))];
       expect(x * x + y * y + z * z).toBeCloseTo(x * y * z, 8);
       // Round the puncture: a shift of the upper half plane, which has infinity as its only fixed point.
-      const [p, q, r, s] = join(join(a, b), join(back(a), back(b)));
+      const [p, q, r, s] = round(a, b);
       expect(p + s).toBeCloseTo(-2, 8);
       expect(r).toBeCloseTo(0, 8);
       expect(Math.abs(q / p)).toBeGreaterThan(0.1);
@@ -82,6 +84,27 @@ describe('loops on a torus with one puncture', () => {
     }
   });
 
+  it('keep out of the disks round the puncture, though they come as near as one likes', () => {
+    for (const [length, twist] of SHAPES) {
+      const [a, b] = generators(length, twist);
+      const maps = letters([a, b]);
+      const [p, q] = round(a, b);
+      // Seen from the puncture, loops stay below a quarter of the shift that closes the surface round it.
+      const highest = (most: number) =>
+        Math.max(
+          ...loops(most).flatMap(({ word }) =>
+            word.map((_, i) => {
+              const [x, y] = ends(product([...word.slice(i), ...word.slice(0, i)], maps));
+              return Math.abs(x - y) / 2;
+            }),
+          ),
+        ) / Math.abs(q / p / 4);
+      expect(highest(20)).toBeLessThan(1 + 1e-9);
+      expect(1 - highest(20)).toBeLessThan(1e-3);
+      expect(1 - highest(20)).toBeLessThan(1 - highest(3));
+    }
+  });
+
   it('are the same lengths again after a full twist', () => {
     const lengths = (twist: number) =>
       loops(40)
@@ -105,7 +128,7 @@ describe('the weaving', () => {
     return [k[0] / s, k[1] / s];
   };
 
-  it('keeps out of the disks round the puncture, though it comes as near as one likes', () => {
+  it('keeps out of the disks that are drawn', () => {
     let nearest = Infinity;
     for (const { angle, radius } of disks.slice(0, 40)) {
       const [x, y] = [(1 - radius) * Math.cos(angle), (1 - radius) * Math.sin(angle)];
@@ -116,7 +139,23 @@ describe('the weaving', () => {
         }
     }
     expect(nearest).toBeGreaterThan(1 - 1e-6);
-    expect(nearest).toBeLessThan(1.2);
+  });
+
+  it('leaves no line out but the smallest', () => {
+    const near = (x: number, y: number) => Math.abs(Math.sin((x - y) / 2)) < 1e-3;
+    for (const [length, turn] of [
+      [0.8, 0.5],
+      [1.9, -0.3],
+      [3.4, 0.5],
+    ]) {
+      const [some, more] = [4, 6].map((depth) => weave(length, turn * length, all, depth).lines);
+      const large = more.filter(({ from, to }) => Math.abs(Math.sin((from - to) / 2)) > 0.1);
+      expect(large.length).toBeGreaterThan(200);
+      const missing = large.filter(
+        (l) => !some.some((m) => m.loop === l.loop && near(m.from, l.from) && near(m.to, l.to)),
+      );
+      expect(missing).toEqual([]);
+    }
   });
 
   it('has the lights at their places for every copy alike', () => {

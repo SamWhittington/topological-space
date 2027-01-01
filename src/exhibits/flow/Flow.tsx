@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Canvas } from '../../shell/Canvas';
 import { Check, Choice, Dial, Panel, Slider } from '../../shell/controls';
-import { useOptions } from '../../shell/options';
+import { useOptions, within } from '../../shell/options';
 import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import type { Law } from './model';
 import { enter, type News } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { law: 'mean', balls: 2, neck: 0.2, time: calm ? 0.45 : 0, runs: !calm };
 
 const LAWS = [
@@ -15,7 +15,6 @@ const LAWS = [
   ['ricci', 'Ricci: a 3-sphere, one dimension left out'],
 ] as const;
 
-const within = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
 const cutsIn = (n: number) => (n === 0 ? 'no cut yet' : n === 1 ? 'one cut' : `${n} cuts`);
 
 export default function Flow(props: ExhibitProps) {

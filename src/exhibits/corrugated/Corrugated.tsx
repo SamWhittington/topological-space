@@ -6,8 +6,8 @@ import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { error, WAVES } from './model';
 import { enter } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { steps: calm ? 3 : 0, runs: !calm };
 const NAMES = [
   'The round torus, far too small',

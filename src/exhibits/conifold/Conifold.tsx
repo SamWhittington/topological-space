@@ -5,8 +5,8 @@ import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { shapeAt } from './model';
 import { enter } from './scene';
+import { calm } from '../../shell/motion';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const START = { dial: -0.8, runs: !calm };
 
 export default function Conifold(props: ExhibitProps) {
@@ -44,7 +44,7 @@ export default function Conifold(props: ExhibitProps) {
                   : 'The conifold: a sharp point'}
             </b>
           </span>
-          <span>{three || two ? `radius ${(three || two).toFixed(2)}` : ''}</span>
+          <span>{three || two ? `radius in the picture ${(three || two).toFixed(2)}` : ''}</span>
         </Slider>
         <Check checked={runs} onChange={(next) => set({ runs: next })}>
           Let it run

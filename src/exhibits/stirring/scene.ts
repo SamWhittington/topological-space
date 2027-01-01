@@ -2,6 +2,7 @@ import { studio } from '../../engines/studio';
 import type { Scene } from '../../shell/Canvas';
 import { look, MOST } from './look';
 import type { Way } from './model';
+import { seldom } from '../../shell/motion';
 
 export interface View {
   way: Way;
@@ -13,7 +14,6 @@ export interface View {
 /** Halves of a period in a second, and seconds of rest at the end. */
 const PACE = 0.55;
 const REST = 3;
-const REPORT = 0.1;
 
 export async function enter(
   host: HTMLElement,
@@ -22,7 +22,8 @@ export async function enter(
 ): Promise<Scene<View>> {
   const { scene, set } = look();
   let { time } = view;
-  let [rest, told] = [0, 0];
+  let rest = 0;
+  const report = seldom(went);
   const show = () => set(view.way, time);
   show();
   const easel = await studio(host, {
@@ -36,10 +37,7 @@ export async function enter(
       if (view.runs) {
         time = Math.min(MOST, time + PACE * seconds);
         if (time === MOST && (rest += seconds) > REST) [time, rest] = [0, 0];
-        if ((told += seconds) > REPORT) {
-          told = 0;
-          went(time);
-        }
+        report(time);
         show();
       }
       return view.runs;

@@ -2,6 +2,7 @@ import { studio } from '../../engines/studio';
 import type { Scene } from '../../shell/Canvas';
 import { look } from './look';
 import { CHANGES } from './model';
+import { seldom } from '../../shell/motion';
 
 export interface View {
   /** How many changes have been made; a part of one is under way. */
@@ -12,7 +13,6 @@ export interface View {
 /** Seconds for a change, and of rest before the next and at the end. */
 const LENGTH = 4;
 const REST = 1.1;
-const REPORT = 0.1;
 const MOST = CHANGES.length;
 
 export async function enter(
@@ -22,7 +22,8 @@ export async function enter(
 ): Promise<Scene<View>> {
   const { scene, set } = look();
   let { time } = view;
-  let [rest, told] = [2 * REST, 0];
+  let rest = 2 * REST;
+  const report = seldom(went);
   set(time);
   const easel = await studio(host, {
     scene,
@@ -41,10 +42,7 @@ export async function enter(
           else time = next;
           set(time);
         }
-        if ((told += seconds) > REPORT) {
-          told = 0;
-          went(time);
-        }
+        report(time);
       }
       return view.runs;
     },
