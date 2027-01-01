@@ -9,92 +9,100 @@ import {
   ways,
 } from '../../src/exhibits/moves/model';
 
-type Complex = [number, number];
-const times = ([a, b]: Complex, [c, d]: Complex): Complex => [a * c - b * d, a * d + b * c];
+/** A polynomial in A and 1 / A: its factors by their powers. */
+type Polynomial = Map<number, number>;
+const tidy = (p: Polynomial) => [...p].filter(([, c]) => c).sort(([a], [b]) => a - b);
+const times = (p: Polynomial, q: Polynomial): Polynomial => {
+  const all: Polynomial = new Map();
+  for (const [a, c] of p) for (const [b, d] of q) all.set(a + b, (all.get(a + b) ?? 0) + c * d);
+  return all;
+};
+const mirrored = (p: Polynomial): Polynomial => new Map([...p].map(([a, c]) => [-a, c]));
 
-/** The size of a determinant of complex numbers. */
-function size(m: Complex[][]): number {
-  const a = m.map((row) => row.map((x): Complex => [...x]));
-  let found = 1;
-  for (let i = 0; i < a.length; i++) {
-    let best = i;
-    for (let j = i; j < a.length; j++)
-      if (Math.hypot(...a[j][i]) > Math.hypot(...a[best][i])) best = j;
-    [a[i], a[best]] = [a[best], a[i]];
-    const [x, y] = a[i][i];
-    const square = x * x + y * y;
-    found *= Math.sqrt(square);
-    if (square < 1e-24) return 0;
-    for (let j = i + 1; j < a.length; j++) {
-      const f = times(a[j][i], [x / square, -y / square]);
-      for (let k = i; k < a.length; k++) {
-        const g = times(f, a[i][k]);
-        a[j][k] = [a[j][k][0] - g[0], a[j][k][1] - g[1]];
-      }
-    }
-  }
-  return found;
-}
-
-/** The size of Alexander's polynomial at a point of the unit circle, where its ambiguity by powers of t is gone. */
-function alexander(drawing: Drawing, changed: number[], angle: number): number {
-  const t: Complex = [Math.cos(angle), Math.sin(angle)];
+/** Jones' polynomial of a drawing with some crossings changed, by Kauffman's sum over all ways to open them; t = A^-4. */
+function jones(drawing: Drawing, changed: readonly number[]): Polynomial {
   const slopes = ways(drawing);
-  const visits = drawing.crossings.map((name, j) => {
+  const visits = drawing.crossings.length;
+  const pairs = Array.from({ length: visits / 2 }, () => ({ over: 0, under: 0 }));
+  drawing.crossings.forEach((name, j) => {
     const crossing = name < 0 ? -1 - name : name;
-    return { crossing, over: name >= 0 !== changed.includes(crossing), way: slopes[2 * j + 1] };
+    pairs[crossing][name >= 0 !== changed.includes(crossing) ? 'over' : 'under'] = j;
   });
-  const n = visits.length / 2;
-  // Arcs run from one passage below to the next.
-  let arc = 0;
-  const rows = Array.from({ length: n }, () => ({
-    over: -1,
-    into: -1,
-    out: -1,
-    up: [0, 0],
-    low: [0, 0],
-  }));
-  for (const { crossing, over, way } of visits) {
-    if (over) Object.assign(rows[crossing], { over: arc, up: way });
-    else {
-      Object.assign(rows[crossing], { into: arc, out: (arc + 1) % n, low: way });
-      arc = (arc + 1) % n;
+  // The rope comes to the visit j by the arc j, and leaves it by the next.
+  const next = (j: number) => (j + 1) % visits;
+  let writhe = 0;
+  const openings = pairs.map(({ over: o, under: u }) => {
+    const [a, b] = [slopes[2 * o + 1], slopes[2 * u + 1]];
+    const right = a[0] * b[1] - a[1] * b[0] > 0;
+    writhe += right ? 1 : -1;
+    // Against the clock, from where the lower way comes in.
+    const [i, j, k, l] = right ? [u, next(o), next(u), o] : [u, o, next(u), next(o)];
+    return [
+      [i, j, k, l],
+      [i, l, j, k],
+    ];
+  });
+  // How often each number of loops comes up with each power of A.
+  const counts: Polynomial[] = [];
+  const open = (crossing: number, root: number[], loops: number, power: number) => {
+    if (crossing === openings.length) {
+      const row = (counts[loops] ??= new Map());
+      row.set(power, (row.get(power) ?? 0) + 1);
+      return;
     }
+    openings[crossing].forEach(([a, b, c, d], way) => {
+      let [now, left] = [root, loops];
+      for (const [x, y] of [
+        [a, b],
+        [c, d],
+      ]) {
+        const [from, to] = [now[x], now[y]];
+        if (from === to) continue;
+        now = now.map((z) => (z === from ? to : z));
+        left--;
+      }
+      open(crossing + 1, now, left, power + (way ? -1 : 1));
+    });
+  };
+  open(
+    0,
+    Array.from({ length: visits }, (_, i) => i),
+    visits,
+    0,
+  );
+  const loop: Polynomial = new Map([
+    [2, -1],
+    [-2, -1],
+  ]);
+  let weight: Polynomial = new Map([[0, 1]]);
+  const sum: Polynomial = new Map();
+  for (let loops = 1; loops < counts.length; loops++) {
+    for (const [a, c] of times(counts[loops] ?? new Map(), weight))
+      sum.set(a, (sum.get(a) ?? 0) + c);
+    weight = times(weight, loop);
   }
-  const matrix = rows.map(({ over, into, out, up, low }) => {
-    const row = Array.from({ length: n }, (): Complex => [0, 0]);
-    const add = (i: number, [x, y]: Complex) => (row[i] = [row[i][0] + x, row[i][1] + y]);
-    const right = up[0] * low[1] - up[1] * low[0] > 0;
-    add(over, [1 - t[0], -t[1]]);
-    add(right ? into : out, t);
-    add(right ? out : into, [-1, 0]);
-    return row;
-  });
-  return size(matrix.slice(1).map((row) => row.slice(1)));
+  return times(sum, new Map([[-3 * writhe, writhe % 2 ? -1 : 1]]));
 }
-
-const ANGLES = [0.4, 1.1, 2, Math.PI];
 
 describe('five changes', () => {
-  it('begins with the square of the polynomial of 7_1, and ends with that of no knot', () => {
-    // For 7_1 it is 1 - t + t^2 - ... + t^6 = (1 + t^7) / (1 + t); at -1 it is 7.
-    const seven = (a: number) =>
-      Math.abs(Math.PI - a) < 1e-9 ? 7 : Math.abs(Math.cos((7 * a) / 2) / Math.cos(a / 2));
-    for (const a of ANGLES) {
-      expect(alexander(DRAWINGS[0], [], a)).toBeCloseTo(seven(a) ** 2, 6);
-      expect(alexander(DRAWINGS[2], [...DRAWINGS[2].change], a)).toBeCloseTo(1, 6);
-    }
+  it('begins with the knot 7_1 and its mirror image, and ends with no knot', () => {
+    // For 7_1 it is t^3 (1 - t^3 - t^8 + t^9) / (1 - t^2).
+    const seven: Polynomial = new Map(
+      [1, 0, 1, -1, 1, -1, 1, -1].map((c, i): [number, number] => [-4 * (3 + i), c]),
+    );
+    const both = tidy(times(seven, mirrored(seven)));
+    expect(tidy(jones(DRAWINGS[0], []))).toEqual(both);
+    expect(tidy(jones(DRAWINGS[2], DRAWINGS[2].change))).toEqual([[0, 1]]);
   });
 
-  it('draws the same knot anew: its polynomial does not change', () => {
-    for (const a of ANGLES)
-      for (const i of [0, 1])
-        expect(alexander(DRAWINGS[i], [...DRAWINGS[i].change], a)).toBeCloseTo(
-          alexander(DRAWINGS[i + 1], [], a),
-          6,
-        );
+  it('draws the same knot anew, and not its mirror image', () => {
+    const [second, third] = [1, 2].map((i) => jones(DRAWINGS[i], []));
+    expect(tidy(second)).toEqual(tidy(jones(DRAWINGS[0], DRAWINGS[0].change)));
+    expect(tidy(third)).toEqual(tidy(jones(DRAWINGS[1], DRAWINGS[1].change)));
+    // The one that is drawn last can be told from its mirror image.
+    expect(tidy(third)).not.toEqual(tidy(mirrored(third)));
     // While every single change changes it.
-    expect(alexander(DRAWINGS[2], [9], Math.PI)).not.toBeCloseTo(1, 1);
+    expect(tidy(jones(DRAWINGS[2], [9]))).not.toEqual([[0, 1]]);
   });
 
   it('takes five changes in all', () => {

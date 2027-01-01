@@ -30,8 +30,8 @@ export default function Twins(props: ExhibitProps) {
       />
       <Panel claims={CLAIMS}>
         <p>
-          Every line on the left torus has a partner on the right one, just as long. The colours
-          show how much the surface bends there, from blue through gold to red.
+          Every line on the left torus has a partner on the right one, just as long. The colours put
+          the points in order of bend, from most one way, blue, to most the other, red.
         </p>
         <Check checked={runs} onChange={(next) => set({ runs: next })}>
           Let the lights move.

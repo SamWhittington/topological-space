@@ -31,11 +31,11 @@ export default function Corrugated(props: ExhibitProps) {
       />
       <Panel claims={CLAIMS}>
         <p>
-          This is a flat square, glued to itself on all four sides. The bright lines on it were
-          straight and equally far apart.
+          This is nearly a flat square, glued to itself on all four sides. The bright lines on it
+          were straight and equally far apart.
         </p>
       </Panel>
-      <Dial note="Go near: where the surface seems smooth there are finer waves.">
+      <Dial note="Go near: finer waves appear, down to the third set.">
         <Slider
           label="Lay on the waves"
           min={0}
@@ -47,7 +47,7 @@ export default function Corrugated(props: ExhibitProps) {
             <b>{NAMES[Math.ceil(steps)]}</b>
           </span>
           <span>
-            lengths are off by <b>{Math.round(100 * off)}%</b>
+            in the worst direction off by <b>{Math.round(100 * off)}%</b>
           </span>
         </Slider>
         <Check checked={runs} onChange={(next) => set({ runs: next })}>

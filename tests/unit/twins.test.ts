@@ -76,7 +76,30 @@ describe('Bonnet’s twins', () => {
         }
   });
 
-  it('are not one torus moved, nor its mirror image: straight distances differ', () => {
+  it('are not one torus moved, nor its mirror image: one is more spread out', () => {
+    // The mean square of the distance from the middle, by area, stays the same in any motion or mirror.
+    const spread = (e: number) => {
+      const [sum, square] = [
+        [0, 0, 0],
+        [0, 0],
+      ];
+      for (let step = 0; step < STEPS; step += 32)
+        for (let i = 0; i < 64; i++) {
+          const u = (i * Math.PI) / 32;
+          const [p, q] = [u, u + 1e-4].map((x) => twin(at(x, step), e));
+          // Small squares stay squares.
+          const area = dot(minus(q, p), minus(q, p));
+          p.forEach((x, k) => (sum[k] += area * x));
+          square[0] += area;
+          square[1] += area * dot(p, p);
+        }
+      return square[1] / square[0] - sum.reduce((s, x) => s + (x / square[0]) ** 2, 0);
+    };
+    expect(spread(-0.9) / spread(0.9)).toSatisfy((x: number) => Math.abs(Math.log(x)) > 0.1);
+    expect(spread(-0.01) / spread(0.01)).toBeCloseTo(1, 1);
+  });
+
+  it('have other straight distances between matching points', () => {
     const spots = [0, 700, 1300, 2300, 3300].map((step, i) => at(1.3 * i, step));
     let most = 0;
     for (const p of spots)

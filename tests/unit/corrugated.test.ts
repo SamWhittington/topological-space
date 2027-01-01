@@ -31,10 +31,12 @@ describe('the corrugated torus', () => {
     }
   });
 
-  it('comes nearer to flat with every set of waves', () => {
+  it('comes nearer to flat as waves are laid over waves', () => {
     const off = [0, 2, 2.5, 3].map((steps) => error(steps).mean);
     for (let i = 1; i < off.length; i++) expect(off[i]).toBeLessThan(0.7 * off[i - 1]);
-    expect(off[3]).toBeLessThan(0.075);
+    expect(off[3]).toBeCloseTo(0.07, 2);
+    expect(error(3).most).toBeGreaterThan(0.2);
+    expect(error(3).most).toBeLessThan(0.3);
   });
 
   it('closes up: opposite sides of the square are one line', () => {

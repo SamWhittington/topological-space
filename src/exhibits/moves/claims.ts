@@ -10,7 +10,7 @@ export const CLAIMS: Claim[] = [
     },
   },
   {
-    text: 'So for both in one rope one expects three and three, which is six. For 88 years nobody could prove that such numbers add up, or find a case in which they do not. In 2025 Brittenham and Hermiller found this one: five are enough.',
+    text: 'So for both in one rope one expects three and three, which is six. For 88 years nobody could prove that such numbers add up, or find a case in which they do not. In 2025 Brittenham and Hermiller found this one: five are enough. Whether four would do is not known.',
     status: 'theorem',
     source: {
       cite: 'Brittenham and Hermiller, Unknotting number is not additive under connected sum',
@@ -18,13 +18,17 @@ export const CLAIMS: Claim[] = [
     },
   },
   {
-    text: 'These are five such changes. Twice the rope is drawn anew in between: it is the same knot, only lying otherwise. That was checked with the program SnapPy, and here by Alexander’s polynomial, which does not depend on how a knot lies.',
+    text: 'These are five such changes. Twice the rope is drawn anew in between: it is the same knot, only lying otherwise. That was checked with the program SnapPy, and here by Jones’ polynomial, which does not depend on how a knot lies, and tells this one from its mirror image.',
     status: 'checked',
-    test: 'draws the same knot anew: its polynomial does not change',
+    test: 'draws the same knot anew, and not its mirror image',
   },
   {
-    text: 'After the fifth change no knot is left. Pulled tight, the rope would be a plain ring.',
+    text: 'After the fifth change no knot is left. Pulled tight, the rope would be a plain ring. Its polynomial is 1, and no knot drawn with up to 24 crossings has that.',
     status: 'checked',
-    test: 'begins with the square of the polynomial of 7_1, and ends with that of no knot',
+    source: {
+      cite: 'Tuzun and Sikora, Verification of the Jones unknot conjecture up to 24 crossings',
+      url: 'https://arxiv.org/abs/2003.06724',
+    },
+    test: 'begins with the knot 7_1 and its mirror image, and ends with no knot',
   },
 ];
