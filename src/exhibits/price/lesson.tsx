@@ -1,4 +1,5 @@
 import type { Step } from '../../shell/Lesson';
+import { calm } from '../../shell/motion';
 import { distance, evenly, length, type Point, price, shadow, wires, write } from './model';
 
 interface State {
@@ -11,7 +12,7 @@ type Options = { sites: string; turn: number; runs: boolean };
 export function lesson({ sites, turn }: State): Step<Options>[] {
   const [low, high] = shadow(sites, 2 * Math.PI * turn);
   const three = sites.length === 3;
-  const away = three && Math.min(distance(sites[0], sites[2]), distance(sites[1], sites[2])) > 0.2;
+  const away = three && Math.min(distance(sites[0], sites[2]), distance(sites[1], sites[2])) > 0.1;
   const triangle = write(evenly(3));
   return [
     {
@@ -64,7 +65,7 @@ export function lesson({ sites, turn }: State): Step<Options>[] {
       ),
       set: { sites: triangle, turn: 0.2, runs: false },
       task: {
-        ask: 'Drag Carol to a place where her copy costs nothing extra, though not onto the others.',
+        ask: 'Drag Carol to a place where her copy costs as good as nothing extra, though not onto the others. Where would it cost nothing at all?',
         done: away && price(sites) < distance(sites[0], sites[1]) + 0.01,
       },
     },
@@ -78,8 +79,9 @@ export function lesson({ sites, turn }: State): Step<Options>[] {
       ),
       set: { sites: write(ROW), turn: 0.3, runs: false },
       task: {
-        ask: 'Move people until the wires cost one and a half times the price.',
-        done: length(sites, wires(sites)) > 1.5 * price(sites),
+        ask: 'Move people until the wires cost at least one and a half times the price.',
+        // Places are rounded to three digits.
+        done: price(sites) > 0 && length(sites, wires(sites)) > 1.5 * price(sites) - 0.005,
       },
     },
     {
@@ -97,7 +99,7 @@ export function lesson({ sites, turn }: State): Step<Options>[] {
           </p>
         </>
       ),
-      set: { sites: triangle, turn: 0.07, runs: true },
+      set: { sites: triangle, turn: 0.07, runs: !calm },
     },
   ];
 }

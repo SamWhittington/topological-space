@@ -3,6 +3,7 @@ import {
   distance,
   evenly,
   length,
+  moved,
   outline,
   type Point,
   price,
@@ -92,6 +93,15 @@ describe('the price of a shared bit', () => {
         expect(cost / shared).toBeGreaterThan(price(sites) - 1e-9);
       }
     }
+  });
+
+  it('lets somebody go a step, though not out of the circle', () => {
+    const sites = evenly(3);
+    const after = moved(sites, 2, [0.05, 0]);
+    expect(after[2][0]).toBeCloseTo(sites[2][0] + 0.05, 12);
+    expect(after.slice(0, 2)).toEqual(sites.slice(0, 2));
+    expect(Math.hypot(...moved(sites, 0, [-3, 0])[0])).toBeCloseTo(1, 12);
+    expect(read(write(moved(sites, 0, [-3, 0])))).not.toBeNull();
   });
 
   it('can be written in an address and read back', () => {

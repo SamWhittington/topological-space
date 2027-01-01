@@ -38,8 +38,12 @@ describe('a table that is small in two ways off its diagonal', () => {
       for (const [rounds, wraps] of [
         [true, false],
         [false, true],
-      ])
-        expect(numbers(readAs(impostor(r, q), q, rounds, wraps))).not.toEqual(identity(r));
+      ]) {
+        const seen = readAs(impostor(r, q), q, rounds, wraps);
+        expect(numbers(seen)).not.toEqual(identity(r));
+        // Though its rank looks full already.
+        expect(rank(seen)).toBe(r);
+      }
   });
 
   it('pays for each lost row with binary places, just as much as the theorem asks', () => {

@@ -11,7 +11,7 @@ export function radicals(n: number): Uint32Array {
   for (let p = 2; p <= n; p++) if (rad[p] === 1) for (let k = p; k <= n; k += p) rad[k] *= p;
   return rad;
 }
-const divisor = (a: number, b: number): number => (b ? divisor(b, a % b) : a);
+export const divisor = (a: number, b: number): number => (b ? divisor(b, a % b) : a);
 
 /** All triples up to n whose radical is less than c, in the order of c. */
 export function hits(n: number, rad = radicals(n)): Hit[] {

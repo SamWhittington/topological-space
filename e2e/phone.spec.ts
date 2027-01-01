@@ -20,3 +20,16 @@ test('fits a phone, and a finger turns the sky', async ({ page }) => {
   await expect.poll(() => setting(page, 'at')).not.toBe(before);
   await picture(page);
 });
+
+test('a lesson fits a phone, and can be followed on it', async ({ page }) => {
+  for (const chapter of ['stencils', 'price', 'tables', 'small', 'places', 'abc']) {
+    await page.goto(`/#/${chapter}`);
+    await still(page);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(wide).toBeLessThanOrEqual(0);
+    await page.getByRole('button', { name: 'Next' }).tap();
+    await expect(page.getByText(/step 2 of/)).toBeInViewport();
+    await expect(page.getByRole('button', { name: 'Back' })).toBeInViewport();
+    await still(page);
+  }
+});

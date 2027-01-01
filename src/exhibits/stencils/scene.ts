@@ -116,9 +116,10 @@ export async function enter(
       { text: 'Alice', at: [1.3, WALL, -0.9], colour: COLOURS[0] },
       { text: 'Bob', at: [0, 1.25, WALL], colour: COLOURS[1] },
       { text: 'Carol', at: [WALL, 1.25, 0], colour: COLOURS[2] },
-      { text: 'i', at: [1.2, WALL, 1.15] },
-      { text: 'j', at: [WALL, 0, 1.2] },
-      { text: 'k', at: [1.25, WALL, 0] },
+      // Each wire where the walls of its two ends meet.
+      { text: 'i', at: [0, WALL, WALL] },
+      { text: 'j', at: [WALL, 1.05, WALL] },
+      { text: 'k', at: [WALL, WALL, 0] },
     ]);
   }
   show();

@@ -83,17 +83,32 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
 
     const words: Label[] = [
       { text: 'all three agree', at: [PLACES[0], 1.28, 0] },
-      { text: 'two agree, one shows the first value', at: [PLACES[1], 1.28, 0] },
+      { text: 'only two agree', at: [PLACES[1], 1.28, 0] },
     ];
     if (open > 0.6) {
-      const others = PEOPLE.filter((_, x) => x !== who).join(' and ');
+      const others = PEOPLE.filter((_, x) => x !== who).join(', ');
+      // Side by side, or one below the other where there is less room.
+      const tall = host.clientWidth < host.clientHeight;
+      const [rows, columns] = tall
+        ? [
+            [0, -1.2],
+            [0, -1.5],
+          ]
+        : [
+            [-0.62, -1.16],
+            [0.5, -1.16],
+          ];
       for (const x of PLACES) {
         words.push({
-          text: `${PEOPLE[who]}: ${d} rows in use`,
-          at: [x - 0.45, -1.16, 0],
+          text: `${d} rows: ${PEOPLE[who]}`,
+          at: [x + rows[0], rows[1], 0],
           colour: '#7be3a0',
         });
-        words.push({ text: `columns: ${others}`, at: [x + 0.5, -1.16, 0], colour: '#8f98ab' });
+        words.push({
+          text: `columns: ${others}`,
+          at: [x + columns[0], columns[1], 0],
+          colour: '#8f98ab',
+        });
       }
     }
     labels.set(words);
@@ -108,8 +123,8 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
 
   const easel = await studio(host, {
     scene,
-    from: [0.6, 1.7, 7.4],
-    at: [0.62, -0.42, 0],
+    from: [0.82, 1.7, 7.4],
+    at: [0.84, -0.42, 0],
     field: 38,
     reach: [2.5, 16],
     glow: 0.32,

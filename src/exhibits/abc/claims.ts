@@ -27,11 +27,19 @@ export const CLAIMS: Claim[] = [
     source: CHECKS,
   },
   {
-    text: 'The same geometry is used in posted proofs of the extended Riemann hypothesis, of Schanuel’s conjecture and of more. These too are preprints. Formal versions of these two have been checked by others; for Schanuel’s conjecture one of the full checks was still running when Feng wrote.',
+    text: 'The same geometry is used in posted proofs of the extended Riemann hypothesis, of Schanuel’s conjecture and of more. These too are preprints. For the first Rubinstein reports that a formal version has passed every check.',
     status: 'observation',
     source: {
-      cite: 'Feng, Arithmetic tensor geometry and the cost of sharing information, appendix, a preprint',
-      url: 'https://arxiv.org/abs/2612.21913',
+      cite: 'Rubinstein, OpenAI ERH Lean check',
+      url: 'https://mrubinst.github.io/openai-erh-lean-check/',
+    },
+  },
+  {
+    text: 'For Schanuel’s conjecture Sutherland reports that every formal statement has passed every check. One extra replay of the whole proof ran out of memory after a day and had rejected nothing; a second checker has finished the same replay.',
+    status: 'observation',
+    source: {
+      cite: 'Sutherland, Verification files for Lean proofs of Schanuel’s conjecture, as of 19 December 2026',
+      url: 'https://math.mit.edu/~drew/schanuel/',
     },
   },
   {

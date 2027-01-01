@@ -116,7 +116,7 @@ export async function enter(
         at: [LEFT + 4.6 * TEN, FLOOR - 0.34, 1.05],
         colour: '#8f98ab',
       },
-      { text: 'c', at: [LEFT - 0.05, FLOOR + 5.45 * TEN, 1.05], colour: '#8f98ab' },
+      { text: 'c', at: [LEFT + 0.14, FLOOR + 3.5 * TEN, 1.05], colour: '#8f98ab' },
     );
     const now = all.find((t) => t.a === a && t.c === c);
     if (now) {

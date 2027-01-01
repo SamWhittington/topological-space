@@ -18,7 +18,8 @@ export function lesson({ extra, above, chosen }: State): Step<View>[] {
           </p>
           <p>
             Each point is a sum <i>a</i> + <i>b</i> = <i>c</i> without a common divisor. Upwards
-            goes <i>c</i>, to the right the product of its primes.
+            goes <i>c</i>, to the right the product of its primes. The further back a point stands,
+            the smaller is <i>a</i> against <i>c</i>.
           </p>
         </>
       ),
@@ -33,7 +34,7 @@ export function lesson({ extra, above, chosen }: State): Step<View>[] {
       ),
       set: { extra: 0, a: 1, c: 81 },
       task: {
-        ask: 'Click a golden point whose c is above 10,000, and look at its primes.',
+        ask: 'Click a golden point whose c is above 10,000, or find one with the slider. Look at its primes.',
         done: !!chosen && chosen.c > 10000 && chosen.radical < chosen.c,
       },
     },
@@ -58,8 +59,8 @@ export function lesson({ extra, above, chosen }: State): Step<View>[] {
             all stay above, even far beyond this picture.
           </p>
           <p>
-            What has that to do with sharing? High powers make numbers small at many primes at once,
-            and the last chapter gave one inequality for all primes.
+            What has that to do with sharing? High powers make numbers very small at the few primes
+            in them, and the last chapter gave one inequality for all primes together.
           </p>
         </>
       ),
@@ -86,9 +87,9 @@ export function lesson({ extra, above, chosen }: State): Step<View>[] {
       text: (
         <>
           <p>
-            That is a sketch; the paper has the long way. It dates from December 2026, it was
-            written by an AI, and people are still learning to read it. A proof checker has accepted
-            a formal version of the result. Referees have not spoken.
+            That is a sketch; the paper has the long way. It dates from December 2026 and was
+            written by an AI. A proof checker has accepted a formal version of the result. Referees
+            have not spoken.
           </p>
           <p>
             You have seen what it stands on: three stencils, half the way round, two kinds of small,

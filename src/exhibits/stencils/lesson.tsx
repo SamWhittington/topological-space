@@ -22,11 +22,14 @@ export function lesson({ n, words, clean, shut }: State): Step<{ n: number; sten
       text: (
         <>
           <p>
-            Alice, Bob and Carol want to share a secret word. Between every two of them runs a wire.
-            It carries a number that only its two ends can see: <i>i</i> from Alice to Bob, <i>j</i>{' '}
-            from Bob to Carol, <i>k</i> from Carol to Alice.
+            Alice, Bob and Carol want to end up with the same word. Between every two of them runs a
+            wire. It carries a number that only its two ends can see: <i>i</i> from Alice to Bob,{' '}
+            <i>j</i> from Bob to Carol, <i>k</i> from Carol to Alice.
           </p>
-          <p>Each lamp in the cube is one setting of the three wires.</p>
+          <p>
+            Each lamp in the cube is one setting of the three wires. Everyone has a wall of tiles,
+            and where two walls meet runs the wire that these two share.
+          </p>
         </>
       ),
       set: { n: 2, stencils: '' },
@@ -102,13 +105,14 @@ export function lesson({ n, words, clean, shut }: State): Step<{ n: number; sten
           <p>
             A recipe for long words: three numbers at equal steps, <i>i</i>, <i>i + b</i>,{' '}
             <i>i + 2b</i>. Bob checks the first step, Carol the second, and Alice half the whole
-            way. If the steps allowed hold no three numbers at equal steps, all three must be the
-            same.
+            way. If the steps allowed hold no three different numbers at equal steps, these three
+            must be the same.
           </p>
           <p>
-            With 8 values this recipe still costs 2.08. It wins only for very many values, and then
-            the cost creeps down to 3/2, and never below. Why just that number? It is half the way
-            round a triangle.
+            With 8 values the recipe costs 1.99. The most words we know there, 32 from a search,
+            cost 1.80. But no search gets far, and the recipe goes on: with very many values its
+            cost creeps down to 3/2, and never below. Why just that number? It is half the way round
+            a triangle.
           </p>
         </>
       ),

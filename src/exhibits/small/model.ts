@@ -69,7 +69,8 @@ export function roundingError(r: number, q: number): number {
 
 /**
  * The least share of the rank that is left, if a table with b binary places reads as the identity after changes by
- * multiples of 2^q and by a relative error e in size.
+ * multiples of 2^q and by a relative error e < 1 in size. After Feng, section 4.3; OpenAI's theorem 2.1 has
+ * e / sqrt(1 - e^2) in the logarithm, which is a little weaker.
  */
 export const leastShare = (q: number, b: number, e: number) =>
   Math.max(0, ((1 - e * e) * (q - Math.log2(1 + e))) / (q + b));

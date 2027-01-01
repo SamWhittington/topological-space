@@ -1,7 +1,7 @@
 import type { Claim } from '../../shell/Claims';
 
 const ATG = {
-  cite: 'OpenAI, Arithmetic tensor geometry, section 1.1, a preprint',
+  cite: 'OpenAI, Arithmetic tensor geometry, section 1.2, a preprint',
   url: 'https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf',
 };
 
@@ -19,7 +19,7 @@ export const CLAIMS: Claim[] = [
     test: 'differ in price from 25 values on, and by as much as one likes',
   },
   {
-    text: 'An average over cuts also charges a wire its length, but it does not add up for alternatives. Take a square, its two midlines as cuts, and two wires along its sides. Multiply the two ranks and take the root: that gives √2 for each wire, and 3 for both as alternatives, not 2√2.',
+    text: 'An average over cuts also charges a wire its length, but it does not add up for alternatives. Take a square, its two midlines as cuts, and two wires of one bit along two sides that meet. Multiply the two ranks and take the root: that gives √2 for each wire, and 3 for both as alternatives, not 2√2.',
     status: 'checked',
     source: {
       cite: 'OpenAI, Euclidean geometry in the asymptotic spectrum of tensors, section 1.1, a preprint',

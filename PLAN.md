@@ -276,6 +276,8 @@ December 2026 as preprints. Each chapter has one picture that computes, and step
 rests on those preprints alone is marked `preprint`. Chapter 1 stands on finite counting, chapters 4 to 6 on exact
 arithmetic, so most of it stays true whatever becomes of the papers. Left out: why Euclidean prices exist, the
 tripod, and the proofs for zeta functions and periods, for which we found no truthful picture that a hand can move.
+A review before the release found most faults in words again, and one in a claim that our own test had confirmed: a
+least cost must be searched by the rule by which the dial counts, and over everything that the sentence allows.
 
 ## 9. Risks
 

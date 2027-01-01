@@ -15,8 +15,8 @@ export function lesson({ what, turns, off, rounds, wraps, r, q }: View): Step<Vi
             one another.
           </p>
           <p>
-            So for this reader a number is small if 2 divides it often: 64 is small, and 128 is
-            smaller still.
+            So here a number is small if 2 divides it often. 64 passes for 0, and 128 is smaller
+            still: it passes for 0 even on a counter with seven digits.
           </p>
         </>
       ),
@@ -25,7 +25,7 @@ export function lesson({ what, turns, off, rounds, wraps, r, q }: View): Step<Vi
     {
       text: (
         <p>
-          Real machines also round to the nearest whole number. So there are two ways to change a
+          Let the reader also round to the nearest whole number. Then there are two ways to change a
           number without being noticed: by a whole turn, or by a little push.
         </p>
       ),
@@ -39,8 +39,8 @@ export function lesson({ what, turns, off, rounds, wraps, r, q }: View): Step<Vi
       text: (
         <p>
           Now a table. Bars that stand up are large numbers, bars that hang are small fractions, and
-          white is 1. Every row is the one above it divided by 4, so all rows say the same. The rank
-          is 1.
+          white is 1. Heights count factors of {2 ** q}. Every row is the one behind it divided by{' '}
+          {2 ** q}, so all rows say the same. The rank is 1.
         </p>
       ),
       set: { ...TABLE, r: 4, q: 2 },
@@ -48,7 +48,7 @@ export function lesson({ what, turns, off, rounds, wraps, r, q }: View): Step<Vi
     {
       text: (
         <p>
-          Blue entries are whole turns for a counter with two digits. Orange ones are lost by
+          Blue entries are whole turns for a counter with {q} digits. Orange ones are lost by
           rounding. What does the reader see?
         </p>
       ),
@@ -59,8 +59,8 @@ export function lesson({ what, turns, off, rounds, wraps, r, q }: View): Step<Vi
       text: (
         <>
           <p>
-            The identity, of full rank. Each loss alone already spoils the rank of this table, but
-            only both together leave the plain identity.
+            The identity, of full rank. Each loss alone already makes the rank look full, but only
+            both together leave the plain identity.
           </p>
           <p>
             That is the danger for the prices of the last chapters: could errors of two kinds share

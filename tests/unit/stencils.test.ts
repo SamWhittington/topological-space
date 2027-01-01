@@ -40,6 +40,9 @@ describe('three stencils', () => {
     expect(words).toHaveLength(6);
     expect(price(3, best(3))).toBeCloseTo((3 * Math.log2(3)) / Math.log2(6), 12);
     expect(price(3, best(3))).toBeLessThan(1.84);
+    // With eight values five bits for nine.
+    expect(passed(8, best(8))).toHaveLength(32);
+    expect(price(8, best(8))).toBeCloseTo(9 / 5, 12);
     // All sets of seven words of which no two look alike to anyone: always something else slips through.
     const cells: Word[] = Array.from({ length: 27 }, (_, x) => [
       Math.floor(x / 9),
@@ -89,6 +92,46 @@ describe('three stencils', () => {
       for (const [i, j, k] of words) expect(k - j).toBe(j - i);
       expect(doubts(n, words)).toEqual([]);
     }
+  });
+
+  it('cost less than two bits of wire with equal steps first at 7 values, if every start is allowed', () => {
+    /** The least cost of the words i, i + b, i + 2b with n values, over every set of steps b without a progression. */
+    const cheapest = (n: number) => {
+      const reach = Math.floor((n - 1) / 2);
+      let least = Infinity;
+      const grow = (b: number, steps: number[]) => {
+        if (b > reach) {
+          const words = steps.flatMap((step) =>
+            Array.from({ length: n }, (_, i): Word => [i, i + step, i + 2 * step]).filter((word) =>
+              word.every((x) => x >= 0 && x < n),
+            ),
+          );
+          const { cost, shared } = bill(words);
+          if (shared) least = Math.min(least, cost / shared);
+          return;
+        }
+        grow(b + 1, steps);
+        // The new step is the largest: it may not end a progression.
+        if (!steps.some((x) => steps.includes((x + b) / 2) && x !== b)) grow(b + 1, [...steps, b]);
+      };
+      grow(-reach, []);
+      return least;
+    };
+    for (let n = 3; n < 7; n++) expect(cheapest(n)).toBeGreaterThan(2 - 1e-9);
+    // Seven values at the ends, five in the middle, and sixteen words.
+    expect(cheapest(7)).toBeCloseTo(Math.log2(7 * 5 * 7) / 4, 12);
+    expect(cheapest(7)).toBeLessThan(1.985);
+    // With even starts only, 0 to 4 will do: three numbers are in use on every wire.
+    const even = [0, 2, 4].flatMap((i) =>
+      [-2, -1, 1, 2]
+        .map((b): Word => [i, i + b, i + 2 * b])
+        .filter((word) => word.every((x) => x >= 0 && x < 5)),
+    );
+    expect(passed(5, around(5, even))).toHaveLength(6);
+    expect(doubts(5, even)).toEqual([]);
+    expect(price(5, around(5, even))).toBeCloseTo(price(3, best(3)), 12);
+    // The steps that the picture uses cost least for their n.
+    for (const n of [4, 6, 8]) expect(price(n, progressions(n))).toBeCloseTo(cheapest(n), 12);
   });
 
   it('can be written in an address and read back', () => {

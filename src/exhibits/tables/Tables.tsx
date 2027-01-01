@@ -58,7 +58,7 @@ export default function Tables(props: ExhibitProps) {
           </span>
         </Slider>
       </Panel>
-      <Dial note="The curves run on to 4096 values. For the right table, in red, we know only that it costs no more.">
+      <Dial note="White is the price of the left table. Red is the most that the right one can cost. The curves run on to 4096 values.">
         <Chart d={d} />
         <Slider
           label="Number of values"

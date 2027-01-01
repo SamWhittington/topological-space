@@ -28,7 +28,7 @@ test('chapter 1: the puzzle can be solved by hand, on the wall and with the keys
   await expect(page.locator('output')).toContainText('2.00');
   await next(page);
   await next(page);
-  await page.getByRole('button', { name: 'Best we know' }).click();
+  await page.getByRole('button', { name: 'Most words we know' }).click();
   await expect(page.locator('output')).toContainText('1.84');
   await done(page);
   await still(page);
@@ -61,6 +61,24 @@ test('chapter 2: people can be dragged, and the price follows', async ({ page })
   await page.mouse.up();
   await still(page);
   expect(await setting(page, 'sites')).toBe(sites);
+});
+
+test('chapter 2: the arrow keys move people too, and the last step rests for who wants no movement', async ({
+  page,
+}) => {
+  await page.goto('/#/price?step=3&runs=off&turn=0.2');
+  await still(page);
+  // Carol stands at the upper right, and goes down to the line between the others.
+  const carol = page.getByRole('button', { name: /^Carol, at 0\.50, 0\.29/ });
+  await carol.focus();
+  for (let i = 0; i < 9; i++) await page.keyboard.press('ArrowDown');
+  for (let i = 0; i < 15; i++) await page.keyboard.press('ArrowLeft');
+  await expect(page.getByRole('button', { name: /^Carol, at -0\.25, -0\.16/ })).toBeFocused();
+  await done(page);
+  await next(page);
+  await next(page);
+  await expect(page.getByRole('checkbox', { name: 'Let it turn' })).not.toBeChecked();
+  await still(page);
 });
 
 test('chapter 3: both tables unfold, with one rank and two prices', async ({ page }) => {
@@ -111,6 +129,23 @@ test('chapter 5: the staircase comes back to the floor for one number, and not f
   await page.getByLabel('First number').fill('90');
   await done(page);
   await expect(output).toContainText('left over 0.347');
+  await still(page);
+});
+
+test('chapter 6: the keys find a golden point as well, and no address breaks the sum', async ({
+  page,
+}) => {
+  await page.goto('/#/abc?step=1');
+  await still(page);
+  const points = page.getByRole('slider', { name: 'Go through the points' });
+  await points.focus();
+  await page.keyboard.press('End');
+  await done(page);
+  await page.keyboard.press('Home');
+  await expect(page.getByText('and c is 9.')).toBeVisible();
+  await page.goto('/#/abc?a=2&c=4');
+  await page.reload();
+  await expect(page.getByText('Each prime once: 6, and c is 4.')).toBeVisible();
   await still(page);
 });
 

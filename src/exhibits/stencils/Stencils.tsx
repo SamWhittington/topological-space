@@ -94,7 +94,7 @@ export default function Stencils(props: ExhibitProps) {
             Open all
           </button>{' '}
           <button className={controls.button} onClick={() => set({ stencils: write(best(n)) })}>
-            Best we know
+            Most words we know
           </button>
         </div>
       </Dial>

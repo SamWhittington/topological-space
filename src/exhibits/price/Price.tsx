@@ -6,10 +6,30 @@ import { useOptions, within } from '../../shell/options';
 import type { ExhibitProps } from '..';
 import { CLAIMS } from './claims';
 import { lesson } from './lesson';
-import { evenly, length, MOST, price, read, shadow, wires, write } from './model';
-import { enter } from './scene';
+import {
+  evenly,
+  length,
+  MOST,
+  moved,
+  type Point,
+  price,
+  read,
+  shadow,
+  wires,
+  write,
+} from './model';
+import styles from './price.module.css';
+import { enter, NAMES } from './scene';
 
 const START = { step: 0, sites: write(evenly(3)), turn: 0.07, runs: !calm };
+/** How far an arrow key moves somebody. */
+const PACE = 0.05;
+const KEYS: Record<string, Point> = {
+  ArrowLeft: [-PACE, 0],
+  ArrowRight: [PACE, 0],
+  ArrowDown: [0, -PACE],
+  ArrowUp: [0, PACE],
+};
 const PEOPLE = Array.from({ length: MOST - 1 }, (_, i) => `${i + 2}`);
 
 export default function Price(props: ExhibitProps) {
@@ -23,7 +43,7 @@ export default function Price(props: ExhibitProps) {
     <>
       <Canvas
         view={{ sites: write(sites), turn, runs }}
-        label="People on a round floor, the shadows they throw, and a curtain that is higher where the shadow is longer. Drag a person to move them, drag elsewhere to go round."
+        label="People on a round floor, the shadows they throw, and a curtain that is higher where the shadow is longer. Drag a person to move them, drag elsewhere to go round. The names are buttons beside it, and arrow keys move them as well."
         enter={(host, view) => enter(host, view, set)}
       />
       <Panel
@@ -45,6 +65,23 @@ export default function Price(props: ExhibitProps) {
           value={`${sites.length}`}
           onChange={(n) => set({ sites: write(evenly(Number(n))) })}
         />
+        <div className={styles.people} role="group" aria-label="Move with the arrow keys">
+          <span>Drag them, or choose one and use the arrow keys</span>
+          {sites.map((p, i) => (
+            <button
+              key={i}
+              aria-label={`${NAMES[i]}, at ${p.map((x) => x.toFixed(2)).join(', ')}`}
+              onKeyDown={(e) => {
+                const by = KEYS[e.key];
+                if (!by) return;
+                e.preventDefault();
+                set({ sites: write(moved(sites, i, by)) });
+              }}
+            >
+              {NAMES[i]}
+            </button>
+          ))}
+        </div>
       </Panel>
       <Dial note="All for one shared bit, with lengths in units of the first triangle’s sides.">
         <Slider

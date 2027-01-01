@@ -43,9 +43,9 @@ export function lesson({ d, open, who }: View): Step<View>[] {
       text: (
         <>
           <p>
-            None of these three ranks can. The price can. The table on the right is only a choice
-            among three wires: log₂(<i>d</i> − 1) bits for the wire, and 3/2 · log₂ 3 for the
-            choice. The left one costs 3/2 · log₂ <i>d</i>.
+            None of these three ranks can. The price can. The left table costs 3/2 · log₂ <i>d</i>.
+            The right one is only a choice among three wires. It costs at most log₂(<i>d</i> − 1)
+            for the wire and 3/2 · log₂ 3 for the choice.
           </p>
         </>
       ),

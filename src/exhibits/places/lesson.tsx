@@ -16,7 +16,7 @@ export function lesson({ numbers }: State): Step<Options>[] {
       text: (
         <>
           <p>
-            Every whole number has many sizes: its ordinary size, and one for each prime. 720 can be
+            A whole number has many sizes: its ordinary size, and one for each prime. 720 can be
             divided by 2 four times, so its size at 2 is 1/16: many twos make it small there.
           </p>
           <p>
@@ -50,7 +50,7 @@ export function lesson({ numbers }: State): Step<Options>[] {
       ),
       set: { numbers: '1.2', lambda: 1 },
       task: {
-        ask: 'Make the step at 2 as long as it can be, while its lamps stay as they are.',
+        ask: 'Choose numbers that make the step at 2 as long as it can be, while its lamps stay as they are.',
         done:
           numbers.length === 2 &&
           rankAt(numbers, 2) === 1 &&
@@ -61,7 +61,7 @@ export function lesson({ numbers }: State): Step<Options>[] {
       text: (
         <p>
           For tables the staircase need not come back to the floor. But it never goes below it:
-          something is left over, on the right. That is the inequality of the whole theory.
+          something is left over, on the right. This inequality takes the place of the balance.
         </p>
       ),
       set: { numbers: '4.90', lambda: 1 },
@@ -74,12 +74,12 @@ export function lesson({ numbers }: State): Step<Options>[] {
       text: (
         <>
           <p>
-            Equal numbers tip the balance least: what is left comes from the size of the table
-            itself.
+            Equal numbers leave the least: λ/2 times the logarithm of the rank. It comes from the
+            ordinary size of the table, which grows with the number of its entries.
           </p>
           <p>
             One inequality for all primes at once, and for tables with any number of indices at any
-            places of a plane: this is the tool that the new proofs in number theory are built on.
+            points of a plane: this is the tool that the new proofs in number theory are built on.
             The dial λ says how much sizes count against sharing.
           </p>
         </>

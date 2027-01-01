@@ -127,6 +127,10 @@
   font-weight: 560;
 }
 
+.dial .slider + .slider {
+  margin-top: 8px;
+}
+
 .slider input {
   display: block;
   width: 100%;

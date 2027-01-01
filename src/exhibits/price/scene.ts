@@ -129,7 +129,12 @@ export async function enter(
     const words: Label[] = sites.map((p, i) => ({ text: NAMES[i], at: put(p, 0.27) }));
     words.push(
       { text: 'this shadow', at: [foot[0], long + 0.16, foot[2]], colour: '#9cc8ff' },
-      { text: 'average', at: [WALL - 0.1, level.position.y + 0.15, -0.5], colour: '#ffb050' },
+      // At the end of the curtain that is further from this shadow.
+      {
+        text: 'average',
+        at: [(turn < 0.25 ? -1 : 1) * (WALL - 0.1), level.position.y + 0.15, -0.5],
+        colour: '#ffb050',
+      },
     );
     labels.set(words);
   }
@@ -172,7 +177,7 @@ export async function enter(
       tell({ sites: write(sites) });
     },
   });
-  host.addEventListener('pointerup', () => (held = -1));
+  for (const type of ['pointerup', 'pointercancel']) host.addEventListener(type, () => (held = -1));
   easel.wake();
   return {
     set(next) {

@@ -55,8 +55,8 @@ export function bill(words: readonly Word[]) {
   return { wires, cost: wires[0] + wires[1] + wires[2], shared };
 }
 
-/** Steps without an arithmetic progression, for each n the best that we found, and the words they give: i, i + b, i + 2b. */
-const STEPS: Record<number, number[]> = { 4: [-1, 0], 6: [-3, -2, 0, 1], 8: [-3, -2, 0, 1] };
+/** Steps b without an arithmetic progression, for each n those whose words i, i + b, i + 2b cost least, if every i may start. */
+const STEPS: Record<number, number[]> = { 4: [-1, 0], 6: [-2, -1, 1, 2], 8: [-2, -1, 1, 2] };
 export function progressions(n: number): boolean[][] {
   const steps = new Set(STEPS[n] ?? [0]);
   const tests = [
@@ -70,13 +70,13 @@ export function progressions(n: number): boolean[][] {
   );
 }
 
-/** The most words that we know for these n, found by a search; for n = 3 no more are possible. */
+/** The most words that we know for these n, found by a search; for n = 3 no more are possible. Not always the cheapest: fewer values may do better. */
 const BEST: Record<number, string> = {
   2: '001 111',
   3: '000 021 102 111 210 222',
   4: '003 010 032 120 131 201 222 311 323',
   6: '014 021 033 104 125 150 222 244 253 303 310 345 402 430 441 512 535 551',
-  8: '007 033 054 101 114 132 165 223 256 267 316 320 341 406 444 460 473 524 536 571 617 625 652 730 747 775',
+  8: '006 021 057 064 105 114 131 153 216 241 250 265 302 323 337 374 412 430 443 475 520 547 562 576 625 636 644 652 700 717 763 771',
 };
 export const SIZES = [2, 3, 4, 6, 8];
 export const best = (n: number): boolean[][] =>

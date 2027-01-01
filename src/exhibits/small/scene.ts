@@ -43,7 +43,7 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
       const angle = (2 * Math.PI * x) / round - 0.5;
       return [
         1.25 * out * Math.sin(angle),
-        -1.05 + (0.78 * x) / round,
+        -0.84 + (0.68 * x) / round,
         1.25 * out * Math.cos(angle),
       ];
     };
@@ -109,8 +109,9 @@ export async function enter(host: HTMLElement, view: View): Promise<Scene<View>>
         );
         words.push({
           text: gone ? '0' : power(exponent),
-          at: [spot(j), high + (high < 0 ? -0.16 : 0.16), spot(i)],
-          colour: gone ? '#5b6478' : exponent > 0 ? '#7fb4ff' : exponent ? '#ffb050' : undefined,
+          // Over its own tile: below a bar that hangs it would seem to belong to a tile in front.
+          at: [spot(j), high > 0 ? high + 0.16 : 0.07, spot(i)],
+          colour: gone ? '#8f98ab' : exponent > 0 ? '#7fb4ff' : undefined,
         });
         n++;
       }

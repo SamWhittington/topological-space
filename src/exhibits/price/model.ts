@@ -68,6 +68,15 @@ export const evenly = (n: number): Point[] =>
       ]
     : ring(n, Math.min(REACH, 0.5 / Math.sin(Math.PI / n)));
 
+/** Somebody goes by so much, but not out of the circle. */
+export const moved = (sites: readonly Point[], who: number, [x, y]: Point): Point[] =>
+  sites.map((p, i) => {
+    if (i !== who) return p;
+    const to: Point = [p[0] + x, p[1] + y];
+    const out = Math.max(1, Math.hypot(...to) / REACH);
+    return [to[0] / out, to[1] / out];
+  });
+
 export const write = (sites: readonly Point[]) =>
   sites.map((p) => p.map((x) => +x.toFixed(3)).join()).join('_');
 export function read(text: string): Point[] | null {

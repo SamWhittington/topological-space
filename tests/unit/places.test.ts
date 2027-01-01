@@ -49,10 +49,14 @@ describe('prices at every prime at once', () => {
     }
   });
 
-  it('are the least for equal numbers', () => {
-    for (const lambda of LAMBDAS)
-      for (const a of [1, 6, 50])
-        expect(balance([a, a], lambda)).toBeCloseTo((lambda / 2) * Math.log(2), 9);
+  it('are the least for equal numbers, and only for them', () => {
+    for (const lambda of LAMBDAS) {
+      const least = (lambda / 2) * Math.log(2);
+      for (const a of [1, 6, 50]) expect(balance([a, a], lambda)).toBeCloseTo(least, 9);
+      for (let a = 1; a < 60; a++)
+        for (let b = a + 1; b <= 60; b++)
+          expect(balance([a, b], lambda)).toBeGreaterThan(least + 1e-3);
+    }
   });
 
   it('see how often a prime divides, where the rank sees only whether it does', () => {
@@ -64,7 +68,8 @@ describe('prices at every prime at once', () => {
         expect(rankAt([1, more], p)).toBe(1);
         expect(local([1, more], p, 1)).toBeLessThan(local([1, one], p, 1));
         // The formula of the paper.
-        expect(local([1, one], p, 1)).toBeCloseTo(Math.log(1 + p ** -m), 12);
+        for (const lambda of LAMBDAS)
+          expect(local([1, one], p, lambda)).toBeCloseTo(Math.log(1 + p ** (-lambda * m)), 12);
       }
   });
 
